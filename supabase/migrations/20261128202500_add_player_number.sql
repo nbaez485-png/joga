@@ -99,3 +99,26 @@ CREATE TRIGGER assign_joga_player_number_trigger
 
 COMMENT ON COLUMN public.profiles.player_number IS
   'Permanent numeric JOGA player ID; reserved #0000 lezzer, #0001 bruno, #0002 tsunni; random IDs for all others.';
+
+
+-- Give the exclusive CREADOR entitlement to the existing @lezzer account.
+-- The entitlement unlocks all active banners and rings and displays the CREADOR profile tag.
+DO $$
+DECLARE
+  creator_user_id uuid;
+BEGIN
+  IF (SELECT count(*) FROM public.profiles WHERE lower(username) = 'lezzer') <> 1 THEN
+    RAISE EXCEPTION 'Expected exactly one @lezzer profile before granting CREADOR';
+  END IF;
+
+  SELECT id INTO creator_user_id
+  FROM public.profiles
+  WHERE lower(username) = 'lezzer';
+
+  INSERT INTO public.creator_entitlements (user_id, entitlement, granted_by)
+  VALUES (creator_user_id, 'creator', 'owner_setup')
+  ON CONFLICT (user_id) DO UPDATE
+    SET entitlement = EXCLUDED.entitlement,
+        granted_by = 'owner_setup';
+END;
+$$;
