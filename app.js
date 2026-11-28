@@ -1,15 +1,16 @@
 const SB_URL='https://quiwqzxjltpyhcyccnsy.supabase.co',SB_KEY='sb_publishable_rtOGQipNhAERm5RPAw09uA_J8RMcpgB';
 const boot=location.hash+location.search;
 const $=id=>document.getElementById(id);
+// JOGA hero: free-to-use Pexels photos, chosen for street football, silhouettes and backlight.
 const heroPhotos=[
- 'https://images.unsplash.com/photo-1709431511180-f941cbd6db7d?auto=format&fit=crop&w=1000&q=82',
- 'https://images.unsplash.com/photo-1706975187209-21f1d4541727?auto=format&fit=crop&w=1000&q=82',
- 'https://images.unsplash.com/photo-1714622857097-7f0f7f29d305?auto=format&fit=crop&w=1000&q=82',
- 'https://images.unsplash.com/photo-1757031299944-5028e556613d?auto=format&fit=crop&w=1000&q=82',
- 'https://images.unsplash.com/photo-1748111404689-490e9a62b885?auto=format&fit=crop&w=1000&q=82',
- 'https://images.unsplash.com/photo-1762644085617-39aa30dd9c52?auto=format&fit=crop&w=1000&q=82'
+ 'https://images.pexels.com/photos/28587098/pexels-photo-28587098.jpeg?auto=compress&cs=tinysrgb&w=1200',
+ 'https://images.pexels.com/photos/17580155/pexels-photo-17580155.jpeg?auto=compress&cs=tinysrgb&w=1200',
+ 'https://images.pexels.com/photos/15207755/pexels-photo-15207755.jpeg?auto=compress&cs=tinysrgb&w=1200',
+ 'https://images.pexels.com/photos/4266913/pexels-photo-4266913.jpeg?auto=compress&cs=tinysrgb&w=1200',
+ 'https://images.pexels.com/photos/29538187/pexels-photo-29538187.jpeg?auto=compress&cs=tinysrgb&w=1200',
+ 'https://images.pexels.com/photos/37088929/pexels-photo-37088929.jpeg?auto=compress&cs=tinysrgb&w=1200'
 ];
-const heroPhotoCredits=['Foto: Patrick Konior / Unsplash','Foto: Bhong Bahala / Unsplash','Foto: Bruno Cal / Unsplash','Foto: Nihar Reddy Jangam / Unsplash','Foto: Salah Regouane / Unsplash','Foto: Alex Harwood / Unsplash'];
+const heroPhotoCredits=['Foto: Jean Gc / Pexels','Foto: Daniil Kondrashin / Pexels','Foto: Collab Media / Pexels','Foto: Karl Groendal / Pexels','Foto: Amine Mayoufi / Pexels','Foto: Zak Mogel / Pexels'];
 
 const legends=[
  {n:'Primer paso',s:'Ambición',q:'«No naciste para mirar cómo otros hacen historia.»',by:heroPhotoCredits[0],cr:'',t:'#00c853'},
