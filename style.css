@@ -184,7 +184,7 @@ body{font-size:14px;line-height:1.5;font-weight:500;letter-spacing:0;-webkit-fon
 .profile-identity span{color:var(--mu);font-size:13px}
 .profile-badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .profile-badge{border:1px solid var(--line);border-radius:20px;padding:4px 9px;font-size:10px!important;font-weight:800;letter-spacing:.4px;color:var(--tx)!important}
-.creator-badge{border-color:var(--ac);color:var(--ac)!important}
+.creator-badge{position:relative;isolation:isolate;border:1px solid transparent!important;background:linear-gradient(#101110,#101110) padding-box,linear-gradient(110deg,#b8ff44,#00e676,#00cfff,#b8ff44) border-box!important;color:#eaffb7!important;text-shadow:0 0 8px #b8ff4466;box-shadow:0 0 9px #00e67633, inset 0 0 8px #b8ff4417;letter-spacing:1.1px;font-size:11px!important;padding:5px 11px!important;animation:creatorBadgeGlow 2.8s ease-in-out infinite}.creator-badge::before{content:'✦';color:#b8ff44;margin-right:5px}.creator-badge::after{content:'✦';color:#00e676;margin-left:5px}@keyframes creatorBadgeGlow{0%,100%{box-shadow:0 0 8px #00e67622,inset 0 0 5px #b8ff4410}50%{box-shadow:0 0 14px #00e67655,inset 0 0 9px #b8ff4425}}
 .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--s1);border-radius:14px;margin:12px 0}
 .profile-stats div{text-align:center;padding:13px 4px}.profile-stats div+div{border-left:1px solid var(--line)}
 .profile-stats b{display:block;font:700 28px/1 var(--disp)}.profile-stats span{font-size:11px;color:var(--mu)}

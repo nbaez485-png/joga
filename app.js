@@ -288,7 +288,7 @@ window.jogaPlayersRefresh=loadPlayers;
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 function openCosmeticPreview(item){
  const modal=$('cosmetic-preview');if(!modal)return;
- const owned=COS.creator||COS.inventory.includes(item.item_key);
+ const owned=item.slot==='banner'&&COS.creator||COS.inventory.includes(item.item_key);
  const art=$('preview-ring-art'),banner=$('preview-banner'),name=$('preview-cosmetic-name'),desc=$('preview-cosmetic-desc'),btn=$('preview-equip');
  const profileName=$('preview-profile-name'),profileUser=$('preview-profile-user'),avatar=$('preview-profile-avatar-inner');
  const equippedRing=COS.catalog.find(x=>x.item_key===COS.equipped.ring);
@@ -329,7 +329,7 @@ function renderCosmetics(){
  [rankGrid,effectGrid,exclusiveGrid].forEach(g=>{if(g)g.innerHTML=''});
  rings.sort((a,b)=>ringOrder.indexOf(a.item_key)-ringOrder.indexOf(b.item_key));
  for(const item of rings){
- const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.ring===item.item_key;
+ const owned=COS.inventory.includes(item.item_key),equipped=COS.equipped.ring===item.item_key;
  const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
  card.disabled=false;
  card.innerHTML='<div class="cosmetic-demo '+item.css_class+'"><div class="cosmetic-ring-stage"><div class="ring-art '+item.css_class+'" aria-hidden="true"></div></div><div class="cosmetic-avatar">J</div></div><h3></h3><small></small><span class="cosmetic-status"></span>';const demo=card.querySelector('.cosmetic-demo'),stage=card.querySelector('.cosmetic-ring-stage'),art=card.querySelector('.ring-art'),avatar=card.querySelector('.cosmetic-avatar');[['position','relative'],['width','128px'],['height','128px'],['margin','8px auto 12px'],['overflow','visible'],['display','block']].forEach(([k,v])=>demo.style.setProperty(k,v,'important'));[['position','absolute'],['inset','-22px'],['overflow','visible'],['pointer-events','none']].forEach(([k,v])=>stage.style.setProperty(k,v,'important'));[['position','absolute'],['left','50%'],['top','50%'],['width','128px'],['height','128px'],['transform','translate(-50%,-50%)'],['background-size','contain'],['background-position','center'],['background-repeat','no-repeat'],['z-index','1']].forEach(([k,v])=>art.style.setProperty(k,v,'important'));[['position','absolute'],['inset','auto'],['left','50%'],['top','50%'],['transform','translate(-50%,-50%)'],['width','64px'],['height','64px'],['min-width','64px'],['margin','0'],['padding','0'],['box-sizing','border-box'],['display','grid'],['place-items','center'],['font-size','26px'],['line-height','1'],['text-align','center'],['z-index','2'],['border-radius','50%'],['overflow','hidden']].forEach(([k,v])=>avatar.style.setProperty(k,v,'important'));art.style.setProperty('background-image','url("'+ringSrc(item.item_key)+'")','important');
