@@ -224,3 +224,12 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 #v-me .profile-profile-cover .profile-player-tag b{font:700 12px/1 var(--mono)!important;letter-spacing:.5px!important;color:#d7e4d8!important;text-shadow:none!important;overflow-wrap:anywhere!important}
 #v-me .profile-profile-cover .profile-player-tag:before{content:"";width:3px;height:14px;flex:none;background:var(--ac);border-radius:2px;opacity:.65}
 @media(max-width:380px){#v-me .profile-profile-cover .profile-hero{gap:8px!important;padding:0 6px!important}#v-me .profile-identity h2{font-size:24px!important}#v-me .profile-profile-cover .profile-player-tag{gap:5px!important}#v-me .profile-profile-cover .profile-player-tag b{font-size:11px!important}}
+
+/* Creator: single transparent raster frame, tightly trimmed to its artwork. */
+#v-me #profile-ring-art.ring-creator{
+ width:184px!important;height:184px!important;max-width:none!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;
+ background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+ border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
+}
+#v-me .profile-ring-stage,#v-me .profile-avatar-wrap,#v-me .profile-profile-cover,#v-me .profile-hero{overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;}
