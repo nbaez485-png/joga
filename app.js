@@ -280,7 +280,8 @@ async function openPublicProfile(userId){
 function closePublicProfile(){
  const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
 }
-$('players-results')?.addEventListener('click',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card)openPublicProfile(card.dataset.profileId)});\n$('players-results')?.addEventListener('keydown',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(card.dataset.profileId)}});
+$('players-results')?.addEventListener('click',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card)openPublicProfile(card.dataset.profileId)});
+$('players-results')?.addEventListener('keydown',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(card.dataset.profileId)}});
 $('public-profile-modal')?.addEventListener('click',e=>{if(e.target.closest('[data-close-public-profile]'))closePublicProfile()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
 
