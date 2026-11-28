@@ -1,13 +1,23 @@
 const SB_URL='https://quiwqzxjltpyhcyccnsy.supabase.co',SB_KEY='sb_publishable_rtOGQipNhAERm5RPAw09uA_J8RMcpgB';
 const boot=location.hash+location.search;
 const $=id=>document.getElementById(id);
+const heroPhotos=[
+ 'https://images.unsplash.com/photo-1709431511180-f941cbd6db7d?auto=format&fit=crop&w=1000&q=82',
+ 'https://images.unsplash.com/photo-1706975187209-21f1d4541727?auto=format&fit=crop&w=1000&q=82',
+ 'https://images.unsplash.com/photo-1714622857097-7f0f7f29d305?auto=format&fit=crop&w=1000&q=82',
+ 'https://images.unsplash.com/photo-1757031299944-5028e556613d?auto=format&fit=crop&w=1000&q=82',
+ 'https://images.unsplash.com/photo-1748111404689-490e9a62b885?auto=format&fit=crop&w=1000&q=82',
+ 'https://images.unsplash.com/photo-1762644085617-39aa30dd9c52?auto=format&fit=crop&w=1000&q=82'
+];
+const heroPhotoCredits=['Patrick Konior / Unsplash','Bhong Bahala / Unsplash','Bruno Cal / Unsplash','Nihar Reddy Jangam / Unsplash','Salah Regouane / Unsplash','Alex Harwood / Unsplash'];
+
 const legends=[
- {n:'Primer paso',s:'Ambición',q:'«No naciste para mirar cómo otros hacen historia.»',by:'',cr:'',t:'#00c853'},
- {n:'Creé',s:'Orígenes',q:'«Mientras haya una pelota, siempre habrá una razón para creer.»',by:'',cr:'',t:'#ffb347'},
- {n:'Dejalo todo',s:'Determinación',q:'«Jugá cada partido como si fuera el que te va a cambiar la vida.»',by:'',cr:'',t:'#ff7a45'},
- {n:'Seguí',s:'Resistencia',q:'«No viniste hasta acá para dejar de creer ahora.»',by:'',cr:'',t:'#74b9e8'},
- {n:'Recordá',s:'Disciplina',q:'«Cuando todo te diga que pares, recordá por qué empezaste.»',by:'',cr:'',t:'#7be0a0'},
- {n:'Lo mejor',s:'Futuro',q:'«Tu historia todavía no llegó a la mejor parte.»',by:'',cr:'',t:'#00c853'}
+ {n:'Primer paso',s:'Ambición',q:'«No naciste para mirar cómo otros hacen historia.»',by:heroPhotoCredits[0],cr:'',t:'#00c853'},
+ {n:'Creé',s:'Orígenes',q:'«Mientras haya una pelota, siempre habrá una razón para creer.»',by:heroPhotoCredits[1],cr:'',t:'#ffb347'},
+ {n:'Dejalo todo',s:'Determinación',q:'«Jugá cada partido como si fuera el que te va a cambiar la vida.»',by:heroPhotoCredits[2],cr:'',t:'#ff7a45'},
+ {n:'Seguí',s:'Resistencia',q:'«No viniste hasta acá para dejar de creer ahora.»',by:heroPhotoCredits[3],cr:'',t:'#74b9e8'},
+ {n:'Recordá',s:'Disciplina',q:'«Cuando todo te diga que pares, recordá por qué empezaste.»',by:heroPhotoCredits[4],cr:'',t:'#7be0a0'},
+ {n:'Lo mejor',s:'Futuro',q:'«Tu historia todavía no llegó a la mejor parte.»',by:heroPhotoCredits[5],cr:'',t:'#00c853'}
 ];
 const ball=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#f2f3ef"/><path d="M0 ${-r*.38}l${r*.36} ${r*.27}-${r*.14} ${r*.43}h-${r*.44}l-${r*.14}-${r*.43}z" fill="#101110"/><path d="M0 ${-r*.38}V${-r}M${r*.36} ${-r*.11}L${r*.95} ${-r*.31}M${r*.22} ${r*.32}L${r*.58} ${r*.8}M-${r*.22} ${r*.32}L-${r*.58} ${r*.8}M-${r*.36} ${-r*.11}L-${r*.95} ${-r*.31}" stroke="#101110" stroke-width="${r*.05}" fill="none"/><circle r="${r}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/></g>`;
 const man=(x,y,k,r=0,extra='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})" fill="#080a07"><circle cy="-70" r="13"/><path d="M-16 -54h32l8 52-12 4-6 62h-12l-4-48-4 48h-12l-6-62-12-4z"/>${extra}</g>`;
@@ -24,7 +34,7 @@ const scene=(l,i)=>{
   lights()+`<rect y="330" width="400" height="140" fill="#0c100b"/><path d="M110 440Q200 330 215 322" stroke="${c}" stroke-width="3" stroke-dasharray="8 8" fill="none"/>`+ball(220,320,30)+man(110,432,.9),
   lights()+`<rect x="30" y="250" width="340" height="64" fill="${c}" opacity=".7"/><rect y="310" width="400" height="160" fill="#07080a"/>`+man(200,450,1.5,0,'<circle cx="-24" cy="-22" r="10" fill="#f2f3ef"/>')
  ][i];
- return `<div class="ph"><svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="#101110"/></linearGradient><radialGradient id="w${i}" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="470" fill="url(#g${i})"/>${sc}</svg><img src="fotos/0${i+1}.jpg" alt="" onerror="this.remove()"></div>`};
+ return `<div class="ph"><svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="#101110"/></linearGradient><radialGradient id="w${i}" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="470" fill="url(#g${i})"/>${sc}</svg><img src="${heroPhotos[i]}" alt="" loading="eager" decoding="async" onerror="this.remove()"></div>`};
 $('phs').innerHTML=legends.map(scene).join('');
 $('dots').innerHTML=legends.map((l,i)=>`<button aria-label="${l.n}" onclick="show(${i})"></button>`).join('');
 let cur=0,tm;
@@ -238,10 +248,39 @@ async function loadPlayers(term=''){
   const details=Object.fromEntries((detailsResult.data||[]).map(x=>[x.id,x]));
   el.innerHTML=people.map(p=>{
    const d=details[p.id]||{},avatar=avUrl(p),firstLetter=initial(p);
-   return '<article class="player-card"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText([d.favorite_position,d.favorite_club].filter(Boolean).join(' · ')||'Jugador JOGA')+'</small></div><span class="player-public">PÚBLICO</span></article>'
+   return '<article class="player-card"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText([d.favorite_position,d.favorite_club].filter(Boolean).join(' · ')||'Jugador JOGA')+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
   }).join('');
  }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
+
+async function openPublicProfile(userId){
+ const modal=$('public-profile-modal');if(!modal||!userId)return;
+ modal.hidden=false;document.body.classList.add('modal-open');
+ $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · NUMERACIÓN EN PREPARACIÓN';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';$('public-profile-fields').hidden=true;
+ const avatar=$('public-profile-avatar');avatar.style.backgroundImage='';$('public-profile-initial').textContent='J';
+ try{
+  const {data:profile,error}=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
+  if(error)throw error;
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}
+  $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
+  $('public-profile-username').textContent='@'+(profile.username||'jugador');
+  const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
+  const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
+  if(detailsError)console.warn('JOGA public profile details',detailsError);
+  const d=details||{};
+  $('public-profile-position').textContent=d.favorite_position||'Sin definir';
+  $('public-profile-club').textContent=d.favorite_club||'Sin definir';
+  $('public-profile-bio').textContent=d.bio||'Este jugador todavía no agregó una presentación.';
+  $('public-profile-fields').hidden=false;
+ }catch(error){console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
+}
+function closePublicProfile(){
+ const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
+}
+$('players-results')?.addEventListener('click',e=>{const button=e.target.closest('.player-view-btn');if(button)openPublicProfile(button.dataset.playerId)});
+$('public-profile-modal')?.addEventListener('click',e=>{if(e.target.closest('[data-close-public-profile]'))closePublicProfile()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
+
 window.jogaPlayersRefresh=loadPlayers;
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 function openCosmeticPreview(item){
