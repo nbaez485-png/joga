@@ -232,7 +232,7 @@ async function loadPlayerStats(userId=S&&S.user&&S.user.id){
 
 
 let playerSearchSeq=0,playerSearchTimer;
-const formatPlayerId=value=>value==null?'pendiente':String(value).padStart(4,'0');
+const formatPlayerId=value=>value==null?'pendiente':'#'+String(value).padStart(4,'0');
 const playerClean=s=>String(s||'').toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s_-]/gu,' ').replace(/\s+/g,' ').trim();
 async function loadPlayers(term=''){
  const el=$('players-results');if(!el)return;
@@ -250,7 +250,7 @@ async function loadPlayers(term=''){
   const details=Object.fromEntries((detailsResult.data||[]).map(x=>[x.id,x]));
   el.innerHTML=people.map(p=>{
    const d=details[p.id]||{},avatar=avUrl(p),firstLetter=initial(p);
-   return '<article class="player-card"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText('ID JOGA · '+formatPlayerId(p.player_number)+( [d.favorite_position,d.favorite_club].filter(Boolean).length?' · '+[d.favorite_position,d.favorite_club].filter(Boolean).join(' · '):''))+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
+   return '<article class="player-card"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText(formatPlayerId(p.player_number)+( [d.favorite_position,d.favorite_club].filter(Boolean).length?' · '+[d.favorite_position,d.favorite_club].filter(Boolean).join(' · '):''))+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
   }).join('');
  }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
@@ -266,7 +266,7 @@ async function openPublicProfile(userId){
   const {data:profile,error}=profileResult;if(error)throw error;
   if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
-  $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent='ID JOGA · '+formatPlayerId(profile.player_number);
+  $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
   const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
   if(detailsError)console.warn('JOGA public profile details',detailsError);
@@ -364,7 +364,7 @@ function render(){
  $('loc').textContent='@'+username;
  $('profile-home-name').textContent=displayName;
  $('profile-home-user').textContent='@'+username;
- $('profile-home-code').textContent='ID JOGA · '+formatPlayerId(P.player_number);
+ $('profile-home-code').textContent=formatPlayerId(P.player_number);
  $('profile-home-position').textContent=details.favorite_position||'Sin definir';
  $('profile-home-club').textContent=details.favorite_club||'Sin definir';
  $('profile-home-bio').textContent=details.bio||'Todavía no agregaste una presentación. Editá tu perfil para contar cómo jugás.';
