@@ -250,7 +250,7 @@ async function loadPlayers(term=''){
   const details=Object.fromEntries((detailsResult.data||[]).map(x=>[x.id,x]));
   el.innerHTML=people.map(p=>{
    const d=details[p.id]||{},avatar=avUrl(p),firstLetter=initial(p);
-   return '<article class="player-card"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText(formatPlayerId(p.player_number)+( [d.favorite_position,d.favorite_club].filter(Boolean).length?' · '+[d.favorite_position,d.favorite_club].filter(Boolean).join(' · '):''))+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
+   return '<article class="player-card player-card-clickable" data-profile-id="'+safeText(p.id)+'" tabindex="0"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText(formatPlayerId(p.player_number)+( [d.favorite_position,d.favorite_club].filter(Boolean).length?' · '+[d.favorite_position,d.favorite_club].filter(Boolean).join(' · '):''))+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
   }).join('');
  }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
@@ -280,7 +280,8 @@ async function openPublicProfile(userId){
 function closePublicProfile(){
  const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
 }
-$('players-results')?.addEventListener('click',e=>{const button=e.target.closest('.player-view-btn');if(button)openPublicProfile(button.dataset.playerId)});
+$('players-results')?.addEventListener('click',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card)openPublicProfile(card.dataset.profileId)});
+$('players-results')?.addEventListener('keydown',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(card.dataset.profileId)}});
 $('public-profile-modal')?.addEventListener('click',e=>{if(e.target.closest('[data-close-public-profile]'))closePublicProfile()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
 
