@@ -170,7 +170,7 @@ async function loadProfileExtras(userId){
   if(nextEl)nextEl.innerHTML='<h3>Actividad no disponible.</h3><p>Tu ficha está lista, pero no pudimos actualizar las estadísticas.</p><button class="home-next-match-btn" type="button" onclick="tab(&quot;play&quot;)">Ir a jugar <span>→</span></button>';
  }
 }
-let RANK_SPRITE_DATA='';const RING_FRAME_DATA={};function ringSrc(key){return RING_FRAME_DATA[key]||RANK_SPRITE_DATA;}
+let RANK_SPRITE_DATA='';const RING_FRAME_DATA={};function ringSrc(key){if(key==='creator_ring')return 'assets/rings/creator_ring.svg?v=20261128-9';return RING_FRAME_DATA[key]||RANK_SPRITE_DATA;}
 async function buildRingFrames(){
  const atlas=new Image();
  atlas.src=RANK_SPRITE_DATA;
@@ -179,6 +179,7 @@ async function buildRingFrames(){
  const keys=['bronze_ring','silver_ring','gold_ring','platinum_ring','diamond_ring','elite_ring','creator_ring','epic_ring','legendary_ring'];
  const cell=128,pad=16,size=cell+pad*2;
  for(let i=0;i<keys.length;i++){
+  if(keys[i]==='creator_ring')continue;
   const x=(i%3)*cell,y=Math.floor(i/3)*cell,canvas=document.createElement('canvas');
   canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext('2d');
