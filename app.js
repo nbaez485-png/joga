@@ -170,7 +170,7 @@ async function loadProfileExtras(userId){
   if(nextEl)nextEl.innerHTML='<h3>Actividad no disponible.</h3><p>Tu ficha está lista, pero no pudimos actualizar las estadísticas.</p><button class="home-next-match-btn" type="button" onclick="tab(&quot;play&quot;)">Ir a jugar <span>→</span></button>';
  }
 }
-let RANK_SPRITE_DATA='';const RING_FRAME_DATA={};function ringSrc(key){if(key==='creator_ring')return 'assets/rings/creator_ring.svg?v=20261128-9';return RING_FRAME_DATA[key]||RANK_SPRITE_DATA;}
+let RANK_SPRITE_DATA='';const RING_FRAME_DATA={};function ringSrc(key){if(key==='creator_ring')return 'assets/rings/creator_ring.webp?v=20261128-10';return RING_FRAME_DATA[key]||RANK_SPRITE_DATA;}
 async function buildRingFrames(){
  const atlas=new Image();
  atlas.src=RANK_SPRITE_DATA;
