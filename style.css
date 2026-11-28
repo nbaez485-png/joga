@@ -988,8 +988,8 @@ img.ring-art[class*="ring-"]{background:transparent!important;border:0!important
 .profile-profile-cover .profile-banner{overflow:hidden!important;border-radius:17px!important}
 .profile-avatar-wrap{width:116px;height:116px;overflow:visible!important;isolation:isolate;z-index:2}
 .profile-ring-stage{inset:-32px!important;overflow:visible!important;width:auto;height:auto}
-.profile-ring-stage .ring-art{width:180px!important;height:180px!important;max-width:none!important;max-height:none!important}
-.profile-home{padding-left:30px!important;padding-right:30px!important}
+.profile-ring-stage .ring-art{width:172px!important;height:172px!important;max-width:none!important;max-height:none!important}
+.profile-home{padding-left:32px!important;padding-right:32px!important}
 .profile-hero{position:relative;z-index:2}
 .cosmetic-demo{overflow:visible!important;width:92px;height:92px;position:relative;isolation:isolate}
 .cosmetic-ring-stage{inset:-28px!important;overflow:visible!important}
@@ -1025,4 +1025,4 @@ img.ring-art[class*="ring-"]{background:transparent!important;border:0!important
 .player-view-btn span{margin-left:3px}
 .player-card{align-items:center}
 body.modal-open{overflow:hidden}
-@media(max-width:380px){.profile-home{padding-left:24px!important;padding-right:24px!important}.profile-hero{gap:12px}.profile-ring-stage .ring-art{width:168px!important;height:168px!important}.public-profile-panel{padding-left:16px;padding-right:16px}.public-profile-cover{margin-left:-16px;margin-right:-16px}}
+@media(max-width:380px){.profile-home{padding-left:24px!important;padding-right:24px!important}.profile-hero{gap:12px}.profile-ring-stage .ring-art{width:160px!important;height:160px!important}.public-profile-panel{padding-left:16px;padding-right:16px}.public-profile-cover{margin-left:-16px;margin-right:-16px}}
