@@ -53,5 +53,5 @@ check('Cache versions synchronized after profile/visual updates',()=>{assert(htm
 
 
 check('Photo failure reveals illustration fallback',()=>{assert(app.includes('onerror="this.remove();this.previousElementSibling.style.opacity=1"'),'Photo fallback does not restore the SVG scene')});
-\nconsole.log(checks.map(c=>(c.ok?'PASS':'FAIL')+' '+c.name+(c.error?' — '+c.error:'')).join('\n'));
+console.log(checks.map(c=>(c.ok?'PASS':'FAIL')+' '+c.name+(c.error?' — '+c.error:'')).join('\n'));
 if(checks.some(c=>!c.ok))process.exitCode=1;
