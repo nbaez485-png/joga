@@ -9,7 +9,7 @@ const heroPhotos=[
  'https://images.unsplash.com/photo-1748111404689-490e9a62b885?auto=format&fit=crop&w=1000&q=82',
  'https://images.unsplash.com/photo-1762644085617-39aa30dd9c52?auto=format&fit=crop&w=1000&q=82'
 ];
-const heroPhotoCredits=['Patrick Konior / Unsplash','Bhong Bahala / Unsplash','Bruno Cal / Unsplash','Nihar Reddy Jangam / Unsplash','Salah Regouane / Unsplash','Alex Harwood / Unsplash'];
+const heroPhotoCredits=['Foto: Patrick Konior / Unsplash','Foto: Bhong Bahala / Unsplash','Foto: Bruno Cal / Unsplash','Foto: Nihar Reddy Jangam / Unsplash','Foto: Salah Regouane / Unsplash','Foto: Alex Harwood / Unsplash'];
 
 const legends=[
  {n:'Primer paso',s:'Ambición',q:'«No naciste para mirar cómo otros hacen historia.»',by:heroPhotoCredits[0],cr:'',t:'#00c853'},
