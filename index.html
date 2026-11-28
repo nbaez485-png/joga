@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="style.css?v=20261128-40">
+<link rel="stylesheet" href="style.css?v=20261128-41">
 </head>
 <body>
 <div class="stage"><div class="app" id="app">
@@ -103,7 +103,9 @@
  <small id="pmail" style="text-align:center;margin-top:14px"></small>
 </form></section>
 <section class="view" id="v-customize"><div class="customize-page"><h2>Personalización</h2><p>Elegí los estilos que desbloqueaste. Cada rango y cada efecto tiene su propia identidad.</p>
-<h3 class="cosmetic-subtitle">Rangos</h3><div class="cosmetic-grid" id="ring-ranks-grid"></div><div class="cosmetic-grid" id="ring-effects-grid" hidden></div><div class="cosmetic-grid" id="ring-exclusive-grid" hidden></div><h3 class="cosmetic-subtitle">Banners</h3><div class="cosmetic-grid" id="banner-grid"></div><p class="cosmetic-note" id="cosmetic-note"></p><div class="cosmetic-preview" id="cosmetic-preview" hidden><div class="cosmetic-preview-backdrop" data-preview-close></div><div class="cosmetic-preview-panel"><button class="cosmetic-preview-close" type="button" data-preview-close aria-label="Cerrar">×</button><p class="preview-eyebrow">VISTA PREVIA</p><div class="preview-profile" id="preview-profile"><div class="preview-banner" id="preview-banner"></div><div class="preview-profile-avatar"><div id="preview-ring-art" class="ring-art" aria-hidden="true"></div><div class="preview-avatar-inner" id="preview-profile-avatar-inner">J</div></div><div class="preview-profile-identity"><b id="preview-profile-name">Jugador JOGA</b><span id="preview-profile-user">@jugador</span></div></div><h3 id="preview-cosmetic-name"></h3><p id="preview-cosmetic-desc"></p><button class="btn primary" id="preview-equip" type="button"></button></div></div><button class="btn ghost" type="button" onclick="tab('me')">Volver al perfil</button></div></section>
+<h3 class="cosmetic-subtitle">Rangos</h3><div class="cosmetic-grid" id="ring-ranks-grid"></div><div class="cosmetic-grid" id="ring-effects-grid" hidden></div><div class="cosmetic-grid" id="ring-exclusive-grid" hidden></div><h3 class="cosmetic-subtitle">Banners</h3><div class="cosmetic-grid" id="banner-grid"></div><p class="cosmetic-note" id="cosmetic-note"></p>
+<div class="public-profile-modal" id="public-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="public-profile-name"><div class="public-profile-backdrop" data-close-public-profile></div><section class="public-profile-panel"><button type="button" class="public-profile-close" aria-label="Cerrar perfil" data-close-public-profile>×</button><div class="public-profile-cover"><div class="public-profile-banner"></div><div class="public-profile-avatar" id="public-profile-avatar"><span id="public-profile-initial">J</span></div></div><div class="public-profile-info"><span class="public-profile-eyebrow">JOGA · JUGADOR</span><h2 id="public-profile-name">Jugador</h2><span id="public-profile-username">@jugador</span><div class="public-profile-id" id="public-profile-id">ID JOGA</div><div class="public-profile-fields" id="public-profile-fields"><div><small>POSICIÓN</small><b id="public-profile-position">—</b></div><div><small>CLUB</small><b id="public-profile-club">—</b></div></div><p id="public-profile-bio"></p></div><button class="btn ghost public-profile-close-action" type="button" data-close-public-profile>Cerrar perfil</button></section></div>
+<div class="cosmetic-preview" id="cosmetic-preview" hidden><div class="cosmetic-preview-backdrop" data-preview-close></div><div class="cosmetic-preview-panel"><button class="cosmetic-preview-close" type="button" data-preview-close aria-label="Cerrar">×</button><p class="preview-eyebrow">VISTA PREVIA</p><div class="preview-profile" id="preview-profile"><div class="preview-banner" id="preview-banner"></div><div class="preview-profile-avatar"><div id="preview-ring-art" class="ring-art" aria-hidden="true"></div><div class="preview-avatar-inner" id="preview-profile-avatar-inner">J</div></div><div class="preview-profile-identity"><b id="preview-profile-name">Jugador JOGA</b><span id="preview-profile-user">@jugador</span></div></div><h3 id="preview-cosmetic-name"></h3><p id="preview-cosmetic-desc"></p><button class="btn primary" id="preview-equip" type="button"></button></div></div><button class="btn ghost" type="button" onclick="tab('me')">Volver al perfil</button></div></section>
 <section class="view" id="v-settings"><div class="settings-page"><h2>Configuración</h2><p>Cuenta y preferencias, separado de tu perfil de jugador.</p><div class="settings-card"><h3>Cuenta</h3><p id="settings-email"></p><button class="btn ghost" type="button" id="settings-signout">Cerrar sesión</button></div><button class="btn ghost" type="button" onclick="tab('me')">Volver al perfil</button></div></section></main>
 <nav class="dock" aria-label="Principal">
  <button class="t on" data-t="home" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3z"/></svg>Inicio</button>
@@ -140,7 +142,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 </div></div>
-<script src="app.js?v=20261128-40"></script>
-<script src="matches.js?v=20261128-40"></script>
+<script src="app.js?v=20261128-41"></script>
+<script src="matches.js?v=20261128-41"></script>
 </body>
 </html>
