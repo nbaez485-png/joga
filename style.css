@@ -171,3 +171,26 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 /* Bottom navigation: exactly four destinations */
 .dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important}
 .dock .create-dock{grid-column:3!important;grid-row:1!important}
+
+/* Ring frame must extend beyond the circular avatar; never clip the artwork to avatar bounds */
+#v-me .profile-profile-cover,
+#v-me .profile-hero,
+#v-me .profile-avatar-wrap,
+#v-me .profile-ring-stage{overflow:visible!important;clip-path:none!important;mask:none!important}
+#v-me .profile-avatar-wrap{width:148px!important;height:148px!important;min-width:148px!important;flex:0 0 148px!important;position:relative!important;isolation:isolate!important;border-radius:0!important;padding:0!important;background:transparent!important}
+#v-me .profile-ring-stage{position:absolute!important;inset:-12px!important;width:auto!important;height:auto!important;z-index:1!important;pointer-events:none!important}
+#v-me .profile-ring-stage .ring-art{position:absolute!important;left:50%!important;top:50%!important;width:184px!important;height:184px!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;overflow:visible!important;clip-path:none!important;mask:none!important;z-index:1!important}
+#v-me .profile-avatar-wrap .av{position:absolute!important;left:50%!important;top:50%!important;width:88px!important;height:88px!important;min-width:88px!important;transform:translate(-50%,-50%)!important;border-radius:50%!important;overflow:hidden!important;clip-path:circle(50%)!important;z-index:2!important;border:0!important;box-shadow:none!important}
+@media(max-width:380px){#v-me .profile-avatar-wrap{width:136px!important;height:136px!important;min-width:136px!important;flex-basis:136px!important}#v-me .profile-ring-stage .ring-art{width:172px!important;height:172px!important}}
+
+/* Player profile identity: remove the loud ID box and integrate it into the banner/avatar composition */
+#v-me .profile-profile-cover{position:relative!important;overflow:visible!important}
+#v-me .profile-profile-cover .profile-banner{height:112px!important;margin:6px 0 0!important;border-radius:18px!important;position:relative!important}
+#v-me .profile-profile-cover .profile-hero{align-items:flex-end!important;gap:12px!important;margin-top:-34px!important;padding:0 10px!important}
+#v-me .profile-identity{min-width:0!important;padding:0 0 8px!important}
+#v-me .profile-identity h2{font-size:clamp(24px,7vw,32px)!important;line-height:.95!important;overflow-wrap:anywhere!important}
+#v-me .profile-profile-cover .profile-player-tag{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;width:auto!important;max-width:100%!important;margin:5px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#v-me .profile-profile-cover .profile-player-tag small{font-size:9px!important;letter-spacing:1px!important;color:#9ca79d!important;white-space:nowrap!important}
+#v-me .profile-profile-cover .profile-player-tag b{font:700 12px/1 var(--mono)!important;letter-spacing:.5px!important;color:#d7e4d8!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+#v-me .profile-profile-cover .profile-player-tag:before{content:"";width:3px;height:14px;flex:none;background:var(--ac);border-radius:2px;opacity:.65}
+@media(max-width:380px){#v-me .profile-profile-cover .profile-hero{gap:8px!important;padding:0 6px!important}#v-me .profile-identity h2{font-size:24px!important}#v-me .profile-profile-cover .profile-player-tag{gap:5px!important}#v-me .profile-profile-cover .profile-player-tag b{font-size:11px!important}}
