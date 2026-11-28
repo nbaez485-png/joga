@@ -255,69 +255,44 @@ async function loadPlayers(term=''){
  }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
 
+let publicProfileRequestSeq=0;
 async function openPublicProfile(userId){
- const modal=$('public-profile-modal');if(!modal||!userId)return;
+ const modal=$('public-profile-modal');if(!modal||!userId||!S)return;
+ const requestSeq=++publicProfileRequestSeq;
  modal.hidden=false;document.body.classList.add('modal-open');
  $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · pendiente';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';$('public-profile-fields').hidden=true;
  const avatar=$('public-profile-avatar');avatar.style.backgroundImage='';$('public-profile-initial').textContent='J';
+ const banner=$('public-profile-banner');if(banner)banner.style.backgroundImage='';
  try{
   let profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility,player_number').eq('id',userId).maybeSingle();
+  if(requestSeq!==publicProfileRequestSeq)return;
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
+  if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
   if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
   const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
+  if(requestSeq!==publicProfileRequestSeq)return;
   if(detailsError)console.warn('JOGA public profile details',detailsError);
   const d=details||{};
   $('public-profile-position').textContent=d.favorite_position||'Sin definir';
   $('public-profile-club').textContent=d.favorite_club||'Sin definir';
   $('public-profile-bio').textContent=d.bio||'Este jugador todavía no agregó una presentación.';
   $('public-profile-fields').hidden=false;
- }catch(error){console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
+ }catch(error){if(requestSeq!==publicProfileRequestSeq)return;console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
 }
 function closePublicProfile(){
- const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
+ publicProfileRequestSeq++;const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
 }
-$('players-results')?.addEventListener('click',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card)openPublicProfile(card.dataset.profileId)});
+$('players-results')?.addEventListener('click',e=>{const viewButton=e.target.closest('.player-view-btn[data-player-id]'),card=e.target.closest('.player-card[data-profile-id]');const userId=viewButton?.dataset.playerId||card?.dataset.profileId;if(userId)openPublicProfile(userId)});
 $('players-results')?.addEventListener('keydown',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(card.dataset.profileId)}});
 $('public-profile-modal')?.addEventListener('click',e=>{if(e.target.closest('[data-close-public-profile]'))closePublicProfile()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
 
 window.jogaPlayersRefresh=loadPlayers;
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
-function openCosmeticPreview(item){
- const modal=$('cosmetic-preview');if(!modal)return;
- const owned=COS.creator||COS.inventory.includes(item.item_key);
- const art=$('preview-ring-art'),banner=$('preview-banner'),name=$('preview-cosmetic-name'),desc=$('preview-cosmetic-desc'),btn=$('preview-equip');
- const profileName=$('preview-profile-name'),profileUser=$('preview-profile-user'),avatar=$('preview-profile-avatar-inner');
- const equippedRing=COS.catalog.find(x=>x.item_key===COS.equipped.ring);
- const equippedBanner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
- const ring=item.slot==='ring'?item:equippedRing;
- const bannerItem=item.slot==='banner'?item:equippedBanner;
- art.hidden=!ring;
- art.style.setProperty('background-image',ring?'url("'+ringSrc(ring.item_key)+'")':'','important');
- art.className='ring-art '+(ring?ring.css_class:'ring-none');
- banner.style.setProperty('background-image','url("assets/banners/'+(bannerItem?bannerItem.item_key:'starter_banner')+'.svg?v=20261128-8")','important');
- if(P){
-  profileName.textContent=P.display_name||'Jugador JOGA';
-  profileUser.textContent='@'+(P.username||'jugador');
-  const image=avUrl(P);
-  avatar.style.backgroundImage=image?'url("'+image+'")':'';
-  avatar.textContent=image?'':initial(P);
- }else{profileName.textContent='Jugador JOGA';profileUser.textContent='@jugador';avatar.textContent='J';}
- name.textContent=item.display_name;
- desc.textContent=item.slot==='banner'
-  ? 'Vista previa del banner en tu perfil, con tu aro y tu foto.'
-  : (item.animated?'Vista previa animada del aro alrededor de tu foto.':'Vista previa del aro de rango en tu perfil.');
- const current=item.slot==='ring'?COS.equipped.ring:COS.equipped.banner;
- btn.textContent=current===item.item_key?'Ya está equipado':owned?'Equipar en mi perfil':'Todavía bloqueado';
- btn.disabled=!owned||current===item.item_key;
- btn.onclick=async()=>{const ok=await equipCosmetic(item.item_key);if(ok)modal.hidden=true;};
- modal.hidden=false;
-}
-document.addEventListener('click',e=>{if(e.target.closest('[data-preview-close]'))$('cosmetic-preview').hidden=true});
 
 function renderCosmetics(){
  const rankKeys=['bronze_ring','silver_ring','gold_ring','platinum_ring','diamond_ring'];
@@ -336,13 +311,13 @@ function renderCosmetics(){
  card.innerHTML='<div class="cosmetic-demo '+item.css_class+'"><div class="cosmetic-ring-stage"><div class="ring-art '+item.css_class+'" aria-hidden="true"></div></div><div class="cosmetic-avatar">J</div></div><h3></h3><small></small><span class="cosmetic-status"></span>';const demo=card.querySelector('.cosmetic-demo'),stage=card.querySelector('.cosmetic-ring-stage'),art=card.querySelector('.ring-art'),avatar=card.querySelector('.cosmetic-avatar');[['position','relative'],['width','128px'],['height','128px'],['margin','8px auto 12px'],['overflow','visible'],['display','block']].forEach(([k,v])=>demo.style.setProperty(k,v,'important'));[['position','absolute'],['inset','-22px'],['overflow','visible'],['pointer-events','none']].forEach(([k,v])=>stage.style.setProperty(k,v,'important'));[['position','absolute'],['left','50%'],['top','50%'],['width','128px'],['height','128px'],['transform','translate(-50%,-50%)'],['background-size','contain'],['background-position','center'],['background-repeat','no-repeat'],['z-index','1']].forEach(([k,v])=>art.style.setProperty(k,v,'important'));[['position','absolute'],['inset','auto'],['left','50%'],['top','50%'],['transform','translate(-50%,-50%)'],['width','64px'],['height','64px'],['min-width','64px'],['margin','0'],['padding','0'],['box-sizing','border-box'],['display','grid'],['place-items','center'],['font-size','26px'],['line-height','1'],['text-align','center'],['z-index','2'],['border-radius','50%'],['overflow','hidden']].forEach(([k,v])=>avatar.style.setProperty(k,v,'important'));art.style.setProperty('background-image','url("'+ringSrc(item.item_key)+'")','important');
  card.querySelector('h3').textContent=item.display_name;
  card.querySelector('small').textContent=item.animated?'Animado':'Estático';
- card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Vista previa · equipar':'Bloqueado · ver';
- card.addEventListener('click',()=>openCosmeticPreview(item));
+ card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Bloqueado';
+ card.addEventListener('click',async()=>{if(!owned){toast('Este cosmético todavía está bloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});
  const target=rankKeys.includes(item.item_key)?rankGrid:exclusiveGrid;
  if(target)target.append(card)
  }
  
- const bg=$('banner-grid');if(bg){bg.innerHTML='';for(const item of banners){const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';card.querySelector('.banner-demo').style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-8")','important');card.querySelector('h3').textContent=item.display_name;card.querySelector('small').textContent=item.animated?'Animado':'Estático';card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Vista previa · equipar':'Bloqueado · ver';card.addEventListener('click',()=>openCosmeticPreview(item));bg.append(card)}}
+ const bg=$('banner-grid');if(bg){bg.innerHTML='';for(const item of banners){const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';card.querySelector('.banner-demo').style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-8")','important');card.querySelector('h3').textContent=item.display_name;card.querySelector('small').textContent=item.animated?'Animado':'Estático';card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Bloqueado';card.addEventListener('click',async()=>{if(!owned){toast('Este banner todavía está bloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});bg.append(card)}}
  if(effectGrid){effectGrid.hidden=true;if(effectGrid.previousElementSibling)effectGrid.previousElementSibling.hidden=true;}
  if(exclusiveGrid){exclusiveGrid.hidden=false;if(exclusiveGrid.previousElementSibling)exclusiveGrid.previousElementSibling.hidden=false;}
  const bannerGrid=$('banner-grid');if(bannerGrid){bannerGrid.hidden=false;if(bannerGrid.previousElementSibling)bannerGrid.previousElementSibling.hidden=false;}
