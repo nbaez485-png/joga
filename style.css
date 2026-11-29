@@ -421,3 +421,17 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .profile-tag-option.selected:after{content:'✓ EQUIPADO';display:inline-block;margin-left:6px;font-size:8px;letter-spacing:.5px;color:inherit;opacity:.8}
 .profile-tag-option.selected{filter:brightness(1.13)}
 @media(max-width:400px){.profile-banner-tags{top:7px;left:6px;right:6px;gap:4px}.profile-banner-tags .profile-tag-chip{font-size:10px!important;min-height:22px;padding:3px 7px!important}}
+
+/* JOGA · Lista de espera: switch compacto, accesible y alineado */
+.match-sheet .waitlist-option{margin:16px 0 10px;padding:13px 14px;background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.match-sheet .waitlist-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;cursor:pointer;color:var(--tx);font-size:14px;line-height:1.3}
+.match-sheet .waitlist-toggle-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.match-sheet .waitlist-toggle-copy strong{font-size:14px;color:var(--tx);font-weight:800}
+.match-sheet .waitlist-toggle-copy small{font-size:11px;color:var(--mu);line-height:1.45;font-weight:500}
+.match-sheet .waitlist-switch{position:relative;flex:0 0 48px;width:48px;height:28px;display:block}
+.match-sheet .waitlist-switch input{position:absolute!important;inset:0!important;width:48px!important;height:28px!important;min-height:0!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer!important;z-index:2}
+.match-sheet .waitlist-switch-track{position:absolute;inset:0;border-radius:999px;background:#3a3d37;border:1px solid #555950;transition:background .2s,border-color .2s}
+.match-sheet .waitlist-switch-track:after{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#f2f3ef;transition:transform .2s}
+.match-sheet .waitlist-switch input:checked+.waitlist-switch-track{background:var(--ac);border-color:var(--ac)}
+.match-sheet .waitlist-switch input:checked+.waitlist-switch-track:after{transform:translateX(20px);background:#111}
+.match-sheet .waitlist-switch input:focus-visible+.waitlist-switch-track{outline:2px solid var(--ac);outline-offset:3px}
