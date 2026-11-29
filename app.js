@@ -366,8 +366,8 @@ const PROFILE_TAG_OPTIONS=[
  {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['The One','Creador','admid','El Rey','Aura','The God']}
 ];
 const PROFILE_TAG_LOCKED=new Set(['The One','Creador','admid','El Rey','Aura','The God']);
-const PROFILE_TAG_AUTHORIZED_USER='lezzer';
-function canEquipExclusiveTags(){return String(P?.username||'').toLowerCase()===PROFILE_TAG_AUTHORIZED_USER;}
+const PROFILE_TAG_AUTHORIZED_USER_ID='80ce44af-d63d-4b00-a946-50afeff3b581';
+function canEquipExclusiveTags(){return String(S?.user?.id||'')===PROFILE_TAG_AUTHORIZED_USER_ID;}
 let selectedProfileTags=[];
 const cleanTag=value=>String(value||'').trim().replace(/\s+/g,' ').slice(0,18);
 const isD1Tag=value=>String(value||'').toUpperCase()==='D1';
