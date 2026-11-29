@@ -279,6 +279,10 @@ function openReportDialog(userId,contentType='profile'){
  if(!S||!userId||userId===S.user.id){toast('No podés reportar tu propio perfil.');return}
  reportTargetUserId=userId;reportContentType=contentType;
  const modal=$('content-report-modal');if(!modal)return;
+ const targetName=$('public-profile-name')?.textContent?.trim()||'Jugador';
+ const targetId=$('public-profile-id')?.textContent?.trim()||'ID JOGA · —';
+ $('content-report-target-name').textContent=targetName;
+ $('content-report-target-id').textContent=targetId;
  $('content-report-details').value='';
  $('content-report-error').textContent='';
  $('content-report-reason').value='sexual_content';
