@@ -172,51 +172,14 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important}
 .dock .create-dock{grid-column:3!important;grid-row:1!important}
 
-/* Profile ring and avatar are independent layers. Only the photo is circular. */
-#v-me .profile-profile-cover,
-#v-me .profile-hero,
-#v-me .profile-avatar-wrap,
-#v-me .profile-ring-stage,
-#v-me #profile-ring-art,
-.cosmetic-ring-stage,
-.cosmetic-ring-stage .ring-art{
- overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;
- mask:none!important;-webkit-mask:none!important;
-}
-#v-me .profile-avatar-wrap{
- width:148px!important;height:148px!important;min-width:148px!important;flex:0 0 148px!important;
- position:relative!important;isolation:isolate!important;border-radius:0!important;padding:0!important;
- background:transparent!important;overflow:visible!important;
-}
-#v-me .profile-ring-stage{
- position:absolute!important;inset:-18px!important;width:auto!important;height:auto!important;
- z-index:1!important;pointer-events:none!important;border:0!important;border-radius:0!important;
-}
-#v-me #profile-ring-art{
- position:absolute!important;left:50%!important;top:50%!important;
- width:184px!important;height:184px!important;max-width:none!important;max-height:none!important;
- transform:translate(-50%,-50%)!important;object-fit:contain!important;
- background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
- border:0!important;border-radius:0!important;overflow:visible!important;contain:none!important;z-index:1!important;
-}
-#v-me .profile-avatar-wrap .av{
- position:absolute!important;left:50%!important;top:50%!important;
- width:96px!important;height:96px!important;min-width:96px!important;
- transform:translate(-50%,-50%)!important;border-radius:50%!important;overflow:hidden!important;
- clip-path:none!important;z-index:2!important;border:0!important;box-shadow:none!important;
- background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-}
-@media(max-width:380px){
- #v-me .profile-avatar-wrap{width:136px!important;height:136px!important;min-width:136px!important;flex-basis:136px!important}
- #v-me .profile-ring-stage{inset:-18px!important}
- #v-me #profile-ring-art{width:172px!important;height:172px!important}
- #v-me .profile-avatar-wrap .av{width:90px!important;height:90px!important;min-width:90px!important}
-}
-
+/* Avatar styling after removing the ring cosmetics system. */
+#v-me .profile-avatar-wrap{width:116px!important;height:116px!important;min-width:116px!important;flex:0 0 116px!important;position:relative!important;isolation:isolate!important;border-radius:50%!important;padding:0!important;background:transparent!important;overflow:hidden!important}
+#v-me .profile-avatar-wrap .av{width:106px!important;height:106px!important;position:relative!important;border:0!important;box-shadow:none!important;border-radius:50%!important;overflow:hidden!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+@media(max-width:380px){#v-me .profile-avatar-wrap{width:100px!important;height:100px!important;min-width:100px!important;flex-basis:100px!important}#v-me .profile-avatar-wrap .av{width:92px!important;height:92px!important}}
 /* Player profile identity: remove the loud ID box and integrate it into the banner/avatar composition */
 #v-me .profile-profile-cover{position:relative!important;isolation:isolate!important;overflow:visible!important;min-height:172px!important}
 #v-me .profile-profile-cover .profile-banner{position:absolute!important;inset:0!important;height:100%!important;margin:0!important;border-radius:18px!important;z-index:0!important;background-size:cover!important;background-position:center!important}
-#v-me .profile-profile-cover .profile-banner:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(3,6,5,.66),rgba(3,6,5,.36) 65%,rgba(3,6,5,.52))!important;z-index:0!important}
+#v-me .profile-profile-cover .profile-banner:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(3,6,5,.42),rgba(3,6,5,.20) 65%,rgba(3,6,5,.34))!important;z-index:0!important}
 #v-me .profile-profile-cover .profile-hero{position:relative!important;z-index:1!important;align-items:center!important;gap:12px!important;margin:0!important;padding:14px 10px!important;min-height:172px!important;background:transparent!important}
 #v-me .profile-identity{min-width:0!important;padding:0!important;position:relative!important;z-index:2!important;text-shadow:0 2px 8px #000,0 1px 2px #000!important}
 #v-me .profile-identity h2{font-size:clamp(24px,7vw,32px)!important;line-height:.95!important;overflow-wrap:anywhere!important}
@@ -224,15 +187,6 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 #v-me .profile-profile-cover .profile-player-tag small{font-size:9px!important;letter-spacing:1px!important;color:#d0d7d0!important;white-space:nowrap!important}
 #v-me .profile-profile-cover .profile-player-tag b{font:700 12px/1 var(--mono)!important;letter-spacing:.5px!important;color:#e4eee5!important;text-shadow:0 1px 5px #000!important;overflow-wrap:anywhere!important}
 @media(max-width:380px){#v-me .profile-profile-cover .profile-hero{gap:8px!important;padding:12px 6px!important;min-height:156px!important}#v-me .profile-identity h2{font-size:24px!important}#v-me .profile-profile-cover{min-height:156px!important}#v-me .profile-profile-cover .profile-player-tag{gap:5px!important}#v-me .profile-profile-cover .profile-player-tag b{font-size:11px!important}}
-
-/* Creator: single transparent raster frame, tightly trimmed to its artwork. */
-#v-me #profile-ring-art.ring-creator{
- width:184px!important;height:184px!important;max-width:none!important;max-height:none!important;
- object-fit:contain!important;object-position:center!important;
- background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
- border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
-}
-#v-me .profile-ring-stage,#v-me .profile-avatar-wrap,#v-me .profile-profile-cover,#v-me .profile-hero{overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;}
 
 /* JOGA media/report dialog */
 .content-report-modal[hidden]{display:none!important}
@@ -298,3 +252,11 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 
 /* Single transparent PNG ring. Never mask or crop this artwork: its transparent pixels are part of the file. */
 .ring-art.ring-static-image{background-color:transparent!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;mask:none!important;-webkit-mask:none!important;mask-image:none!important;-webkit-mask-image:none!important;filter:none!important;animation:none!important;}
+
+/* JOGA banners: restrained metallic sheen only on premium/special cards. */
+.banner-demo{position:relative;overflow:hidden;background-position:center;background-size:cover!important}
+.banner-elite,.banner-creator,.banner-prism{position:relative;overflow:hidden}
+.banner-elite:before,.banner-prism:before,.banner-demo.banner-elite:before,.banner-demo.banner-prism:before{content:"";position:absolute;inset:-40% -70%;pointer-events:none;background:linear-gradient(105deg,transparent 43%,rgba(255,255,255,.04) 47%,rgba(255,255,255,.32) 50%,rgba(255,255,255,.07) 53%,transparent 58%);transform:translateX(-65%);animation:joga-banner-sheen 7s ease-in-out infinite}
+.banner-creator:before,.banner-demo.banner-creator:before{content:"";position:absolute;inset:-40% -70%;pointer-events:none;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.08) 49%,rgba(255,255,255,.2) 50%,transparent 54%);transform:translateX(-80%);animation:joga-banner-sheen 12s ease-in-out infinite}
+@keyframes joga-banner-sheen{0%,12%{transform:translateX(-75%)}55%,100%{transform:translateX(75%)}}
+@media(prefers-reduced-motion:reduce){.banner-elite:before,.banner-prism:before,.banner-creator:before,.banner-demo.banner-elite:before,.banner-demo.banner-prism:before,.banner-demo.banner-creator:before{animation:none!important}}
