@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="style.css?v=20261129-86">
+<link rel="stylesheet" href="style.css?v=20261129-87">
 </head>
 <body>
 <div class="stage"><div class="app" id="app">
@@ -57,7 +57,8 @@
 <section class="view" id="v-academy"><div class="academy-page"><div class="academy-hero"><span class="home-next-eyebrow">JOGA · ACADEMIA</span><h1>El talento<br>también se entrena.</h1><p>Aprendé movimientos, fundamentos y trucos para llevar a la cancha.</p><span class="academy-status">CONTENIDO EN PREPARACIÓN</span></div><div class="sec"><h2>Tu entrenamiento</h2></div><div class="academy-course-grid"><article><span class="course-no">01</span><b>Control y primer toque</b><p>Cómo recibir, orientar y proteger la pelota.</p><span class="course-state">PRÓXIMAMENTE</span></article><article><span class="course-no">02</span><b>Regate y cambios de ritmo</b><p>Engaños simples para ganar espacio.</p><span class="course-state">PRÓXIMAMENTE</span></article><article><span class="course-no">03</span><b>Pase y visión</b><p>Elegí mejor y jugá más rápido.</p><span class="course-state">PRÓXIMAMENTE</span></article><article><span class="course-no">04</span><b>Defensa y marca</b><p>Timing, postura y lectura del rival.</p><span class="course-state">PRÓXIMAMENTE</span></article><article><span class="course-no">05</span><b>Fútbol callejero</b><p>Recursos, creatividad y juego corto.</p><span class="course-state">PRÓXIMAMENTE</span></article><article><span class="course-no">06</span><b>Entrenamiento físico</b><p>Agilidad, resistencia y coordinación.</p><span class="course-state">PRÓXIMAMENTE</span></article></div><button class="btn ghost academy-back" type="button" onclick="tab('explore')">← Volver a explorar</button></div></section>
 <section class="view" id="v-community"><div class="community-page">
  <div class="community-hero"><span class="home-next-eyebrow">JOGA · COMUNIDAD</span><h1>La cancha<br>nos conecta.</h1><p>El fútbol no termina cuando termina el partido. Este es el punto de encuentro de todos los jugadores.</p></div>
- <section class="community-chat">
+ <div class="community-shortcuts" aria-label="Accesos de comunidad"><button type="button" class="community-shortcut active" onclick="jogaCommunityJump('community-chat',this)">Chat <span>↗</span></button><button type="button" class="community-shortcut" onclick="jogaCommunityJump('community-feed',this)">Novedades <span>↓</span></button><button type="button" class="community-shortcut community-shortcut-play" onclick="tab('play')">Buscar partido <span>＋</span></button></div>
+ <section class="community-chat" id="community-chat">
   <div class="community-chat-heading"><div><span class="chat-eyebrow">SALA GENERAL</span><h2>Chat de la comunidad</h2><p>Hablá de fútbol, partidos y todo lo que pasa en JOGA.</p></div><span class="chat-room-pill"><i></i> GENERAL</span></div>
   <div class="chat-room-bar"><div class="chat-room-icon">J</div><div class="chat-room-copy"><b>La tribuna</b><span>Un lugar para todos los jugadores</span></div><span class="chat-status" id="community-chat-status">CONECTANDO</span></div>
   <div class="community-chat-messages" id="community-chat-messages" aria-live="polite" aria-relevant="additions text"><div class="chat-empty"><span class="chat-empty-ball">◉</span><b>La cancha está abierta.</b><p>Los mensajes de la comunidad van a aparecer acá.</p></div></div>
@@ -68,10 +69,10 @@
   </form>
   <p class="chat-guidelines">Buena onda siempre. Nada de insultos, spam ni datos personales.</p>
  </section>
- <section class="community-feed"><div class="sec"><h2>Desde JOGA</h2><span class="home-next-eyebrow">NOVEDADES</span></div>
-  <article><span class="feed-tag">PARTIDOS</span><h3>Encontrarse para jugar.</h3><p>Buscá partidos abiertos o creá uno con tus propias reglas y límites de edad.</p></article>
-  <article><span class="feed-tag">ACADEMIA</span><h3>Aprender jugando.</h3><p>Estamos preparando contenido para mejorar técnica, control y recursos de cancha.</p></article>
-  <article><span class="feed-tag">COMUNIDAD</span><h3>JOGA se construye entre todos.</h3><p>Compartí ideas, ayudá a otros jugadores y hacé crecer la comunidad.</p></article>
+ <section class="community-feed" id="community-feed"><div class="sec"><h2>Desde JOGA</h2><span class="home-next-eyebrow">NOVEDADES</span></div>
+  <article class="community-news-match"><span class="feed-tag">PARTIDOS</span><h3>Encontrarse para jugar.</h3><p>Buscá partidos abiertos o creá uno con tus propias reglas y límites de edad.</p><button type="button" onclick="tab('play')">Encontrar partido <span>→</span></button></article>
+  <article class="community-news-academy"><span class="feed-tag">ACADEMIA</span><h3>Aprender jugando.</h3><p>Estamos preparando contenido para mejorar técnica, control y recursos de cancha.</p><button type="button" onclick="tab('academy')">Explorar academia <span>→</span></button></article>
+  <article class="community-news-build"><span class="feed-tag">COMUNIDAD</span><h3>JOGA se construye entre todos.</h3><p>Compartí ideas, ayudá a otros jugadores y hacé crecer la comunidad.</p><button type="button" onclick="jogaCommunityJump('community-chat')">Abrir la tribuna <span>→</span></button></article>
  </section>
  <button class="btn ghost community-back" type="button" onclick="tab('explore')">← Volver a explorar</button></div></section><section class="view" id="v-players"><div class="players-page"><div class="sec"><div><h2>Jugadores</h2><p class="play-intro">Conocé gente que también vive el fútbol.</p></div></div><input id="players-search" class="players-search" type="search" placeholder="Buscar por nombre o usuario" aria-label="Buscar jugadores por nombre o usuario"><div id="players-results" class="players-results"><p class="empty">Iniciá sesión para explorar jugadores.</p></div><p class="players-note">Solo aparecen perfiles públicos. La privacidad del perfil se respeta.</p></div></section><section class="view" id="v-me">
 <div class="profile-home">
@@ -109,7 +110,7 @@
 <nav class="dock" aria-label="Principal">
  <button type="button" class="t on" data-t="home" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3z"/></svg>Inicio</button>
  <button type="button" class="t" data-t="play" onclick="tab('play')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/></svg>Jugar</button>
- <button class="t create-dock" type="button" aria-label="Crear pichanga" id="create-match-dock" onclick="window.jogaCreateMatch ? window.jogaCreateMatch() : (window.S ? window.openMatchCreateFallback?.() : window.openAuth?.('f-login'))"><span>＋</span></button> <button type="button" class="t" data-t="explore" onclick="tab('explore')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20c.6-4.5 11.5-4.5 13 0M15 15c3.5-.9 6 1.2 6.5 4"/></svg>Explorar</button>
+ <button class="t create-dock" type="button" aria-label="Crear pichanga" id="create-match-dock" onclick="window.jogaCreateMatch()"><span>＋</span></button> <button type="button" class="t" data-t="explore" onclick="tab('explore')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20c.6-4.5 11.5-4.5 13 0M15 15c3.5-.9 6 1.2 6.5 4"/></svg>Explorar</button>
 
  <button type="button" class="t" data-t="me" onclick="tab('me')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Mi ID</button>
 </nav>
@@ -141,7 +142,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 </div></div>
-<script src="app.js?v=20261129-41"></script>
-<script src="matches.js?v=20261129-64"></script>
+<script src="app.js?v=20261129-42"></script>
+<script src="matches.js?v=20261129-65"></script>
 </body>
 </html>
