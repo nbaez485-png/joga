@@ -247,7 +247,7 @@ async function openPublicProfile(userId){
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
-  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-9\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-10\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
@@ -314,7 +314,7 @@ function renderCosmetics(){
   const card=document.createElement('button');card.type='button';card.className='cosmetic-card banner-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
   card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';
   const demo=card.querySelector('.banner-demo');
-  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-9")','important');
+  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-10")','important');
   card.querySelector('h3').textContent=item.display_name;
   card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
   card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Desbloqueo pendiente';
@@ -324,7 +324,7 @@ function renderCosmetics(){
  const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
  const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
  const bannerEl=$('profile-banner');
- if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-9")','important');}
+ if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-10")','important');}
  $('creator-badge').hidden=!COS.creator;
 }
 async function equipCosmetic(key){
