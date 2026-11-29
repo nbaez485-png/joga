@@ -179,7 +179,7 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 /* Player profile identity: remove the loud ID box and integrate it into the banner/avatar composition */
 #v-me .profile-profile-cover{position:relative!important;isolation:isolate!important;overflow:visible!important;min-height:172px!important}
 #v-me .profile-profile-cover .profile-banner{position:absolute!important;inset:0!important;height:100%!important;margin:0!important;border-radius:18px!important;z-index:0!important;background-size:cover!important;background-position:center!important}
-#v-me .profile-profile-cover .profile-banner:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(3,6,5,.42),rgba(3,6,5,.20) 65%,rgba(3,6,5,.34))!important;z-index:0!important}
+#v-me .profile-profile-cover .profile-banner:after{content:""!important;position:absolute!important;inset:-45% auto -45% -55%!important;width:35%!important;transform:skewX(-24deg)!important;background:linear-gradient(90deg,transparent,#ffffff30,transparent)!important;animation:bannerSweep 4s ease-in-out infinite!important;z-index:1!important}
 #v-me .profile-profile-cover .profile-hero{position:relative!important;z-index:1!important;align-items:center!important;gap:12px!important;margin:0!important;padding:14px 10px!important;min-height:172px!important;background:transparent!important}
 #v-me .profile-identity{min-width:0!important;padding:0!important;position:relative!important;z-index:2!important;text-shadow:0 2px 8px #000,0 1px 2px #000!important}
 #v-me .profile-identity h2{font-size:clamp(24px,7vw,32px)!important;line-height:.95!important;overflow-wrap:anywhere!important}
