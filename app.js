@@ -609,6 +609,7 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
  const dn=$('p-dn').value.trim(),un=$('p-un').value.trim().toLowerCase();
  if(dn.length<1||dn.length>40){er.textContent='El nombre visible debe tener entre 1 y 40 caracteres.';return}
  if(!/^[a-z0-9_]{3,20}$/.test(un)){er.textContent='El usuario debe tener de 3 a 20 caracteres: minúsculas, números o guion bajo.';return}
+ const birth=$('p-birth').value;if(!birth){er.textContent='Ingresá tu fecha de nacimiento.';return}if(age(birth)<13){er.textContent='Tenés que tener al menos 13 años para usar JOGA.';return}
  $('psave').disabled=true;
  try{
   const up={};if(dn!==P.display_name)up.display_name=dn;if(un!==P.username)up.username=un;if(vis!==P.visibility)up.visibility=vis;
