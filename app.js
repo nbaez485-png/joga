@@ -264,11 +264,13 @@ async function openPublicProfile(userId){
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
-  const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio,birth_date').eq('id',profile.id).maybeSingle();
+  const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
+  const {data:publicAge,error:ageError}=await sb.rpc('public_profile_age',{p_profile_id:profile.id});
   if(requestSeq!==publicProfileRequestSeq)return;
   if(detailsError)console.warn('JOGA public profile details',detailsError);
+  if(ageError)console.warn('JOGA public profile age',ageError);
   const d=details||{};
-  $('public-profile-age').textContent=ageFromDate(d.birth_date)||'Sin definir';
+  $('public-profile-age').textContent=publicAge!=null?publicAge+' años':'Sin definir';
   $('public-profile-position').textContent=d.favorite_position||'Sin definir';
   $('public-profile-club').textContent=d.favorite_club||'Sin definir';
   const publicBio=unpackProfileBio(d.bio);$('public-profile-bio').textContent=publicBio.bio||'Este jugador todavía no agregó una presentación.';renderProfileTagDisplay($('public-profile-tags'),publicBio.tags);
