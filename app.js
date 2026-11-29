@@ -626,9 +626,11 @@ $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f
   if(b.size>5*1024*1024)throw new Error('la imagen supera el límite de 5 MB');
   step=1;const ext=b.type==='image/gif'?'gif':b.type==='image/png'?'png':b.type==='image/jpeg'?'jpg':'webp',path=S.user.id+'/avatar-'+Date.now()+'.'+ext,old=P.avatar_path;
   const{error}=await sb.storage.from('avatars').upload(path,b,{upsert:true,contentType:b.type});if(error)throw error;
-  step=2;const{error:e2}=await sb.from('profiles').update({avatar_path:path}).eq('id',S.user.id);if(e2)throw e2;
+  step=2;const{data:updatedProfile,error:e2}=await sb.from('profiles').update({avatar_path:path}).eq('id',S.user.id).select('*').single();if(e2)throw e2;
   if(old&&old!==path)await sb.storage.from('avatars').remove([old]);
-  await loadProfile();render();toast(b.type==='image/gif'?'GIF animado actualizado.':'Foto actualizada.');
+  // Merge avatar data into the current profile; don't reload and blank out profile_details/tags.
+  P={...P,...updatedProfile};
+  render();toast(b.type==='image/gif'?'GIF animado actualizado.':'Foto actualizada.');
  }catch(x){console.error('foto',step,x);er.textContent=['No se pudo leer o preparar la imagen','No se pudo subir la imagen','No se pudo guardar la imagen en tu perfil'][step]+why(x)+'.'}
  finally{$('phbtn').disabled=false;ev.target.value=''}});
 function tab(t){if(t==='edit'&&P)setAv($('pav'),P);document.querySelectorAll('.dock .t').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
