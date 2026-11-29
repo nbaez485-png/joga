@@ -128,3 +128,9 @@ Confirmar query patterns y definición antes de retirar.
 
 ### P1 — Escrituras directas en tablas críticas
 - Verificados grants: authenticated no tiene INSERT/UPDATE/DELETE directos en `matches`, `match_participants`, `match_private_location`, `cosmetic_equipped`, `cosmetic_inventory` ni `creator_entitlements`. Las operaciones se realizan por RPC con validación. `content_reports` solo permite SELECT/INSERT, con RLS.
+
+
+### Confirmación de sincronización main (29/11)
+- Los archivos `README.md`, `JOGA_AUDIT.md`, `index.html`, `sw.js`, `scripts/qa-check.js` y ambas migraciones nuevas se recuperaron desde la rama `main` del repo para confirmar que no quedaron solo en un entorno local.
+- SQL de las migraciones aplicadas en Supabase TEST está versionado en `main`; los cambios de código/documentación también están en `main`. No se aplicaron estos cambios a producción.
+- Verificación de sincronización de cache: HTML y Service Worker contienen exactamente las mismas versiones de `style.css`, `app.js`, `matches.js`; `joga-v131`.
