@@ -94,3 +94,10 @@ Confirmar query patterns y definición antes de retirar.
 - cancel_match solo cancela partidos open/full del organizador. create_match valida fecha/hora futura, máximo 24, modalidad, edad, área, y fuerza partido público (privados actualmente no disponibles). La base tiene constraints adicionales para título, área, costo, descripción, modalidad y rangos de edad.
 - RPCs revisadas no permiten ejecución a anon ni PUBLIC; solo authenticated. SECURITY DEFINER es intencional para operaciones matchmaking/cosméticos, con auth.uid() y checks internos. Advisor WARN no implica por sí solo vulnerabilidad; mantener revisión y pruebas de sesión.
 - Sin pruebas de navegador ni sesiones múltiples: revisión estática/SQL no equivale a E2E.
+
+
+### P1 — Tags excedían límite de bio (corregido)
+- El frontend guarda los tags dentro de un marcador oculto en `profile_details.bio`. El texto visible permite 300 caracteres, pero el payload de tags agregaba texto adicional y la constraint DB de 300 caracteres podía rechazar el guardado.
+- Migración TEST `allow_profile_bio_tags_payload`: constraint `details_bio_len` ampliada a 500, verificada. El bio visible continúa limitado a 300 en frontend; el extra es reservado para los tags.
+- Se cambió el desbloqueo de tags exclusivos para identificar la cuenta mediante UUID, en lugar del username modificable. Commit main `669d1fc`.
+- Nota: el control de tags especiales sigue siendo principalmente frontend; no se considera un sistema de entitlement invulnerable a manipulación directa de API y requiere validación server-side si los tags pasan a tener valor comercial/privilegios.
