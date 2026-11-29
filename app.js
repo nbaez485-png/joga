@@ -596,7 +596,7 @@ if(communityChatForm)communityChatForm.addEventListener('submit',async e=>{
   if(error)throw error;
   lastCommunityMessageAt=Date.now();input.value='';$('community-chat-count').textContent='0 / 500';
   await loadCommunityChat();
- }catch(error){console.error('JOGA send community message',error);toast(/community_messages|PGRST205|42P01|does not exist/i.test(String(error.message||error))?'El chat todavía no está activado en la base de pruebas.':'No se pudo enviar el mensaje. Revisá la conexión e intentá otra vez.')}
+ }catch(error){console.error('JOGA send community message',error);toast(/community_messages|PGRST205|42P01|does not exist/i.test(String(error.message||error))?'El chat todavía no está habilitado en JOGA.':'No se pudo enviar el mensaje. Revisá la conexión e intentá otra vez.')}
  finally{communityChatSending=false;button.disabled=false}
 });
 const communityChatInput=$('community-chat-input');
