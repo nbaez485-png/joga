@@ -435,3 +435,6 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .match-sheet .waitlist-switch input:checked+.waitlist-switch-track{background:var(--ac);border-color:var(--ac)}
 .match-sheet .waitlist-switch input:checked+.waitlist-switch-track:after{transform:translateX(20px);background:#111}
 .match-sheet .waitlist-switch input:focus-visible+.waitlist-switch-track{outline:2px solid var(--ac);outline-offset:3px}
+
+/* JOGA · Banner Orgullo */
+.banner-pride{background-color:#750787;background-size:cover;background-position:center;background-repeat:no-repeat;}
