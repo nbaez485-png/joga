@@ -167,3 +167,11 @@ Confirmar query patterns y definición antes de retirar.
 - No se encontraron participantes en waitlist en partidos con `allow_waitlist=false`.
 - No hay partidos ni datos suficientes en TEST para probar cupos, promoción FIFO de waitlist, concurrencia o transición open/full de forma real sin crear registros de prueba. No se insertaron ni modificaron datos.
 - Resultado: no se aplicó fix SQL; falta QA controlado de estos casos y revisión visual de los contadores/estados en partido cancelado.
+
+
+### P1/P2 — Revisión de tags y avatares + corrección de guardado (29/11)
+- Tags se almacenan en payload reservado dentro de bio; UI limita a 5 y limpia/normaliza tags. Sin embargo, exclusividad/desbloqueos siguen siendo validación frontend; quien escriba directamente vía API puede manipular el payload. Si tags premium se monetizan, pasar entitlement y lista permitida a servidor.
+- Hallazgo corregido: al fallar guardado de tags, el estado UI quedaba cambiado sin revertir, dando apariencia de éxito/selección inconsistente. Ahora bloquea interacciones durante el guardado y revierte selección al estado persistido si falla. Commit main `4496a0c`.
+- Avatares: bucket público, límite 5 MB, JPEG/PNG/WEBP/GIF; policies de escritura restringidas a la carpeta/archivo del usuario. Upload genera nombre nuevo, actualiza profile y luego intenta borrar avatar anterior. URLs son públicas; usar solo imágenes apropiadas para perfil público.
+- No se detectó un permiso de escritura directo a media pública; bucket `joga-public-media` sin policies de cliente para escritura según revisión anterior.
+- Verificación estática del cambio en main: flag de bloqueo, revert y re-render presentes. Sin E2E con sesión real ni prueba de fallo de red.
