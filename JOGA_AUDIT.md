@@ -134,3 +134,10 @@ Confirmar query patterns y definición antes de retirar.
 - Los archivos `README.md`, `JOGA_AUDIT.md`, `index.html`, `sw.js`, `scripts/qa-check.js` y ambas migraciones nuevas se recuperaron desde la rama `main` del repo para confirmar que no quedaron solo en un entorno local.
 - SQL de las migraciones aplicadas en Supabase TEST está versionado en `main`; los cambios de código/documentación también están en `main`. No se aplicaron estos cambios a producción.
 - Verificación de sincronización de cache: HTML y Service Worker contienen exactamente las mismas versiones de `style.css`, `app.js`, `matches.js`; `joga-v131`.
+
+
+### P1 — Revisión final de RPC de edad y cosméticos (29/11)
+- `public_profile_age(uuid)` solo devuelve edad para perfiles con visibilidad `public`; para perfiles privados retorna NULL. Usa tabla privada de fecha de nacimiento y no expone DOB.
+- `equip_cosmetic(text)` exige autenticación, catálogo activo y entitlement/ownership o banner público autorizado. El conjunto de banners libres está limitado a países y Boca/River; los otros ítems activos requieren entitlement o inventario.
+- `unequip_cosmetic(text)` autentica y valida slot (`banner`) antes de borrar el equipo propio.
+- Se confirmó que RPCs sensibles se limitan a authenticated; no se deshabilitan funciones necesarias para el juego.
