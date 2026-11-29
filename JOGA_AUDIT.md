@@ -118,3 +118,9 @@ Confirmar query patterns y definición antes de retirar.
 - QA script tenía valores antiguos hardcodeados (app/style/matches y versiones SW); checks ahora comparan dinámicamente la lista HTML con la del Service Worker y validan formato de versión.
 - Commits main: HTML `2bb3115`, SW `7560ca0`, QA dinámico `2ea1ece` y corrección de regex `ed0d5cf`.
 - Verificación por fetch: HTML y SW actualmente coinciden en los tres assets. No se pudo ejecutar localmente el workflow; push debería disparar JOGA QA.
+
+
+### P2 — Optimización de policy RLS de fecha privada
+- Supabase Performance Advisor detectó que `private_update_own_birth_date` evaluaba auth.uid() por fila.
+- Reescrita con `(select auth.uid())`; verificada la policy final. El warning desapareció en advisor performance; quedan cinco índices con uso aún no observado (INFO), no se eliminan sin revisar query patterns.
+- SQL añadida a main: `supabase/migrations/20261129061710_optimize_private_birth_date_policy.sql`.
