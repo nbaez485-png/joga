@@ -170,7 +170,6 @@ async function loadProfileExtras(userId){
   if(nextEl)nextEl.innerHTML='<h3>Actividad no disponible.</h3><p>Tu ficha está lista, pero no pudimos actualizar las estadísticas.</p><button class="home-next-match-btn" type="button" onclick="tab(&quot;play&quot;)">Ir a jugar <span>→</span></button>';
  }
 }
-function ringSrc(key){return key==='joga_static_ring'?'assets/rings/joga-static-ring.png?v=1':'';}
 let COS={catalog:[],inventory:[],equipped:{},creator:false};
 async function loadCosmetics(userId=S&&S.user&&S.user.id){
  const [cat,inv,equ,cre]=await Promise.all([
@@ -307,36 +306,25 @@ $('content-report-form').addEventListener('submit',async e=>{
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 
 function renderCosmetics(){
- const rankKeys=['joga_static_ring'];
- const exclusiveKeys=[];
- const ringOrder=[...rankKeys];
- const rings=COS.catalog.filter(x=>ringOrder.includes(x.item_key));
  const banners=COS.catalog.filter(x=>x.slot==='banner');
- const rankGrid=$('ring-ranks-grid'),effectGrid=$('ring-effects-grid'),exclusiveGrid=$('ring-exclusive-grid');
- if(!rankGrid||!effectGrid||!exclusiveGrid)return;
- [rankGrid,effectGrid,exclusiveGrid].forEach(g=>{if(g)g.innerHTML=''});
- rings.sort((a,b)=>ringOrder.indexOf(a.item_key)-ringOrder.indexOf(b.item_key));
- for(const item of rings){
- const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.ring===item.item_key;
- const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
- card.disabled=false;
- card.innerHTML='<div class="cosmetic-demo '+item.css_class+'"><div class="cosmetic-ring-stage"><div class="ring-art '+item.css_class+'" aria-hidden="true"></div></div><div class="cosmetic-avatar">J</div></div><h3></h3><small></small><span class="cosmetic-status"></span>';const demo=card.querySelector('.cosmetic-demo'),stage=card.querySelector('.cosmetic-ring-stage'),art=card.querySelector('.ring-art'),avatar=card.querySelector('.cosmetic-avatar');[['position','relative'],['width','128px'],['height','128px'],['margin','8px auto 12px'],['overflow','visible'],['display','block']].forEach(([k,v])=>demo.style.setProperty(k,v,'important'));[['position','absolute'],['inset','-22px'],['overflow','visible'],['pointer-events','none']].forEach(([k,v])=>stage.style.setProperty(k,v,'important'));[['position','absolute'],['left','50%'],['top','50%'],['width','128px'],['height','128px'],['transform','translate(-50%,-50%)'],['background-size','contain'],['background-position','center'],['background-repeat','no-repeat'],['z-index','1']].forEach(([k,v])=>art.style.setProperty(k,v,'important'));[['position','absolute'],['inset','auto'],['left','50%'],['top','50%'],['transform','translate(-50%,-50%)'],['width','64px'],['height','64px'],['min-width','64px'],['margin','0'],['padding','0'],['box-sizing','border-box'],['display','grid'],['place-items','center'],['font-size','26px'],['line-height','1'],['text-align','center'],['z-index','2'],['border-radius','50%'],['overflow','hidden']].forEach(([k,v])=>avatar.style.setProperty(k,v,'important'));const frameUrl=ringSrc(item.item_key);if(frameUrl)art.style.setProperty('background-image','url("'+frameUrl+'")','important');else art.style.removeProperty('background-image');
- card.querySelector('h3').textContent=item.display_name;
- card.querySelector('small').textContent=item.animated?'Animado':'Estático';
- card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Bloqueado';
- card.addEventListener('click',async()=>{if(!owned){toast('Este cosmético todavía está bloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});
- const target=rankKeys.includes(item.item_key)?rankGrid:exclusiveGrid;
- if(target)target.append(card)
+ const grid=$('banner-grid');if(!grid)return;
+ grid.innerHTML='';
+ for(const item of banners){
+  const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;
+  const card=document.createElement('button');card.type='button';card.className='cosmetic-card banner-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
+  card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';
+  const demo=card.querySelector('.banner-demo');
+  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-9")','important');
+  card.querySelector('h3').textContent=item.display_name;
+  card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
+  card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Desbloqueo pendiente';
+  card.addEventListener('click',async()=>{if(!owned){toast('Este banner todavía no está desbloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});
+  grid.append(card);
  }
- 
- const bg=$('banner-grid');if(bg){bg.innerHTML='';for(const item of banners){const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';card.querySelector('.banner-demo').style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-8")','important');card.querySelector('h3').textContent=item.display_name;card.querySelector('small').textContent=item.animated?'Animado':'Estático';card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Bloqueado';card.addEventListener('click',async()=>{if(!owned){toast('Este banner todavía está bloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});bg.append(card)}}
- if(effectGrid){effectGrid.hidden=true;if(effectGrid.previousElementSibling)effectGrid.previousElementSibling.hidden=true;}
- if(exclusiveGrid){exclusiveGrid.hidden=false;if(exclusiveGrid.previousElementSibling)exclusiveGrid.previousElementSibling.hidden=false;}
- const bannerGrid=$('banner-grid');if(bannerGrid){bannerGrid.hidden=false;if(bannerGrid.previousElementSibling)bannerGrid.previousElementSibling.hidden=false;}
- $('cosmetic-note').textContent='Por ahora hay un único aro PNG estático para comprobar calidad y encaje. Los demás fueron retirados.';
- const wrap=$('profile-home-av').parentElement;
- const ring=COS.catalog.find(x=>x.item_key===COS.equipped.ring);const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
- wrap.className='profile-avatar-wrap'+(ring?' '+ring.css_class:'');const ringArt=$('profile-ring-art');const frameUrl=ring?ringSrc(ring.item_key):'';if(frameUrl)ringArt.style.setProperty('background-image','url("'+frameUrl+'")','important');else ringArt.style.removeProperty('background-image');ringArt.className='ring-art '+(ring?ring.css_class:'ring-none');ringArt.hidden=!ring;const bannerEl=$('profile-banner');bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-8")','important');
+ const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
+ const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
+ const bannerEl=$('profile-banner');
+ if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-9")','important');}
  $('creator-badge').hidden=!COS.creator;
 }
 async function equipCosmetic(key){
