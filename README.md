@@ -36,7 +36,7 @@ El cliente usa la URL del proyecto y una **publishable key** en el frontend. Nun
 
 Las migraciones guardadas en `supabase/migrations/` deben revisarse y aplicarse en el proyecto de prueba correspondiente antes de llevar cambios de base de datos a producción. No ejecutar migraciones automáticamente desde el frontend.
 
-**Historial incompleto:** el proyecto JOGA de prueba tiene nueve migraciones base registradas en Supabase que todavía no están en este repositorio. Antes de recrear la base desde cero o sincronizar otro entorno, recuperar esas migraciones SQL y revisar el orden; no inventar una base sustituta.
+**Historial incompleto:** el proyecto JOGA de prueba tiene migraciones registradas en Supabase; no todas sus SQL están versionadas en este repositorio. Se agregó el archivo de la migración `allow_profile_bio_tags_payload`, pero el historial anterior todavía debe recuperarse y reconciliarse antes de recrear la base desde cero o sincronizar otro entorno. No inventar una base sustituta.
 
 ## Seguridad y mantenimiento
 
