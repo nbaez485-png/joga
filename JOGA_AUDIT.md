@@ -39,6 +39,7 @@ Alcance: revisión de estructura de tablas, RLS, funciones, migraciones y fronte
 - profile_private: habilitado UPDATE únicamente de birth_date con policy propia; grant de columna, sin grant UPDATE a toda la tabla.
 - Se encontraron 2/3 DOB desincronizados entre tablas; sincronizados desde profile_private (fuente privada) y verificado mismatch=0.
 - RPC public_profile_age ahora calcula desde profile_private, no desde profile_details; EXECUTE solo authenticated.
+- Se agregó trigger DB para impedir DOB nula o que implique menos de 13 años (aplica INSERT/UPDATE); 0/3 cuentas existentes bajo 13.
 - Frontend main: carga DOB desde profile_private y guarda DOB en profile_private; profile_details consulta/escribe solamente campos de perfil público.
 - Verificación SQL: authenticated no tiene SELECT de tabla profile_details; SELECT birth_date=false; SELECT bio=true; UPDATE birth_date de profile_private=true; UPDATE de tabla profile_private=false.
 - Commit main: `608362e` (Move profile birth date to private table and restrict details reads).
