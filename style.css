@@ -296,3 +296,6 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .content-report-target small{font:800 9px var(--mono);letter-spacing:1.2px;color:#8aa893}
 .content-report-target b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
 .content-report-target span{font:700 11px var(--mono);color:#b8ff71;letter-spacing:.5px}
+
+/* Single transparent PNG ring. Never mask or crop this artwork: its transparent pixels are part of the file. */
+.ring-art.ring-static-image{background-color:transparent!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;mask:none!important;-webkit-mask:none!important;mask-image:none!important;-webkit-mask-image:none!important;filter:none!important;animation:none!important;}
