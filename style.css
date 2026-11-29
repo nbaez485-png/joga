@@ -671,3 +671,40 @@ body{background:#050706;color:var(--tx)}
  .match-head h3{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){.explore-tile:active,.dock .create-dock:active{transform:none}}
+
+
+/* COMMUNITY REDESIGN · TRIBUNA / SOCIAL FEED */
+#v-community .community-page{padding:calc(env(safe-area-inset-top,0px) + 74px) 14px 28px;background:radial-gradient(ellipse at 8% 0%,#23472b40,transparent 38%),#080d09}
+#v-community .community-hero{border:0;border-radius:0;padding:20px 8px 24px;background:transparent;overflow:visible}
+#v-community .community-hero:after{right:-5px;top:-15px;bottom:auto;width:130px;height:130px;border:0;box-shadow:none;background:radial-gradient(circle,#b8ff3922,transparent 70%)}
+#v-community .community-hero h1{font-size:clamp(46px,14vw,60px);letter-spacing:-.02em;text-shadow:0 6px 24px #0005}
+#v-community .community-hero p{font-size:13px;line-height:1.6}
+#v-community .community-chat{border-radius:24px;border:1px solid #2d3d30;background:#101712;overflow:hidden;box-shadow:0 16px 34px #0003}
+#v-community .community-chat-heading{border:0;border-bottom:1px solid #2b3c2d;border-radius:0;background:linear-gradient(120deg,#1b2c1e,#121914);padding:18px}
+#v-community .community-chat-heading h2{font-size:29px;margin:5px 0 4px}
+#v-community .community-chat-heading p{font-size:12px;line-height:1.45;color:#a5b3a5}
+#v-community .chat-room-pill{font-size:9px;letter-spacing:.08em;padding:7px 9px;border-radius:9px}
+#v-community .chat-room-bar{border:0;border-bottom:1px solid #28372a;background:#0d130e;padding:13px 15px}
+#v-community .chat-room-icon{width:42px;height:42px;box-shadow:0 5px 16px #b8ff3914}
+#v-community .chat-room-copy b{font-size:13px}
+#v-community .chat-room-copy span{font-size:10px;color:#8c9a8c}
+#v-community .chat-status{font-size:9px;letter-spacing:.08em}
+#v-community .community-chat-messages{min-height:240px;max-height:430px;padding:18px 14px;background:linear-gradient(180deg,#0d130e,#111812)}
+#v-community .chat-empty{max-width:310px;margin:24px auto;border:1px solid #2c3c2d;border-radius:18px;background:linear-gradient(145deg,#17241a,#111712);padding:24px 18px;text-align:center;box-shadow:0 10px 24px #0002}
+#v-community .chat-empty-ball{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 12px;border-radius:16px;background:#203a23;color:var(--lime);font-size:24px}
+#v-community .chat-empty b{display:block;font:800 25px/1 var(--disp);text-transform:uppercase;color:#eef5ec}
+#v-community .chat-empty p{font-size:12px;color:#9eac9e;margin-top:8px;line-height:1.5}
+#v-community .community-chat-form{margin:12px;border:1px solid #2b3b2d;border-radius:17px;background:#121a14;padding:10px;box-shadow:0 6px 16px #0002}
+#v-community .community-chat-form textarea{border:0;background:transparent;min-height:48px;padding:7px 5px;outline:none;resize:vertical}
+#v-community .chat-compose-bottom{padding:8px 2px 0}
+#v-community .chat-compose-bottom button{border-radius:11px;padding:10px 15px;font-weight:900;box-shadow:0 5px 16px #b8ff3917}
+#v-community .chat-guidelines{margin:0 12px 13px;padding:10px 12px;border:1px solid #29392b;border-radius:12px;background:#0d130e;color:#849384;font-size:10px}
+#v-community .community-feed{margin-top:24px}
+#v-community .community-feed .sec{padding:0 6px 12px}
+#v-community .community-feed article{position:relative;overflow:hidden;margin:0 0 10px;padding:17px 17px 18px;border-radius:19px;border:1px solid #2b3c2d;background:linear-gradient(145deg,#17231a,#101511 78%);box-shadow:0 8px 22px #0002}
+#v-community .community-feed article:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180,#b8ff39,#42833a)}
+#v-community .community-feed .feed-tag{display:inline-block;padding:5px 8px;border-radius:7px;border:1px solid #355237;background:#17251a;color:#b8ff39;font-size:9px;font-weight:900;letter-spacing:.12em}
+#v-community .community-feed article h3{font:800 25px/.98 var(--disp);margin:10px 0 6px;color:#f1f5ef}
+#v-community .community-feed article p{font-size:12px;line-height:1.55;color:#a6b3a6}
+#v-community .community-back{width:100%;margin-top:14px}
+@media(max-width:390px){#v-community .community-hero{padding-left:4px;padding-right:4px}#v-community .community-hero h1{font-size:47px}#v-community .community-chat-heading{padding:15px}}
