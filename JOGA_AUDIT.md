@@ -1,21 +1,44 @@
 # JOGA — Auditoría técnica inicial
 Fecha: 2026-11-29
 Proyecto revisado: Supabase JOGA (TEST), repo nbaez485-png/joga.
-Alcance: revisión de estructura de tablas, RLS, funciones, migraciones y frontend. No se aplicaron cambios destructivos ni cambios de esquema durante esta auditoría.
+Alcance: revisión de estructura de tablas, RLS, funciones, migraciones y frontend. Cambios aplicados únicamente en TEST y en main del repo, según los items indicados.
 
-## Hallazgos prioritarios
+## Cambios aplicados y verificados
 
-### P0/P1 — Datos de nacimiento duplicados / privacidad
-- `profile_details.birth_date` existe y su política SELECT permite lectura a perfiles públicos (la política de detalles permite SELECT cuando `profiles.visibility='public'`).
-- También existe `profile_private.birth_date`, protegida con SELECT propio.
-- Hay dos ubicaciones para fecha de nacimiento. Debe definirse una única fuente privada y exponer únicamente edad calculada (no la fecha completa).
-- Revisar las consultas frontend que escriben/leen ambas tablas y planificar migración de datos sin perder registros.
+### P1 — Privacidad de fecha de nacimiento
+- La consulta pública del frontend dejó de seleccionar `birth_date` directamente de `profile_details`.
+- La edad pública se calcula mediante RPC `public_profile_age(uuid)`, que devuelve edad solo para perfiles públicos; si no corresponde, devuelve NULL.
+- EXECUTE de la RPC está limitado a authenticated (PUBLIC y anon revocados).
+- Verificado: anon/PUBLIC no ejecutan la función; SQL devuelve edad calculada solo en perfil público.
 
-### P1 — Funciones SECURITY DEFINER con EXECUTE demasiado amplio
-Advisors reportan funciones accesibles para anon/authenticated:
-- `unequip_cosmetic(p_slot)` también ejecutable por anon.
-- `cancel_match`, `create_match`, `equip_cosmetic`, `join_match`, `leave_match`, `unequip_cosmetic` ejecutables por authenticated.
-No significa automáticamente que sean vulnerables; revisar validación de auth.uid(), ownership, rol, argumentos y grants. Restringir grants solo después de revisar llamadas y pruebas.
+### P1 — Grants de denuncias (content_reports)
+- Revocados todos los privilegios de `anon`.
+- Revocados todos los privilegios de `authenticated` y luego otorgados únicamente SELECT e INSERT.
+- RLS sigue habilitado: INSERT propio y SELECT de denuncias propias.
+- Verificado grants finales: authenticated SELECT/INSERT solamente; anon no tiene grants.
+- Migración TEST: `restrict_content_reports_privileges`.
+
+### P1 — Máximo de jugadores por partido
+- Límite DB ajustado a 4–24 jugadores.
+- RPC `create_match` valida explícitamente NULL y valores fuera de 4–24.
+- Frontend `matches.js` tiene max=24 y mensaje de error 4–24.
+- Verificado constraint y definición de RPC; no hay partidos existentes por encima de 24.
+- Commit main: `ddd6438` (Limit match size to 24 players).
+
+### P1 — Permisos de `unequip_cosmetic`
+- EXECUTE para anon revocado; autenticados mantienen EXECUTE necesario.
+- Función valida auth.uid() y slots permitidos.
+- Verificado por revisión de función y grants previos.
+
+## Hallazgos / pendientes
+
+### P1 — Protección contra contraseñas filtradas
+- Auth leaked-password protection sigue desactivada en Supabase. No se pudo cambiar desde las herramientas disponibles; requiere configuración de Auth.
+
+### P1 — RPCs SECURITY DEFINER
+Advisors todavía advierten 7 funciones SECURITY DEFINER ejecutables por authenticated:
+- `cancel_match`, `create_match`, `equip_cosmetic`, `join_match`, `leave_match`, `public_profile_age`, `unequip_cosmetic`.
+Las revisadas incluyen auth.uid() y validaciones. No se revocan porque la app las necesita. Debe seguir revisión completa de sus controles, ownership, argumentos y pruebas de flujo.
 
 ### P2 — Índices sin uso reportado (no borrar todavía)
 - `matches_area_date_idx`
@@ -23,27 +46,26 @@ No significa automáticamente que sean vulnerables; revisar validación de auth.
 - `cosmetic_equipped_item_key_idx`
 - `content_reports_pending_created_idx`
 - `content_reports_target_idx`
-Las tablas tienen pocos registros y la estadística de uso puede no ser representativa. Confirmar query patterns y definición antes de retirar.
+Confirmar query patterns y definición antes de retirar.
 
-### Estado estructural observado
-- RLS habilitado en las tablas public revisadas.
+## Estado estructural observado
+- RLS habilitado en tablas public revisadas.
 - Tablas principales: profiles, profile_details, profile_private, profile_protected, matches, match_participants, match_private_location, cosmetic_catalog, cosmetic_inventory, cosmetic_equipped, creator_entitlements, content_reports.
-- 3 perfiles de prueba; 3 filas en profile_details; no se detectaron perfiles sin detalles.
-- Las policies de perfiles/detalles/cosmetics/matches existen. Revisar coherencia entre policy y el acceso esperado de cada feature.
-- El repo contiene migraciones, pero debe compararse el historial con el estado real de TEST; no asumir que archivos locales y DB están sincronizados.
-
-## Plan de orden recomendado
-1. Inventario de tablas, columnas, relaciones, enums, triggers, RPCs, grants, RLS, storage buckets y migraciones.
-2. Mapa de datos por feature (auth, perfil, privacidad, partidos, participantes, cosméticos, reportes).
-3. Resolver duplicación de birth_date y exposición de datos personales.
-4. Auditar RPCs SECURITY DEFINER: auth/ownership, argumentos, grants y pruebas.
-5. Revisar errores frontend: consultas que usan tablas/columnas antiguas, writes sin select/confirmación de fila, manejo de errores, caché.
-6. Comparar migraciones versionadas contra TEST y documentar divergencias.
-7. Preparar cambios pequeños, probar cada uno en TEST y registrar resultados antes de tocar producción.
-8. Revisar advisors y ejecutar QA automatizado después de cada cambio.
-
-## No se hizo
-- No se borraron tablas, columnas, índices ni datos.
+- 3 perfiles de prueba; no se detectaron username duplicados (case-insensitive), IDs faltantes ni player numbers duplicados/faltantes.
+- IDs de jugador únicos, usernames normalizados por trigger a minúsculas y protegidos por índice unique.
+- Matches/participants/private location tienen RLS y policies de lectura restrictiva; acciones mutables mediante RPCs autenticadas.
+- No se borraron datos, tablas ni índices.
 - No se cambió producción.
-- No se cambió el esquema de TEST en esta revisión.
-- No se considera cerrada la auditoría: este documento registra los primeros hallazgos y el orden de trabajo.
+
+## Próximos pasos
+1. Revisar a fondo perfiles (campos editables, avatar/storage, visibility, tags) y frontend.
+2. Auditar RPCs de cosméticos y matchmaking; testear flujos de join/leave/waitlist y cancelación con casos límite.
+3. Comparar migraciones versionadas contra TEST.
+4. Revisar storage buckets/policies, avatar paths y límites.
+5. Revisar frontend para errores, consultas obsoletas y fallos de guardado.
+6. Habilitar leaked-password protection desde Auth settings cuando se pueda.
+7. QA real con sesión de usuarios y navegador antes de declarar listo.
+
+## Limitaciones de verificación
+- Verificaciones SQL, grants, constraints, definiciones y código GitHub.
+- No se ejecutaron pruebas end-to-end de navegador ni con múltiples cuentas concurrentes; no afirmar que esos escenarios están completamente probados.
