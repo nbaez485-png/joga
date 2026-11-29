@@ -299,6 +299,16 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .profile-tag-option{min-height:34px;padding:7px 11px;border:1px solid #39443a;border-radius:999px;background:#171d18;color:#bdc8be;font:800 11px var(--mono);letter-spacing:.15px;transition:background .16s,border-color .16s,transform .16s}
 .profile-tag-option.selected{border-color:#78d99b;background:#163d29;color:#d9ffe5;box-shadow:inset 0 0 10px #2ce47a18}
 .profile-tag-option.profile-tag-d1,.profile-tag-chip.profile-tag-d1{border-color:#ff9b37!important;background:linear-gradient(135deg,#c65312,#f28a21)!important;color:#fff4e6!important;box-shadow:0 0 10px #f0782638,inset 0 1px 0 #ffd3a266!important}
+/* Insignias exclusivas: tratamiento visual propio */
+.profile-tag-option.locked,.profile-tag-chip[class*="profile-tag-theone"],.profile-tag-chip[class*="profile-tag-creator-exclusive"],.profile-tag-chip[class*="profile-tag-admid"],.profile-tag-chip[class*="profile-tag-king"],.profile-tag-chip[class*="profile-tag-aura"],.profile-tag-chip[class*="profile-tag-skibidi"],.profile-tag-chip[class*="profile-tag-frutinovelero"],.profile-tag-chip[class*="profile-tag-thegod"]{position:relative;font-weight:900;letter-spacing:.55px}
+.profile-tag-option.profile-tag-theone,.profile-tag-chip.profile-tag-theone{border-color:#d5c5ff!important;background:linear-gradient(120deg,#32215d,#8455d8,#38226b)!important;color:#fff!important;box-shadow:0 0 12px #9868ff55,inset 0 1px 0 #ffffff77!important}
+.profile-tag-option.profile-tag-creator-exclusive,.profile-tag-chip.profile-tag-creator-exclusive{border-color:#ffb0bd!important;background:linear-gradient(120deg,#651b30,#d83f67)!important;color:#fff!important;box-shadow:0 0 10px #e13b6455!important}
+.profile-tag-option.profile-tag-admid,.profile-tag-chip.profile-tag-admid{border-color:#b7d1ff!important;background:linear-gradient(120deg,#1a355d,#4c83d7)!important;color:#fff!important}
+.profile-tag-option.profile-tag-king,.profile-tag-chip.profile-tag-king{border-color:#ffe18a!important;background:linear-gradient(120deg,#704c12,#d8a83c)!important;color:#fff8d9!important;box-shadow:0 0 12px #d6a43b55!important}
+.profile-tag-option.profile-tag-aura,.profile-tag-chip.profile-tag-aura{border-color:#8cf5ff!important;background:linear-gradient(120deg,#064b5c,#23a5c4)!important;color:#efffff!important;box-shadow:0 0 12px #29d4ef55!important}
+.profile-tag-option.profile-tag-skibidi,.profile-tag-chip.profile-tag-skibidi{border-color:#a8f78e!important;background:linear-gradient(120deg,#284f19,#79bd44)!important;color:#f5ffeb!important}
+.profile-tag-option.profile-tag-frutinovelero,.profile-tag-chip.profile-tag-frutinovelero{border-color:#ffc0ee!important;background:linear-gradient(120deg,#64285c,#cb6dbb)!important;color:#fff3ff!important}
+.profile-tag-option.profile-tag-thegod,.profile-tag-chip.profile-tag-thegod{border-color:#fff!important;background:linear-gradient(120deg,#282828,#d8d8d8)!important;color:#111!important;box-shadow:0 0 14px #ffffff35!important}
 .profile-tag-custom-row{display:flex;gap:8px;margin-top:13px}
 .profile-tag-custom-row input{min-width:0;flex:1;padding:10px 12px!important;font-size:12px!important}
 .profile-tag-custom-row button{flex:none;padding:0 13px;border:1px solid #4b8f61;border-radius:11px;background:#173824;color:#dfffe7;font-size:12px;font-weight:800}
