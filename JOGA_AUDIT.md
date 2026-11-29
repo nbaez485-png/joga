@@ -83,3 +83,14 @@ Confirmar query patterns y definición antes de retirar.
 ## Limitaciones de verificación
 - Verificaciones SQL, grants, constraints, definiciones y código GitHub.
 - No se ejecutaron pruebas end-to-end de navegador ni con múltiples cuentas concurrentes; no afirmar que esos escenarios están completamente probados.
+
+
+### P1/P2 — Revisión adicional de perfiles, storage y matchmaking (29/11)
+- Perfiles privados: policy permite lectura al dueño, perfiles públicos y jugadores vinculados a partidos visibles; el listado de jugadores solo busca públicos. Perfil privado muestra usuario, nombre y foto, como define la UI.
+- Storage avatars: bucket público, 5 MB máximo, MIME JPEG/PNG/WEBP/GIF. Policies INSERT/UPDATE/DELETE restringidas al propietario y ruta que corresponde a su UUID. SELECT authenticated para el bucket; por ser bucket público, las URLs públicas pueden ser vistas por cualquiera que las tenga. Consistente con la foto visible en perfil privado; no guardar información sensible en avatar.
+- Bucket joga-public-media: público, 8 MB, JPEG/PNG/WEBP/GIF. Pendiente revisar el uso exacto y políticas de escritura antes de subir contenido desde la app.
+- RPC matchmaking: join_match bloquea la fila del partido con FOR UPDATE antes de validar cupos, serializando inscripciones; valida edad, límites, fecha, estado y duplicados. UNIQUE(match_id,user_id) evita participantes duplicados.
+- leave_match también bloquea la fila, impide al organizador salir sin cancelar/transferir, libera el lugar y promueve a lista de espera cuando corresponde.
+- cancel_match solo cancela partidos open/full del organizador. create_match valida fecha/hora futura, máximo 24, modalidad, edad, área, y fuerza partido público (privados actualmente no disponibles). La base tiene constraints adicionales para título, área, costo, descripción, modalidad y rangos de edad.
+- RPCs revisadas no permiten ejecución a anon ni PUBLIC; solo authenticated. SECURITY DEFINER es intencional para operaciones matchmaking/cosméticos, con auth.uid() y checks internos. Advisor WARN no implica por sí solo vulnerabilidad; mantener revisión y pruebas de sesión.
+- Sin pruebas de navegador ni sesiones múltiples: revisión estática/SQL no equivale a E2E.
