@@ -149,5 +149,5 @@ window.createForm=createForm;
 // expose a refresh hook after successful sign-in
 window.jogaMatchesRefresh=loadMatches;
 if(S)loadMatches();
-setInterval(()=>{if(S)loadMatches()},90000);
+setInterval(()=>{if(S&&document.visibilityState==='visible'&&list?.classList.contains('on'))loadMatches()},90000);
 })();
