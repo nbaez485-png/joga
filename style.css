@@ -273,3 +273,8 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .banner-elite:before,.profile-banner.banner-elite:before,.public-profile-banner.banner-elite:before,.banner-demo.banner-elite:before{background:linear-gradient(105deg,transparent 35%,#3dffad18 46%,#d7ffed70 50%,#42ffb522 54%,transparent 66%)!important;animation:joga-banner-flash 4.8s ease-in-out infinite!important}
 .banner-creator:after,.profile-banner.banner-creator:after,.public-profile-banner.banner-creator:after,.banner-demo.banner-creator:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 73% 50%,#ff552018,transparent 38%);animation:joga-crown-glow 3.5s ease-in-out infinite;z-index:0}
 .banner-elite:after,.profile-banner.banner-elite:after,.public-profile-banner.banner-elite:after,.banner-demo.banner-elite:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 72% 50%,#00ff8820,transparent 42%);animation:joga-elite-glow 3s ease-in-out infinite;z-index:0}
+
+/* Subtle perimeter light for prestige banners */
+.banner-creator,.profile-banner.banner-creator,.public-profile-banner.banner-creator,.banner-demo.banner-creator{border:1px solid #ffbd6c66!important;box-shadow:0 0 5px #ff65302b,0 0 12px #ff653018,inset 0 0 9px #ffbd6c12!important}
+.banner-elite,.profile-banner.banner-elite,.public-profile-banner.banner-elite,.banner-demo.banner-elite{border:1px solid #65ffc088!important;box-shadow:0 0 5px #00ff6330,0 0 13px #00ff6318,inset 0 0 9px #72ffbb14!important}
+.banner-legend,.profile-banner.banner-legend,.public-profile-banner.banner-legend,.banner-demo.banner-legend{border:1px solid #e5c87d66!important;box-shadow:0 0 5px #c89b3928,0 0 12px #c89b3918,inset 0 0 9px #e5c87d10!important}
