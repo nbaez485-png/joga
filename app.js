@@ -694,8 +694,16 @@ function tab(t){if(t==='edit'&&P)setAv($('pav'),P);document.querySelectorAll('.d
  if(t==='community'&&window.jogaCommunityRefresh)window.jogaCommunityRefresh();
  $('main').scrollTo({top:0,behavior:'smooth'})}
 show(0);
-if(/error_description=/.test(boot)){const m=decodeURIComponent((boot.match(/error_description=([^&]+)/)||[])[1]||'').replace(/\+/g,' ');
- setTimeout(()=>{openAuth('f-login');setErr($('f-login'),/expired|invalid/i.test(m)?'El link venció o ya se usó. Pedí uno nuevo.':'No se pudo completar la acción. Probá de nuevo.')},50)}
+const authErrorParams=new URLSearchParams(location.search);const hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
+const authError=authErrorParams.get('error_description')||hashParams.get('error_description')||authErrorParams.get('error')||hashParams.get('error')||authErrorParams.get('error_code')||hashParams.get('error_code');
+if(authError){
+ const authErrorText=String(authError).toLowerCase();
+ const authErrorMessage=/expired|invalid|already.*used|used.*token|otp_expired|access_denied/i.test(authErrorText)
+  ?'El enlace ya venció o fue utilizado. Si ya confirmaste tu email, probá iniciar sesión. Si todavía no, volvé al registro y pedí que te enviemos otro correo.'
+  :/rate|too many/i.test(authErrorText)?'Se enviaron demasiados intentos. Esperá un rato antes de pedir otro enlace.':'No se pudo completar la confirmación. Probá iniciar sesión o solicitá un nuevo enlace.';
+ if(sb)sb.auth.getSession().then(({data})=>{if(data.session)return;openAuth('f-login');setErr($('f-login'),authErrorMessage)}).catch(()=>{openAuth('f-login');setErr($('f-login'),authErrorMessage)});
+ else setTimeout(()=>{openAuth('f-login');setErr($('f-login'),authErrorMessage)},50);
+}
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{
   if(ev==='PASSWORD_RECOVERY'){recovering=true;openAuth('f-reset');return}
   if(session&&!recovering)enter(session);else if(!session&&ev==='SIGNED_OUT')leave()},0)});
