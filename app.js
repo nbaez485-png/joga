@@ -240,14 +240,14 @@ async function openPublicProfile(userId){
  modal.hidden=false;document.body.classList.add('modal-open');
  $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · pendiente';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';$('public-profile-fields').hidden=true;
  const avatar=$('public-profile-avatar');avatar.style.backgroundImage='';$('public-profile-initial').textContent='J';
- const banner=$('public-profile-banner');if(banner)banner.style.backgroundImage='';
+ const banner=$('public-profile-banner');if(banner){banner.style.backgroundImage='';banner.className='public-profile-banner banner-default';}
  try{
   let profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility,player_number').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
-  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-9\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
