@@ -208,19 +208,23 @@ async function loadPlayerStats(userId=S&&S.user&&S.user.id){
  ]);
  if(created.error)throw created.error;if(participations.error)throw participations.error;
  const ids=[...new Set((participations.data||[]).map(x=>x.match_id))];
- let upcoming=0,next=null;
+ let played=0,upcoming=0,next=null;
  if(ids.length){
-  const{data,error}=await sb.from('matches').select('id,title,area,match_date,start_time,status,modality,venue_name').in('id',ids).gte('match_date',today).in('status',['open','full']).order('match_date').order('start_time');
+  // Participation only means a match that is explicitly marked played/completed.
+  // Cancelled, future, and unconfirmed past matches never count as played.
+  const{data,error}=await sb.from('matches').select('id,title,area,match_date,start_time,status,modality,venue_name').in('id',ids).order('match_date').order('start_time');
   if(error)throw error;
-  const future=(data||[]).filter(m=>m.match_date>today||(m.match_date===today&&(m.start_time||'').slice(0,5)>nowTime));
+  const matchRows=data||[];
+  played=matchRows.filter(m=>['played','completed'].includes(String(m.status||'').toLowerCase())).length;
+  const future=matchRows.filter(m=>['open','full'].includes(String(m.status||'').toLowerCase())&&(m.match_date>today||(m.match_date===today&&(m.start_time||'').slice(0,5)>nowTime)));
   upcoming=future.length;next=future[0]||null;
  }
  if(!S||S.user.id!==userId)return;
  const nextEl=$('home-next-match-content');
  if(nextEl){nextEl.innerHTML=next?'<h3>'+safeText(next.title||'Partido')+'</h3><p>'+safeText(next.area||'')+' · '+safeText(homeDate(next.match_date))+' · '+safeText(String(next.start_time||'').slice(0,5))+'</p><button class="home-next-match-btn" type="button" onclick="tab(\'play\')">Ver partidos <span>→</span></button>':'<h3>Sin partidos por ahora.</h3><p>La próxima pichanga que te anotes aparece acá.</p><button class="home-next-match-btn" type="button" onclick="tab(\'play\')">Buscar partido <span>→</span></button>'}
 
- $('stat-created').textContent=created.count??0;$('stat-joined').textContent=ids.length;$('stat-upcoming').textContent=upcoming;
- $('home-stat-created').textContent=created.count??0;$('home-stat-joined').textContent=ids.length;$('home-stat-upcoming').textContent=upcoming;
+ $('stat-created').textContent=created.count??0;$('stat-joined').textContent=played;$('stat-upcoming').textContent=upcoming;
+ $('home-stat-created').textContent=created.count??0;$('home-stat-joined').textContent=played;$('home-stat-upcoming').textContent=upcoming;
 }
 
 
