@@ -624,7 +624,7 @@ $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f
   // Keep GIF bytes intact so animation and transparency survive; static images are cropped/compressed as before.
   const b=f.type==='image/gif'?f:await square(f);
   if(b.size>5*1024*1024)throw new Error('la imagen supera el límite de 5 MB');
-  step=1;const ext=b.type==='image/gif'?'gif':b.type==='image/png'?'png':'webp',path=S.user.id+'/avatar-'+Date.now()+'.'+ext,old=P.avatar_path;
+  step=1;const ext=b.type==='image/gif'?'gif':b.type==='image/png'?'png':b.type==='image/jpeg'?'jpg':'webp',path=S.user.id+'/avatar-'+Date.now()+'.'+ext,old=P.avatar_path;
   const{error}=await sb.storage.from('avatars').upload(path,b,{upsert:true,contentType:b.type});if(error)throw error;
   step=2;const{error:e2}=await sb.from('profiles').update({avatar_path:path}).eq('id',S.user.id);if(e2)throw e2;
   if(old&&old!==path)await sb.storage.from('avatars').remove([old]);
