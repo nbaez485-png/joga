@@ -7,7 +7,9 @@ const argentinaParts=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Arge
 const today=()=>{const p=argentinaParts();return p.year+'-'+p.month+'-'+p.day};
 const nowArgentina=()=>{const p=argentinaParts();return p.hour+':'+p.minute};
 const dateFmt=d=>new Date(d+'T12:00:00').toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
-const timeFmt=t=>(t||'').slice(0,5);\nconst waDigits=v=>String(v||'').replace(/\\D/g,'');\nconst waLink=v=>{const n=waDigits(v);return n.length>=10&&n.length<=15?'https://wa.me/'+n:null}; 
+const timeFmt=t=>(t||'').slice(0,5);
+const waDigits=v=>String(v||'').replace(/\D/g,'');
+const waLink=v=>{const n=waDigits(v);return n.length>=10&&n.length<=15?'https://wa.me/'+n:null}; 
 const isUpcoming=m=>m.match_date>today()||(m.match_date===today()&&timeFmt(m.start_time)>nowArgentina());
 const modName=m=>m.modality==='otro'?m.custom_modality:m.modality; 
 const ageLabel=m=>m.min_age&&m.max_age?'Edad '+m.min_age+'–'+m.max_age:m.min_age?'Edad '+m.min_age+'+':m.max_age?'Hasta '+m.max_age+' años':'Todas las edades (13+)'; 
