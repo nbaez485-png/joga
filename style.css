@@ -441,3 +441,8 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 
 /* Public profile banners: explicit rendering fallback */
 .public-profile-banner{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#151915!important}
+
+/* FIX: keep the public-profile banner covering the whole cover; tags render independently above it. */
+#public-profile-modal .public-profile-cover{position:relative!important}
+#public-profile-modal .public-profile-cover>.public-profile-banner{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:0!important;overflow:hidden!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#public-profile-modal .public-profile-banner:after{pointer-events:none!important}
