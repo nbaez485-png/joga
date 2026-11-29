@@ -1,5 +1,9 @@
 (()=> {
 const $m=id=>document.getElementById(id);
+const authBridge=window.jogaAuthBridge;
+let sb=authBridge?.getClient()||null,S=authBridge?.getSession()||null;
+const openAuth=form=>authBridge?.openAuth(form||'f-login');
+window.addEventListener('joga:auth',e=>{sb=e.detail?.client||null;S=e.detail?.session||null;if(S)loadMatches('');else list.innerHTML='<p class="empty">Iniciá sesión para ver los partidos.</p>';});
 const list=$m('match-list');
 let cached=[],sheet=null,loadSeq=0,detailsSeq=0,actionBusy=new Set(),activeSearch='',deepMatchId=new URLSearchParams(location.search).get('match');
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,7 +138,7 @@ $m('match-modality-filter')?.addEventListener('change',filterMatchCards);$m('mat
 const clearBtn=$m('match-filter-clear');const syncClear=()=>{if(clearBtn)clearBtn.hidden=!($m('match-search').value.trim()||$m('match-modality-filter').value||$m('match-cost-filter').value||$m('match-date-filter').value)};['match-search','match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('input',syncClear));['match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('change',syncClear));clearBtn?.addEventListener('click',()=>{$m('match-search').value='';$m('match-modality-filter').value='';$m('match-cost-filter').value='';$m('match-date-filter').value='';syncClear();loadMatches('')});
 
 // Stable public action for the dock button; keeps auth state and form in this module's scope.
-window.jogaCreateMatch=()=>{if(!S){openAuth('f-login');return}createForm()};
+window.jogaCreateMatch=()=>{S=authBridge?.getSession()||S;if(!S){openAuth('f-login');return}createForm()};
 window.createForm=createForm;
 
 // expose a refresh hook after successful sign-in
