@@ -378,8 +378,8 @@ function renderProfileTagPicker(){
   group.items.forEach(tag=>{
    const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
    button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
-   button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked)button.setAttribute('aria-label',tag+' · próximamente');
-   button.addEventListener('click',()=>locked?toast('Este tag especial todavía no está desbloqueable.'):toggleProfileTag(tag));row.append(button);
+   button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked&&!canEquipExclusiveTags())button.setAttribute('aria-label',tag+' · próximamente');
+   button.addEventListener('click',()=>locked&&!canEquipExclusiveTags()?toast('Este tag especial todavía no está desbloqueable.'):toggleProfileTag(tag));row.append(button);
   });section.append(row);host.append(section);
  });
  const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
