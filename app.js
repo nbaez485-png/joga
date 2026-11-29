@@ -257,16 +257,17 @@ async function loadPlayers(term=''){
 let publicProfileRequestSeq=0,publicProfileReportTarget=null,publicProfileReportContentType='profile';
 async function openPublicProfile(userId){
  const modal=$('public-profile-modal');if(!modal||!userId||!S)return;
- const requestSeq=++publicProfileRequestSeq;
+ const requestSeq=++publicProfileRequestSeq,viewerId=S.user.id;
+ const isCurrent=()=>requestSeq===publicProfileRequestSeq&&!!(S&&S.user&&S.user.id===viewerId);
  modal.hidden=false;document.body.classList.add('modal-open');
  $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · pendiente';$('public-profile-age').textContent='—';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';renderProfileTagDisplay($('public-profile-tags'),[]);$('public-profile-fields').hidden=true;
  const avatar=$('public-profile-avatar');avatar.style.backgroundImage='';$('public-profile-initial').textContent='J';
  const banner=$('public-profile-banner');if(banner){banner.style.backgroundImage='';banner.replaceChildren();banner.className='public-profile-banner banner-default';}
  try{
   let profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility,player_number').eq('id',userId).maybeSingle();
-  if(requestSeq!==publicProfileRequestSeq)return;
+  if(!isCurrent())return;
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
-  if(requestSeq!==publicProfileRequestSeq)return;
+  if(!isCurrent())return;
   const {data:profile,error}=profileResult;if(error)throw error;
   if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(equippedResult.error){console.warn('JOGA public profile equipped banner query failed',equippedResult.error);}else if(equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(catalogResult.error){console.warn('JOGA public profile banner catalog query failed',catalogResult.error);}else if(catalogResult.data){banner.className='public-profile-banner '+(catalogResult.data.css_class||'banner-default');const assetPath=(catalogResult.data.asset_path||('assets/banners/'+catalogResult.data.item_key+'.svg')).replace(/^\/+/, '');const assetUrl=new URL('/joga/'+assetPath,location.origin);assetUrl.searchParams.set('v','20261129-19');banner.style.backgroundImage='url("'+assetUrl.href+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center';banner.style.backgroundRepeat='no-repeat';banner.style.backgroundColor='#151915';}}}catch(bannerError){console.warn('JOGA public profile banner loading failed',bannerError);if(banner){banner.style.backgroundImage='';banner.className='public-profile-banner banner-default';}}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
@@ -274,7 +275,7 @@ async function openPublicProfile(userId){
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
   const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
   const {data:publicAge,error:ageError}=await sb.rpc('public_profile_age',{p_profile_id:profile.id});
-  if(requestSeq!==publicProfileRequestSeq)return;
+  if(!isCurrent())return;
   if(detailsError)console.warn('JOGA public profile details',detailsError);
   if(ageError)console.warn('JOGA public profile age',ageError);
   const d=details||{};
@@ -283,7 +284,7 @@ async function openPublicProfile(userId){
   $('public-profile-club').textContent=d.favorite_club||'Sin definir';
   const publicBio=unpackProfileBio(d.bio);$('public-profile-bio').textContent=publicBio.bio||'Este jugador todavía no agregó una presentación.';renderProfileTagDisplay($('public-profile-tags'),publicBio.tags);
   $('public-profile-fields').hidden=false;
- }catch(error){if(requestSeq!==publicProfileRequestSeq)return;console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
+ }catch(error){if(!isCurrent())return;console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
 }
 function closePublicProfile(){
  publicProfileReportTarget=null;const rb=$('public-profile-report');if(rb)rb.hidden=true;
