@@ -400,7 +400,7 @@ function renderProfileTagPicker(){
    const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
    button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
    button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked&&!canEquipExclusiveTags())button.setAttribute('aria-label',tag+' · próximamente');
-   button.addEventListener('click',async()=>{if(!selected&&locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button);
+   button.addEventListener('click',async()=>{if(!selected&&locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}if(!selected&&selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Ya tenés 5 tags equipados. Sacá uno para agregar otro.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button);
   });section.append(row);host.append(section);
  });
  const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
@@ -408,7 +408,7 @@ function renderProfileTagPicker(){
   const section=document.createElement('div');section.className='profile-tag-group';
   const heading=document.createElement('span');heading.className='profile-tag-group-title';heading.textContent='TAGS YA EQUIPADOS';section.append(heading);
   const row=document.createElement('div');row.className='profile-tag-options';
-  legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',async()=>{const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button)});
+  legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',async()=>{if(selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Ya tenés 5 tags equipados. Sacá uno para agregar otro.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button)});
   section.append(row);host.append(section);
  }
  if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;
