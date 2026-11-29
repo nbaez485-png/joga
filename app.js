@@ -57,6 +57,18 @@ const REDIR=location.origin+location.pathname;
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let P=null,S=null,recovering=/type=recovery/.test(boot),entering=false,enteringUserId=null;
 let tt;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||3200)}
+const profileSaveError=e=>{const m=String((e&&(e.message||e.error_description))||'');
+ if(/username_change_limit/.test(m))return 'Solo podés cambiar tu usuario una vez cada 30 días.';
+ if(/username_reserved/.test(m))return 'Ese nombre de usuario no está permitido.';
+ if(e&&(e.code==='23505'||/duplicate key/i.test(m)))return 'Ese usuario ya está en uso.';
+ if(/profile_update_no_row/.test(m))return 'No se pudo actualizar tu perfil. Cerrá sesión y volvé a entrar.';
+ if(/profile_details_update_no_row/.test(m))return 'No se encontró tu ficha de datos. No se guardaron los cambios de edad, posición, club o descripción.';
+ if(/details_bio_len|char_length/i.test(m))return 'La descripción supera el límite permitido.';
+ if(/details_position_len/i.test(m))return 'La posición supera el límite permitido.';
+ if(/details_club_len/i.test(m))return 'El club supera el límite permitido.';
+ if(/permission|policy|row-level security|rls/i.test(m))return 'La base de datos rechazó el guardado por permisos. Revisá tu sesión e intentá otra vez.';
+ if(/Failed to fetch|NetworkError|network/i.test(m))return 'No hay conexión. Revisá tu internet.';
+ return 'No se pudo guardar el perfil. Revisá tu conexión y probá nuevamente.'};
 const msg=e=>{const m=(e&&(e.message||e.error_description))||'';
  if(/over_email_send_rate_limit|rate limit/i.test(m)||(e&&e.status===429))return 'Se enviaron demasiados mails. Probá de nuevo en un rato.';
  if(/Invalid login credentials/i.test(m))return 'Email o contraseña incorrectos.';
@@ -586,13 +598,19 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
  if(dn.length<1||dn.length>40){er.textContent='El nombre visible debe tener entre 1 y 40 caracteres.';return}
  if(!/^[a-z0-9_]{3,20}$/.test(un)){er.textContent='El usuario debe tener de 3 a 20 caracteres: minúsculas, números o guion bajo.';return}
  $('psave').disabled=true;
- try{const up={};if(dn!==P.display_name)up.display_name=dn;if(un!==P.username)up.username=un;if(vis!==P.visibility)up.visibility=vis;
-  if(Object.keys(up).length){const{error}=await sb.from('profiles').update(up).eq('id',S.user.id);if(error)throw error}
+ try{
+  const up={};if(dn!==P.display_name)up.display_name=dn;if(un!==P.username)up.username=un;if(vis!==P.visibility)up.visibility=vis;
+  if(Object.keys(up).length){
+   const{data,error}=await sb.from('profiles').update(up).eq('id',S.user.id).select('id').maybeSingle();
+   if(error)throw error;if(!data)throw new Error('profile_update_no_row');
+  }
   const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,birth_date:$('p-birth').value||null,bio:packProfileBio($('p-bio').value,selectedProfileTags)};
-  const{error:e2}=await sb.from('profile_details').update(det).eq('id',S.user.id);if(e2)throw e2;
-  await loadProfile();await loadProfileExtras(S.user.id);toast('Perfil guardado.')}
- catch(x){er.textContent=msg(x)}
- $('psave').disabled=false});
+  const{data,error}=await sb.from('profile_details').update(det).eq('id',S.user.id).select('id').maybeSingle();
+  if(error)throw error;if(!data)throw new Error('profile_details_update_no_row');
+  await loadProfile();await loadProfileExtras(S.user.id);toast('Perfil guardado.');
+ }catch(x){console.error('JOGA profile save error',x);er.textContent=profileSaveError(x)}
+ finally{$('psave').disabled=false}
+});
 $('settings-signout').addEventListener('click',()=>sb.auth.signOut());
 $('top-menu-button')?.addEventListener('click',()=>{const menu=$('top-menu'),button=$('top-menu-button');if(!menu||!button)return;const opening=menu.hidden;menu.hidden=!opening;button.setAttribute('aria-expanded',String(opening));});
 document.addEventListener('click',e=>{if(!e.target.closest('.top-actions')){const menu=$('top-menu'),button=$('top-menu-button');if(menu)menu.hidden=true;if(button)button.setAttribute('aria-expanded','false')}});
