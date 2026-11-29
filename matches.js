@@ -129,6 +129,6 @@ const clearBtn=$m('match-filter-clear');const syncClear=()=>{if(clearBtn)clearBt
 // expose a refresh hook after successful sign-in
 window.jogaMatchesRefresh=loadMatches;
 if(S)loadMatches();
-if(sb)sb.auth.onAuthStateChange(()=>setTimeout(()=>{if(S)loadMatches()},50));
+if(sb)sb.auth.onAuthStateChange(()=>setTimeout(()=>loadMatches(),50));
 setInterval(()=>{if(S)loadMatches()},90000);
 })();
