@@ -215,7 +215,7 @@ async function loadPlayerStats(userId=S&&S.user&&S.user.id){
   const{data,error}=await sb.from('matches').select('id,title,area,match_date,start_time,status,modality,venue_name').in('id',ids).order('match_date').order('start_time');
   if(error)throw error;
   const matchRows=data||[];
-  played=matchRows.filter(m=>['played','completed'].includes(String(m.status||'').toLowerCase())).length;
+  played=matchRows.filter(m=>String(m.status||'').toLowerCase()==='completed').length;
   const future=matchRows.filter(m=>['open','full'].includes(String(m.status||'').toLowerCase())&&(m.match_date>today||(m.match_date===today&&(m.start_time||'').slice(0,5)>nowTime)));
   upcoming=future.length;next=future[0]||null;
  }
