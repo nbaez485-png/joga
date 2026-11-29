@@ -182,3 +182,9 @@ Confirmar query patterns y definición antes de retirar.
 - Corrección aplicada únicamente a Supabase TEST: `ALTER TABLE public.profile_details DROP COLUMN birth_date`. Verificado: columna ya no existe. Fecha de nacimiento queda en `profile_private`, cuya policy SELECT es own-only, y la edad pública se obtiene mediante RPC que retorna edad, no DOB.
 - Migración SQL versionada en main: `supabase/migrations/20261129010000_remove_public_profile_birth_date.sql` (commit `d54ea9e`). Repositorio no dispone de CLI de migraciones operativo en esta sesión; archivo creado manualmente en formato SQL convencional, y la ejecución se hizo directamente en TEST.
 - No se aplicó a producción. Requiere revisión y despliegue separado antes de producción.
+
+
+### Re-verificación posterior al fix de DOB
+- `profile_details` SELECT policy sigue limitada a dueño o perfil público; ahora solo expone columnas de ficha no sensibles (birth_date eliminada). Confirmado en TEST.
+- Security advisor: 7 SECURITY DEFINER RPC para usuarios autenticados (intencionales y con controles internos revisados), y leaked-password protection deshabilitada pendiente de habilitar en dashboard TEST.
+- Performance advisor muestra 5 índices sin uso en TEST. No se eliminan: el dataset de pruebas es pequeño y falta validar cargas/consultas reales.
