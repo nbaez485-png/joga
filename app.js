@@ -508,7 +508,7 @@ async function enter(session){
   void loadProfileExtras(userId).catch(error=>console.error('JOGA profile extras',error));
   const ca=session.user.email_confirmed_at;
   if(/type=signup/.test(boot)||(ca&&Date.now()-new Date(ca)<300000&&/access_token|[?&]code=/.test(boot))){
-   toast('Email confirmado. ¡Bienvenido a JOGA!',7000);history.replaceState(null,'',location.pathname);
+   toast('Email confirmado correctamente. Tu cuenta está lista. Entrando a JOGA…',5000);history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),1800);
   }
  }catch(error){
   console.error('JOGA profile load failed',error);
