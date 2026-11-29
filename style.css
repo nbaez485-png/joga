@@ -214,16 +214,16 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 }
 
 /* Player profile identity: remove the loud ID box and integrate it into the banner/avatar composition */
-#v-me .profile-profile-cover{position:relative!important;overflow:visible!important}
-#v-me .profile-profile-cover .profile-banner{height:112px!important;margin:6px 0 0!important;border-radius:18px!important;position:relative!important}
-#v-me .profile-profile-cover .profile-hero{align-items:flex-end!important;gap:12px!important;margin-top:-34px!important;padding:0 10px!important}
-#v-me .profile-identity{min-width:0!important;padding:0 0 8px!important}
+#v-me .profile-profile-cover{position:relative!important;isolation:isolate!important;overflow:visible!important;min-height:172px!important}
+#v-me .profile-profile-cover .profile-banner{position:absolute!important;inset:0!important;height:100%!important;margin:0!important;border-radius:18px!important;z-index:0!important;background-size:cover!important;background-position:center!important}
+#v-me .profile-profile-cover .profile-banner:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(3,6,5,.66),rgba(3,6,5,.36) 65%,rgba(3,6,5,.52))!important;z-index:0!important}
+#v-me .profile-profile-cover .profile-hero{position:relative!important;z-index:1!important;align-items:center!important;gap:12px!important;margin:0!important;padding:14px 10px!important;min-height:172px!important;background:transparent!important}
+#v-me .profile-identity{min-width:0!important;padding:0!important;position:relative!important;z-index:2!important;text-shadow:0 2px 8px #000,0 1px 2px #000!important}
 #v-me .profile-identity h2{font-size:clamp(24px,7vw,32px)!important;line-height:.95!important;overflow-wrap:anywhere!important}
 #v-me .profile-profile-cover .profile-player-tag{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;width:auto!important;max-width:100%!important;margin:5px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#v-me .profile-profile-cover .profile-player-tag small{font-size:9px!important;letter-spacing:1px!important;color:#9ca79d!important;white-space:nowrap!important}
-#v-me .profile-profile-cover .profile-player-tag b{font:700 12px/1 var(--mono)!important;letter-spacing:.5px!important;color:#d7e4d8!important;text-shadow:none!important;overflow-wrap:anywhere!important}
-#v-me .profile-profile-cover .profile-player-tag:before{content:"";width:3px;height:14px;flex:none;background:var(--ac);border-radius:2px;opacity:.65}
-@media(max-width:380px){#v-me .profile-profile-cover .profile-hero{gap:8px!important;padding:0 6px!important}#v-me .profile-identity h2{font-size:24px!important}#v-me .profile-profile-cover .profile-player-tag{gap:5px!important}#v-me .profile-profile-cover .profile-player-tag b{font-size:11px!important}}
+#v-me .profile-profile-cover .profile-player-tag small{font-size:9px!important;letter-spacing:1px!important;color:#d0d7d0!important;white-space:nowrap!important}
+#v-me .profile-profile-cover .profile-player-tag b{font:700 12px/1 var(--mono)!important;letter-spacing:.5px!important;color:#e4eee5!important;text-shadow:0 1px 5px #000!important;overflow-wrap:anywhere!important}
+@media(max-width:380px){#v-me .profile-profile-cover .profile-hero{gap:8px!important;padding:12px 6px!important;min-height:156px!important}#v-me .profile-identity h2{font-size:24px!important}#v-me .profile-profile-cover{min-height:156px!important}#v-me .profile-profile-cover .profile-player-tag{gap:5px!important}#v-me .profile-profile-cover .profile-player-tag b{font-size:11px!important}}
 
 /* Creator: single transparent raster frame, tightly trimmed to its artwork. */
 #v-me #profile-ring-art.ring-creator{
@@ -233,3 +233,57 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
  border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
 }
 #v-me .profile-ring-stage,#v-me .profile-avatar-wrap,#v-me .profile-profile-cover,#v-me .profile-hero{overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;}
+
+/* JOGA media/report dialog */
+.content-report-modal[hidden]{display:none!important}
+.content-report-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px}
+.content-report-backdrop{position:absolute;inset:0;background:#000b;backdrop-filter:blur(5px)}
+.content-report-panel{position:relative;width:min(100%,420px);max-height:min(90dvh,680px);overflow:auto;background:#171a17;border:1px solid #343a34;border-radius:20px;padding:24px;box-shadow:0 24px 80px #000a}
+.content-report-panel h2{font:800 28px/.95 var(--disp);text-transform:uppercase;margin:0 36px 8px 0}
+.content-report-panel>p{font-size:12px;color:var(--mu);margin:0 0 18px}
+.content-report-close{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:24px}
+.content-report-panel form{display:grid;gap:9px}
+.content-report-panel label{font-size:11px;font-weight:800;color:#c8cec4;margin-top:4px}
+.content-report-panel select,.content-report-panel textarea{width:100%;border:1px solid #343a34;border-radius:10px;background:#101210;color:var(--tx);padding:12px;font:inherit}
+.content-report-panel textarea{resize:vertical;min-height:88px}
+.content-report-error{min-height:18px;color:#ff7777;font-size:12px}
+.content-report-actions{display:flex;gap:10px;margin-top:4px}
+.content-report-actions button{flex:1}
+.public-profile-report{margin:12px 0 8px;color:#ff9292;border-color:#713a3a}
+.public-profile-report[hidden]{display:none!important}
+@media(max-width:420px){.content-report-panel{padding:20px 16px}.content-report-actions{flex-direction:column}}
+
+/* High-resolution CSS cosmetic frames. No low-resolution atlas or SVG is required. */
+.ring-art[class*="ring-"]{border-radius:50%!important;border:0!important;background-color:transparent!important;background-image:radial-gradient(circle,transparent 0 53%,var(--ring-accent) 54% 56%,transparent 57% 61%,var(--ring-accent) 62% 69%,transparent 70%),conic-gradient(from 0deg,var(--ring-light),var(--ring-accent),var(--ring-dark),var(--ring-light),var(--ring-accent),var(--ring-dark),var(--ring-light))!important;box-shadow:0 0 5px var(--ring-glow),0 0 12px var(--ring-glow),inset 0 0 3px var(--ring-light)!important;}
+.ring-art[class*="ring-"]::before,.ring-art[class*="ring-"]::after{content:"";position:absolute;inset:3px;border:2px solid var(--ring-light);border-radius:50%;opacity:.78;pointer-events:none;}
+.ring-art[class*="ring-"]::after{inset:12px;border-width:1px;border-color:var(--ring-accent);opacity:.72;}
+
+/* Individual ring finishes, so the active catalog is not nine recolors of one frame. */
+.ring-art.ring-bronze{background-image:radial-gradient(circle,transparent 0 53%,#c7834d 54% 56%,transparent 57% 61%,#c7834d 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#f3c48a 0 4deg,#c7834d 4deg 15deg,#5d3119 15deg 19deg,#c7834d 19deg 30deg)!important;}
+.ring-art.ring-silver{background-image:radial-gradient(circle,transparent 0 53%,#f7fbff 54% 56%,transparent 57% 61%,#c6d1da 62% 68%,transparent 69%),repeating-conic-gradient(from 6deg,#f7fbff 0 3deg,#c6d1da 3deg 12deg,#55616d 12deg 15deg)!important;}
+.ring-art.ring-gold{background-image:radial-gradient(circle,transparent 0 53%,#fff1a8 54% 56%,transparent 57% 61%,#e6bc4c 62% 68%,transparent 69%),conic-gradient(#fff1a8,#e6bc4c,#765018,#fff1a8,#e6bc4c,#765018,#fff1a8)!important;}
+.ring-art.ring-platinum{background-image:radial-gradient(circle,transparent 0 53%,#d5fbff 54% 56%,transparent 57% 61%,#7bd9e8 62% 68%,transparent 69%),repeating-conic-gradient(from 4deg,#d5fbff 0 2deg,#7bd9e8 2deg 12deg,#1a6474 12deg 16deg)!important;}
+.ring-art.ring-diamond{background-image:radial-gradient(circle,transparent 0 53%,#e4f4ff 54% 56%,transparent 57% 61%,#8caeff 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#e4f4ff 0 2deg,#8caeff 2deg 9deg,#3150ad 9deg 13deg)!important;}
+.ring-art.ring-elite{background-image:radial-gradient(circle,transparent 0 53%,#c2ffdb 54% 56%,transparent 57% 61%,#23d77c 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#c2ffdb 0 3deg,#23d77c 3deg 12deg,#064c2b 12deg 16deg)!important;}
+.ring-art.ring-epic{background-image:radial-gradient(circle,transparent 0 53%,#e7d8ff 54% 56%,transparent 57% 61%,#b18cff 62% 68%,transparent 69%),repeating-conic-gradient(from 8deg,#e7d8ff 0 3deg,#b18cff 3deg 13deg,#4e258f 13deg 17deg)!important;}
+.ring-art.ring-legendary{background-image:radial-gradient(circle,transparent 0 53%,#ffe0f2 54% 56%,transparent 57% 61%,#ff83c8 62% 68%,transparent 69%),conic-gradient(#ffe0f2,#ff83c8,#842354,#ffb347,#ffe0f2,#ff83c8,#842354)!important;}
+.ring-art.ring-creator{background-image:radial-gradient(circle,transparent 0 53%,#baffd3 54% 56%,transparent 57% 61%,#00c853 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#baffd3 0 3deg,#00c853 3deg 13deg,#045a2b 13deg 17deg)!important;}
+.ring-art.ring-fire{background-image:radial-gradient(circle,transparent 0 53%,#ffdf8a 54% 56%,transparent 57% 61%,#ff542c 62% 68%,transparent 69%),conic-gradient(#ffdf8a,#ff542c,#6e1707,#ffb347,#ff542c,#6e1707,#ffdf8a)!important;}
+.ring-art.ring-electric{background-image:radial-gradient(circle,transparent 0 53%,#d7efff 54% 56%,transparent 57% 61%,#65a9ff 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#d7efff 0 2deg,#65a9ff 2deg 9deg,#174a9a 9deg 13deg)!important;}
+.ring-art.ring-neon{background-image:radial-gradient(circle,transparent 0 53%,#c6fff0 54% 56%,transparent 57% 61%,#35ffb2 62% 68%,transparent 69%),repeating-conic-gradient(from 0deg,#c6fff0 0 2deg,#35ffb2 2deg 10deg,#006c62 10deg 14deg)!important;}
+.ring-art.ring-bronze{--ring-accent:#c7834d;--ring-light:#f3c48a;--ring-dark:#5d3119;--ring-glow:#c7834d66;}
+.ring-art.ring-silver{--ring-accent:#c6d1da;--ring-light:#f7fbff;--ring-dark:#55616d;--ring-glow:#c6d1da66;}
+.ring-art.ring-gold{--ring-accent:#e6bc4c;--ring-light:#fff1a8;--ring-dark:#765018;--ring-glow:#e6bc4c77;}
+.ring-art.ring-platinum{--ring-accent:#7bd9e8;--ring-light:#d5fbff;--ring-dark:#1a6474;--ring-glow:#7bd9e877;}
+.ring-art.ring-diamond{--ring-accent:#8caeff;--ring-light:#e4f4ff;--ring-dark:#3150ad;--ring-glow:#8caeff88;}
+.ring-art.ring-elite{--ring-accent:#23d77c;--ring-light:#c2ffdb;--ring-dark:#064c2b;--ring-glow:#23d77c99;}
+.ring-art.ring-electric{--ring-accent:#65a9ff;--ring-light:#d7efff;--ring-dark:#174a9a;--ring-glow:#65a9ff99;animation:jogaRingPulse 1.8s ease-in-out infinite alternate;}
+.ring-art.ring-epic{--ring-accent:#b18cff;--ring-light:#e7d8ff;--ring-dark:#4e258f;--ring-glow:#b18cff88;}
+.ring-art.ring-legendary{--ring-accent:#ff83c8;--ring-light:#ffe0f2;--ring-dark:#842354;--ring-glow:#ff83c888;}
+.ring-art.ring-creator{--ring-accent:#00c853;--ring-light:#baffd3;--ring-dark:#045a2b;--ring-glow:#00c853aa;}
+.ring-art.ring-fire{--ring-accent:#ff542c;--ring-light:#ffdf8a;--ring-dark:#6e1707;--ring-glow:#ff542c99;}
+.ring-art.ring-neon{--ring-accent:#35ffb2;--ring-light:#c6fff0;--ring-dark:#006c62;--ring-glow:#35ffb299;}
+.ring-art.ring-rainbow{--ring-accent:#d07cff;--ring-light:#ffffff;--ring-dark:#5c228f;--ring-glow:#d07cff99;background-image:conic-gradient(#ff435f,#ffb545,#fcff56,#36f38e,#42c7ff,#9868ff,#ff435f)!important;}
+.ring-art.ring-fire,.ring-art.ring-elite,.ring-art.ring-neon{animation:jogaRingPulse 2.4s ease-in-out infinite alternate;}
+@keyframes jogaRingPulse{from{filter:drop-shadow(0 0 3px var(--ring-glow))}to{filter:drop-shadow(0 0 9px var(--ring-glow))}}
+#v-me #profile-ring-art.ring-creator{width:156px!important;height:156px!important;object-fit:contain!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;}
