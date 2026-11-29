@@ -691,7 +691,7 @@ $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f
   render();toast(b.type==='image/gif'?'GIF animado actualizado.':'Foto actualizada.');
  }catch(x){console.error('foto',step,x);er.textContent=['No se pudo leer o preparar la imagen','No se pudo subir la imagen','No se pudo guardar la imagen en tu perfil'][step]+why(x)+'.'}
  finally{$('phbtn').disabled=false;ev.target.value=''}});
-function tab(t){if(t==='edit'&&P)setAv($('pav'),P);document.querySelectorAll('.dock .t').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+function tab(t){if(t!=='community'&&communityChatChannel)stopCommunityChat();if(t==='edit'&&P)setAv($('pav'),P);document.querySelectorAll('.dock .t').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  ['home','play','explore','academy','community','players','me','edit','customize','settings'].forEach(v=>{const el=$('v-'+v);if(el)el.classList.toggle('on',t===v)});
  if(t==='me'){if(P){try{render()}catch(profileRenderError){console.error('JOGA Mi ID render',profileRenderError);setProfileStatus('No pudimos mostrar todos los datos de tu ficha. Probá actualizarla.',true)}}else if(S)setProfileStatus('Estamos cargando tu ficha de jugador…',false)}
  if(t==='players'&&window.jogaPlayersRefresh)window.jogaPlayersRefresh();
