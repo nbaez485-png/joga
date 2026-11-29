@@ -312,15 +312,15 @@ function renderCosmetics(){
  const grid=$('banner-grid');if(!grid)return;
  grid.innerHTML='';
  for(const item of banners){
-  const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;
+  const freeBanner=['argentina_banner','brazil_banner','paraguay_banner','boca_colors_banner','river_colors_banner'].includes(item.item_key),owned=COS.creator||freeBanner||COS.inventory.includes(item.item_key),equipped=COS.equipped.banner===item.item_key;
   const card=document.createElement('button');card.type='button';card.className='cosmetic-card banner-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
   card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';
   const demo=card.querySelector('.banner-demo');
   demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-16")','important');
   card.querySelector('h3').textContent=item.display_name;
   card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
-  card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Desbloqueo pendiente';
-  card.addEventListener('click',async()=>{if(!owned){toast('Este banner todavía no está desbloqueado.');return}if(equipped){toast('Ya está equipado.');return}await equipCosmetic(item.item_key)});
+  card.querySelector('.cosmetic-status').textContent=equipped?'Equipado · Tocá para quitar':owned?'Tocá para equipar':'Desbloqueo pendiente';
+  card.addEventListener('click',async()=>{if(equipped){await unequipCosmetic('banner');return}if(!owned){toast('Este banner todavía no está desbloqueado.');return}await equipCosmetic(item.item_key)});
   grid.append(card);
  }
  const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
@@ -332,7 +332,12 @@ function renderCosmetics(){
 async function equipCosmetic(key){
  const b=await sb.rpc('equip_cosmetic',{p_item_key:key});
  if(b.error){toast('No se pudo equipar: '+msg(b.error));return false}
- await loadCosmetics();renderCosmetics();render();toast('Cosmético equipado.');return true;
+ await loadCosmetics();renderCosmetics();render();toast('Banner equipado.');return true;
+}
+async function unequipCosmetic(slot){
+ const b=await sb.rpc('unequip_cosmetic',{p_slot:slot});
+ if(b.error){toast('No se pudo quitar: '+msg(b.error));return false}
+ await loadCosmetics();renderCosmetics();render();toast('Banner quitado.');return true;
 }
 
 
@@ -381,7 +386,7 @@ function renderProfileTagPicker(){
    const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
    button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
    button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked&&!canEquipExclusiveTags())button.setAttribute('aria-label',tag+' · próximamente');
-   button.addEventListener('click',async()=>{if(locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button);
+   button.addEventListener('click',async()=>{if(!selected&&locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button);
   });section.append(row);host.append(section);
  });
  const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
@@ -389,7 +394,7 @@ function renderProfileTagPicker(){
   const section=document.createElement('div');section.className='profile-tag-group';
   const heading=document.createElement('span');heading.className='profile-tag-group-title';heading.textContent='TAGS YA EQUIPADOS';section.append(heading);
   const row=document.createElement('div');row.className='profile-tag-options';
-  legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',()=>toggleProfileTag(tag));row.append(button)});
+  legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',async()=>{const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button)});
   section.append(row);host.append(section);
  }
  if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;
