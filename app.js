@@ -153,13 +153,16 @@ async function loadProfile(){
 }
 async function loadProfileExtras(userId){
  const isCurrent=()=>!!(S&&S.user&&S.user.id===userId&&P&&P.id===userId);
- const [detailsResult,protectedResult]=await Promise.allSettled([
-  withTimeout(sb.from('profile_details').select('*').eq('id',userId).maybeSingle(),7000,'Los datos de jugador'),
+ const [detailsResult,privateResult,protectedResult]=await Promise.allSettled([
+  withTimeout(sb.from('profile_details').select('id,favorite_position,favorite_club,bio,updated_at').eq('id',userId).maybeSingle(),7000,'Los datos de jugador'),
+  withTimeout(sb.from('profile_private').select('birth_date').eq('id',userId).maybeSingle(),7000,'Tu fecha de nacimiento'),
   withTimeout(sb.from('profile_protected').select('plan').eq('id',userId).maybeSingle(),7000,'El plan de cuenta')
  ]);
  if(!isCurrent())return;
  if(detailsResult.status==='fulfilled'&&!detailsResult.value.error)P.d=detailsResult.value.data||{};
  else console.warn('JOGA profile details unavailable',detailsResult.status==='rejected'?detailsResult.reason:detailsResult.value.error);
+ if(privateResult.status==='fulfilled'&&!privateResult.value.error)P.d.birth_date=(privateResult.value.data||{}).birth_date||null;
+ else console.warn('JOGA private birth date unavailable',privateResult.status==='rejected'?privateResult.reason:privateResult.value.error);
  if(protectedResult.status==='fulfilled'&&!protectedResult.value.error)P.plan=(protectedResult.value.data||{}).plan||'free';
  else console.warn('JOGA plan unavailable',protectedResult.status==='rejected'?protectedResult.reason:protectedResult.value.error);
  if(!isCurrent())return;
@@ -606,7 +609,10 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
    const{data,error}=await sb.from('profiles').update(up).eq('id',S.user.id).select('id').maybeSingle();
    if(error)throw error;if(!data)throw new Error('profile_update_no_row');
   }
-  const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,birth_date:$('p-birth').value||null,bio:packProfileBio($('p-bio').value,selectedProfileTags)};
+  const privateBirth={birth_date:$('p-birth').value||null};
+  const{data:privateData,error:privateError}=await sb.from('profile_private').update(privateBirth).eq('id',S.user.id).select('id').maybeSingle();
+  if(privateError)throw privateError;if(!privateData)throw new Error('profile_private_update_no_row');
+  const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,bio:packProfileBio($('p-bio').value,selectedProfileTags)};
   const{data,error}=await sb.from('profile_details').update(det).eq('id',S.user.id).select('id').maybeSingle();
   if(error)throw error;if(!data)throw new Error('profile_details_update_no_row');
   await loadProfile();await loadProfileExtras(S.user.id);toast('Perfil guardado.');
