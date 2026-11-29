@@ -289,7 +289,7 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 #v-me #profile-ring-art.ring-creator{width:156px!important;height:156px!important;object-fit:contain!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;}
 
 /* FIX 2026-11-28: ring artwork uses a circular mask so gradient layers never render as a square tile. */
-.ring-art[class*="ring-"]{border-radius:50%!important;mask-image:radial-gradient(circle,transparent 0 49%,#000 50% 74%,transparent 75%)!important;-webkit-mask-image:radial-gradient(circle,transparent 0 49%,#000 50% 74%,transparent 75%)!important;mask-mode:alpha!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;background-size:100% 100%!important;}
+.ring-art[class*="ring-"]{border-radius:50%!important;mask-image:radial-gradient(circle,transparent 0 45%,#000 46% 70%,transparent 71%)!important;-webkit-mask-image:radial-gradient(circle,transparent 0 45%,#000 46% 70%,transparent 71%)!important;mask-mode:alpha!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;background-size:100% 100%!important;}
 /* Report modal sits above public-profile dialog, keeping the reported player context visible. */
 .content-report-modal{z-index:1300!important}
 .content-report-target{display:grid;gap:4px;padding:12px 14px;margin:0 0 14px;border:1px solid #00c85340;border-radius:12px;background:linear-gradient(135deg,#00c85312,#101210);}
