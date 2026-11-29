@@ -170,7 +170,7 @@ async function loadProfileExtras(userId){
   if(nextEl)nextEl.innerHTML='<h3>Actividad no disponible.</h3><p>Tu ficha está lista, pero no pudimos actualizar las estadísticas.</p><button class="home-next-match-btn" type="button" onclick="tab(&quot;play&quot;)">Ir a jugar <span>→</span></button>';
  }
 }
-function ringSrc(key){const item=COS&&COS.catalog&&COS.catalog.find(x=>x.item_key===key);return item&&item.asset_path?sb.storage.from('joga-public-media').getPublicUrl(item.asset_path).data.publicUrl:'';}
+function ringSrc(key){return key==='joga_static_ring'?'assets/rings/joga-static-ring.png?v=1':'';}
 let COS={catalog:[],inventory:[],equipped:{},creator:false};
 async function loadCosmetics(userId=S&&S.user&&S.user.id){
  const [cat,inv,equ,cre]=await Promise.all([
@@ -307,9 +307,9 @@ $('content-report-form').addEventListener('submit',async e=>{
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 
 function renderCosmetics(){
- const rankKeys=['bronze_ring','silver_ring','gold_ring','platinum_ring','diamond_ring'];
- const exclusiveKeys=['elite_ring','creator_ring','epic_ring','legendary_ring'];
- const ringOrder=[...rankKeys,...exclusiveKeys];
+ const rankKeys=['joga_static_ring'];
+ const exclusiveKeys=[];
+ const ringOrder=[...rankKeys];
  const rings=COS.catalog.filter(x=>ringOrder.includes(x.item_key));
  const banners=COS.catalog.filter(x=>x.slot==='banner');
  const rankGrid=$('ring-ranks-grid'),effectGrid=$('ring-effects-grid'),exclusiveGrid=$('ring-exclusive-grid');
@@ -333,7 +333,7 @@ function renderCosmetics(){
  if(effectGrid){effectGrid.hidden=true;if(effectGrid.previousElementSibling)effectGrid.previousElementSibling.hidden=true;}
  if(exclusiveGrid){exclusiveGrid.hidden=false;if(exclusiveGrid.previousElementSibling)exclusiveGrid.previousElementSibling.hidden=false;}
  const bannerGrid=$('banner-grid');if(bannerGrid){bannerGrid.hidden=false;if(bannerGrid.previousElementSibling)bannerGrid.previousElementSibling.hidden=false;}
- $('cosmetic-note').textContent='Rangos estáticos de JOGA. Los efectos animados y exclusivos se agregarán más adelante.';
+ $('cosmetic-note').textContent='Por ahora hay un único aro PNG estático para comprobar calidad y encaje. Los demás fueron retirados.';
  const wrap=$('profile-home-av').parentElement;
  const ring=COS.catalog.find(x=>x.item_key===COS.equipped.ring);const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
  wrap.className='profile-avatar-wrap'+(ring?' '+ring.css_class:'');const ringArt=$('profile-ring-art');const frameUrl=ring?ringSrc(ring.item_key):'';if(frameUrl)ringArt.style.setProperty('background-image','url("'+frameUrl+'")','important');else ringArt.style.removeProperty('background-image');ringArt.className='ring-art '+(ring?ring.css_class:'ring-none');ringArt.hidden=!ring;const bannerEl=$('profile-banner');bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-8")','important');
