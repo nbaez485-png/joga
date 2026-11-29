@@ -438,3 +438,6 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 
 /* JOGA · Banner Orgullo */
 .banner-pride{background-color:#750787;background-size:cover;background-position:center;background-repeat:no-repeat;}
+
+/* Public profile banners: explicit rendering fallback */
+.public-profile-banner{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#151915!important}
