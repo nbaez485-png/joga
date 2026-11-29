@@ -101,3 +101,11 @@ Confirmar query patterns y definición antes de retirar.
 - Migración TEST `allow_profile_bio_tags_payload`: constraint `details_bio_len` ampliada a 500, verificada. El bio visible continúa limitado a 300 en frontend; el extra es reservado para los tags.
 - Se cambió el desbloqueo de tags exclusivos para identificar la cuenta mediante UUID, en lugar del username modificable. Commit main `669d1fc`.
 - Nota: el control de tags especiales sigue siendo principalmente frontend; no se considera un sistema de entitlement invulnerable a manipulación directa de API y requiere validación server-side si los tags pasan a tener valor comercial/privilegios.
+
+
+### P2 — Control de migraciones y permisos de perfil
+- Confirmado: bucket `avatars` policies de escritura (INSERT/UPDATE/DELETE) restringidas a ruta del propietario; bucket `joga-public-media` no tiene policies de escritura desde cliente, por lo que no está habilitado para uploads directos autenticados.
+- Grants de columnas verificados: authenticated UPDATE en profiles/avatar_path/visibility, profile_details bio/club/position y profile_private birth_date.
+- Rings: catálogo DB contiene rings pero todos están inactive=false; no se pueden consultar/equipar desde catálogo activo. Mantener la colección deshabilitada por decisión del proyecto; no reactivar.
+- Migración `allow_profile_bio_tags_payload` quedó registrada en Supabase TEST y su SQL fue añadida a `supabase/migrations/20261129061657_allow_profile_bio_tags_payload.sql` en main.
+- Historial de migraciones del proyecto TEST: 30 entradas registradas al 29/11. El repo aún no contiene todo el historial SQL; README actualizado para no afirmar que se puede reconstruir la DB con los archivos actuales. Recuperar/reconciliar migraciones faltantes es pendiente antes de restauración desde cero.
