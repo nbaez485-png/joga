@@ -33,7 +33,7 @@ function filterMatchCards(){
  if(hasFilters&&found===0&&list.querySelectorAll('.match-card').length>0){if(!empty){empty.remove()}empty=document.createElement('div');empty.className='empty match-filter-empty';empty.innerHTML='No encontramos partidos con esos filtros.<br>';list.append(empty)}else if(empty)empty.remove()
 }
 async function loadMatches(searchText=activeSearch){
- activeSearch=String(searchText||'').trim();searchText=activeSearch;
+ activeSearch=String(searchText||'').trim();searchText=activeSearch.toLocaleLowerCase('es-AR').replace(/[^\\p{L}\\p{N}\\s-]/gu,' ').replace(/\\s+/g,' ').trim();activeSearch=searchText;
  const seq=++loadSeq;
  if(!sb||!S){list.innerHTML='<p class="empty">Iniciá sesión para ver los partidos.</p>';return}
  list.innerHTML='<p class="empty">Buscando pichangas…</p>';
