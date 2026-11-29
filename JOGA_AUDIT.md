@@ -109,3 +109,12 @@ Confirmar query patterns y definición antes de retirar.
 - Rings: catálogo DB contiene rings pero todos están inactive=false; no se pueden consultar/equipar desde catálogo activo. Mantener la colección deshabilitada por decisión del proyecto; no reactivar.
 - Migración `allow_profile_bio_tags_payload` quedó registrada en Supabase TEST y su SQL fue añadida a `supabase/migrations/20261129061657_allow_profile_bio_tags_payload.sql` en main.
 - Historial de migraciones del proyecto TEST: 30 entradas registradas al 29/11. El repo aún no contiene todo el historial SQL; README actualizado para no afirmar que se puede reconstruir la DB con los archivos actuales. Recuperar/reconciliar migraciones faltantes es pendiente antes de restauración desde cero.
+
+
+### P1 — HTML y Service Worker servían versiones distintas (corregido)
+- Detecté discrepancia: HTML cargaba app.js `20261129-26` y matches.js `20261129-51`, mientras Service Worker precargaba `20261129-27` y `20261129-52`. Esto podía producir recursos mezclados/cacheados en móvil.
+- Sincronizados los query strings HTML con el Service Worker: app `20261129-27`, CSS `20261129-83`, matches `20261129-52`.
+- Cache Service Worker incrementado a `joga-v131`.
+- QA script tenía valores antiguos hardcodeados (app/style/matches y versiones SW); checks ahora comparan dinámicamente la lista HTML con la del Service Worker y validan formato de versión.
+- Commits main: HTML `2bb3115`, SW `7560ca0`, QA dinámico `2ea1ece` y corrección de regex `ed0d5cf`.
+- Verificación por fetch: HTML y SW actualmente coinciden en los tres assets. No se pudo ejecutar localmente el workflow; push debería disparar JOGA QA.
