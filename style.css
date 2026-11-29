@@ -308,3 +308,14 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .public-profile-tags{justify-content:center;margin:12px auto 4px}
 @media(hover:hover){.profile-tag-option:hover{border-color:#8bdda6;transform:translateY(-1px)}.profile-tag-custom-row button:hover{filter:brightness(1.13)}}
 @media(prefers-reduced-motion:reduce){.profile-tag-option{transition:none}}
+
+/* Keep the perimeter light attached to the banner, not the profile content. */
+.profile-profile-cover:has(.profile-banner.banner-creator),
+.profile-profile-cover:has(.profile-banner.banner-elite),
+.profile-profile-cover:has(.profile-banner.banner-legend){filter:none!important}
+.profile-profile-cover:has(.profile-banner.banner-creator) .profile-banner{filter:drop-shadow(0 0 7px rgba(255,128,65,.62)) drop-shadow(0 0 17px rgba(255,91,48,.32))}
+.profile-profile-cover:has(.profile-banner.banner-elite) .profile-banner{filter:drop-shadow(0 0 7px rgba(53,255,176,.54)) drop-shadow(0 0 16px rgba(28,232,139,.28))}
+.profile-profile-cover:has(.profile-banner.banner-legend) .profile-banner{filter:drop-shadow(0 0 7px rgba(238,201,116,.52)) drop-shadow(0 0 16px rgba(200,157,65,.25))}
+.public-profile-cover:has(.public-profile-banner.banner-creator) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(255,128,65,.56)) drop-shadow(0 0 15px rgba(255,91,48,.28))}
+.public-profile-cover:has(.public-profile-banner.banner-elite) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(53,255,176,.5)) drop-shadow(0 0 15px rgba(28,232,139,.24))}
+.public-profile-cover:has(.public-profile-banner.banner-legend) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(238,201,116,.47)) drop-shadow(0 0 15px rgba(200,157,65,.22))}
