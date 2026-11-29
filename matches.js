@@ -30,7 +30,7 @@ function filterMatchCards(){
  });
  let empty=list.querySelector('.match-filter-empty');
  const hasFilters=!!q||!!modality||!!cost||!!dateMode;
- if(hasFilters&&found===0&&list.querySelectorAll('.match-card').length>0){if(!empty){empty.remove()}empty=document.createElement('div');empty.className='empty match-filter-empty';empty.innerHTML='No encontramos partidos con esos filtros.<br><button type="button" class="btn match-empty-create" onclick="document.getElementById(\'match-create\')?.click()">Crear una pichanga</button>';list.append(empty)}else if(empty)empty.remove()
+ if(hasFilters&&found===0&&list.querySelectorAll('.match-card').length>0){if(!empty){empty.remove()}empty=document.createElement('div');empty.className='empty match-filter-empty';empty.innerHTML='No encontramos partidos con esos filtros.<br>';list.append(empty)}else if(empty)empty.remove()
 }
 async function loadMatches(searchText=activeSearch){
  activeSearch=String(searchText||'').trim();searchText=activeSearch;
@@ -44,7 +44,7 @@ async function loadMatches(searchText=activeSearch){
   if(error)throw error;
   if(seq!==loadSeq)return;
   cached=(data||[]).filter(isUpcoming);
-  if(!cached.length){list.innerHTML='<div class="empty match-filter-empty">'+(searchText?'No encontramos partidos con esa búsqueda.':'Todavía no hay partidos. ¡Podés crear el primero!')+'<br><button type="button" class="btn match-empty-create" onclick="document.getElementById(\'match-create\')?.click()">Crear una pichanga</button></div>';return}
+  if(!cached.length){list.innerHTML='<div class="empty match-filter-empty">'+(searchText?'No encontramos partidos con esa búsqueda.':'Todavía no hay partidos. ¡Podés crear el primero!')+'<br></div>';return}
   const ids=[...new Set(cached.map(m=>m.organizer_id))];
   const [peopleResult,partsResult]=await Promise.all([
    sb.from('profiles').select('id,display_name,username').in('id',ids),
@@ -125,7 +125,7 @@ let searchTimer;
 $m('match-search')?.addEventListener('input',()=>{filterMatchCards();clearTimeout(searchTimer);const q=$m('match-search').value.trim().toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();searchTimer=setTimeout(()=>loadMatches(q),350)});
 $m('match-modality-filter')?.addEventListener('change',filterMatchCards);$m('match-cost-filter')?.addEventListener('change',filterMatchCards);$m('match-date-filter')?.addEventListener('change',filterMatchCards);
 const clearBtn=$m('match-filter-clear');const syncClear=()=>{if(clearBtn)clearBtn.hidden=!($m('match-search').value.trim()||$m('match-modality-filter').value||$m('match-cost-filter').value||$m('match-date-filter').value)};['match-search','match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('input',syncClear));['match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('change',syncClear));clearBtn?.addEventListener('click',()=>{$m('match-search').value='';$m('match-modality-filter').value='';$m('match-cost-filter').value='';$m('match-date-filter').value='';syncClear();loadMatches('')});
-$m('match-create').addEventListener('click',()=>{if(!S){openAuth('f-login');return}createForm()});
+
 // expose a refresh hook after successful sign-in
 window.jogaMatchesRefresh=loadMatches;
 if(S)loadMatches();
