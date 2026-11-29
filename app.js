@@ -56,6 +56,8 @@ $('alogo').src=document.querySelector('.logo img').src;
 const REDIR=location.origin+location.pathname;
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let P=null,S=null,recovering=/type=recovery/.test(boot),entering=false,enteringUserId=null;
+window.jogaAuthBridge={getClient:()=>sb,getSession:()=>S,openAuth:(form)=>openAuth(form||'f-login'),toast:(message)=>toast(message)};
+const publishJogaAuth=()=>window.dispatchEvent(new CustomEvent('joga:auth',{detail:{client:sb,session:S}}));
 let tt;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||3200)}
 const profileSaveError=e=>{const m=String((e&&(e.message||e.error_description))||'');
  if(/username_change_limit/.test(m))return 'Solo podés cambiar tu usuario una vez cada 30 días.';
@@ -493,6 +495,7 @@ function resetProfileStatsUI(){
  const next=$('home-next-match-content');if(next)next.innerHTML='<h3>Actividad cargando…</h3><p>Actualizando tus estadísticas y próximos partidos.</p>';
 }
 async function enter(session){
+ publishJogaAuth();
  if(!session||!session.user||!session.user.id)return;
  const userId=session.user.id;
  if(entering&&enteringUserId===userId)return;
@@ -519,7 +522,7 @@ async function enter(session){
   }
  }finally{if(enteringUserId===userId){entering=false;enteringUserId=null}}
 }
-function leave(){stopCommunityChat();closePublicProfile();if(!$('content-report-modal')?.hidden)closeReportDialog();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
+function leave(){publishJogaAuth();stopCommunityChat();closePublicProfile();if(!$('content-report-modal')?.hidden)closeReportDialog();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
 
 /* Community chat — public room for signed-in JOGA players */
 let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0;
