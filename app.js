@@ -346,9 +346,9 @@ const PROFILE_TAG_MARKER='\n\u2063JOGA_TAGS:';
 const PROFILE_TAG_LIMIT=5;
 const PROFILE_TAG_OPTIONS=[
  {group:'ROL Y ESTILO · GRATIS',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Velocista','Capitán','Incansable']},
- {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['The One','Creador','admid','El Rey','Aura','skibidi','FrutiNovelero','The God']}
+ {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['The One','Creador','admid','El Rey','Aura','The God']}
 ];
-const PROFILE_TAG_LOCKED=new Set(['The One','Creador','admid','El Rey','Aura','skibidi','FrutiNovelero','The God']);
+const PROFILE_TAG_LOCKED=new Set(['The One','Creador','admid','El Rey','Aura','The God']);
 const PROFILE_TAG_AUTHORIZED_USER='lezzer';
 function canEquipExclusiveTags(){return String(P?.username||'').toLowerCase()===PROFILE_TAG_AUTHORIZED_USER;}
 let selectedProfileTags=[];
