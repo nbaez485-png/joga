@@ -519,7 +519,7 @@ async function enter(session){
   }
  }finally{if(enteringUserId===userId){entering=false;enteringUserId=null}}
 }
-function leave(){stopCommunityChat();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
+function leave(){stopCommunityChat();closePublicProfile();if(!$('content-report-modal')?.hidden)closeReportDialog();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
 
 /* Community chat — public room for signed-in JOGA players */
 let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0;
