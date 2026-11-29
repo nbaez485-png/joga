@@ -19,7 +19,7 @@ function filterMatchCards(){
  const q=($m('match-search')?.value||'').trim().toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
  const modality=$m('match-modality-filter')?.value||'',cost=$m('match-cost-filter')?.value||'',dateMode=$m('match-date-filter')?.value||'';
  const todayStr=today(),todayUTC=Date.parse(todayStr+'T00:00:00Z'),weekEnd=todayUTC+6*86400000;
- const todayDow=new Date(todayStr+'T12:00:00Z').getUTCDay(),friOffset=todayDow===6?-1:todayDow===0?-2:(5-todayDow+7)%7,weekendStart=todayUTC+friOffset*86400000,weekendEnd=weekendStart+3*86400000;
+ const todayDow=new Date(todayStr+'T12:00:00Z').getUTCDay(),friOffset=todayDow===6?-1:todayDow===0?-2:(5-todayDow+7)%7,weekendStart=todayUTC+friOffset*86400000,weekendEnd=weekendStart+2*86400000;
  let found=0;
  list.querySelectorAll('.match-card').forEach(card=>{
   const text=card.textContent.toLocaleLowerCase('es-AR'),mod=card.dataset.modality||'',price=card.dataset.cost||'',date=card.dataset.date||'';
@@ -33,7 +33,7 @@ function filterMatchCards(){
  if(hasFilters&&found===0&&list.querySelectorAll('.match-card').length>0){if(!empty){empty.remove()}empty=document.createElement('div');empty.className='empty match-filter-empty';empty.innerHTML='No encontramos partidos con esos filtros.<br>';list.append(empty)}else if(empty)empty.remove()
 }
 async function loadMatches(searchText=activeSearch){
- activeSearch=String(searchText||'').trim();searchText=activeSearch.toLocaleLowerCase('es-AR').replace(/[^\\p{L}\\p{N}\\s-]/gu,' ').replace(/\\s+/g,' ').trim();activeSearch=searchText;
+ activeSearch=String(searchText||'').trim();searchText=activeSearch.toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();activeSearch=searchText;
  const seq=++loadSeq;
  if(!sb||!S){list.innerHTML='<p class="empty">Iniciá sesión para ver los partidos.</p>';return}
  list.innerHTML='<p class="empty">Buscando pichangas…</p>';
