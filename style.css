@@ -364,3 +364,20 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .profile-tag-chip.profile-tag-l1{border-color:#9d8aff;background:linear-gradient(135deg,#28205e,#5940bd,#31226e);color:#f1edff}
 .profile-tag-chip.profile-tag-aura{border-color:#45d9ff;background:linear-gradient(135deg,#083a5d,#167caa,#0c3452);color:#e8faff}
 .tag-unlock-note{display:block;color:#838e84;font-size:10px;line-height:1.45;margin-top:12px}
+
+/* Identity plate readability across bright banner backgrounds */
+.profile-identity>#profile-home-user,.profile-identity>.profile-player-tag{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:4px 8px;margin-top:4px;border-radius:7px;background:linear-gradient(90deg,#050706d9,#050706a8 85%,#05070670);backdrop-filter:blur(4px);box-shadow:0 1px 4px #0005}
+.profile-identity>#profile-home-user{color:#f2f5f2;text-shadow:0 1px 2px #000}
+.profile-identity>.profile-player-tag{color:#f1f4f1}
+/* Exclusive tag lock markers and distinct rarity styling */
+.profile-tag-option.locked{padding-right:24px;opacity:.94}
+.profile-tag-option.locked:after{content:'✦';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:#fff;opacity:.9}
+.profile-tag-option.profile-tag-theone:after,.profile-tag-chip.profile-tag-theone:before{content:'✦'}
+.profile-tag-option.profile-tag-creator-exclusive:after,.profile-tag-chip.profile-tag-creator-exclusive:before{content:'◆'}
+.profile-tag-option.profile-tag-admid:after,.profile-tag-chip.profile-tag-admid:before{content:'✧'}
+.profile-tag-option.profile-tag-king:after,.profile-tag-chip.profile-tag-king:before{content:'♛'}
+.profile-tag-option.profile-tag-aura:after,.profile-tag-chip.profile-tag-aura:before{content:'◈'}
+.profile-tag-option.profile-tag-skibidi:after,.profile-tag-chip.profile-tag-skibidi:before{content:'★'}
+.profile-tag-option.profile-tag-frutinovelero:after,.profile-tag-chip.profile-tag-frutinovelero:before{content:'♥'}
+.profile-tag-option.profile-tag-thegod:after,.profile-tag-chip.profile-tag-thegod:before{content:'✪'}
+.profile-tag-chip[class*='profile-tag-']:before{margin-right:5px}
