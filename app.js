@@ -620,6 +620,11 @@ if(communityChatForm)communityChatForm.addEventListener('submit',async e=>{
 const communityChatInput=$('community-chat-input');
 if(communityChatInput)communityChatInput.addEventListener('input',()=>{$('community-chat-count').textContent=communityChatInput.value.length+' / 500'});
 window.jogaCommunityRefresh=loadCommunityChat;
+window.jogaCommunityJump=(target,button)=>{
+ const node=document.getElementById(target);if(!node)return;
+ node.scrollIntoView({behavior:'smooth',block:'start'});
+ if(button){document.querySelectorAll('#v-community .community-shortcut').forEach(x=>x.classList.remove('active'));button.classList.add('active')}
+};
 
 $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr');er.textContent='';er.classList.remove('ok');
  const dn=$('p-dn').value.trim(),un=$('p-un').value.trim().toLowerCase();
