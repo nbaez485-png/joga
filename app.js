@@ -327,7 +327,7 @@ function renderCosmetics(){
  const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
  const bannerEl=$('profile-banner');
  if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-15")','important');}
- $('creator-badge').hidden=!COS.creator;
+ 
 }
 async function equipCosmetic(key){
  const b=await sb.rpc('equip_cosmetic',{p_item_key:key});
@@ -381,7 +381,7 @@ function renderProfileTagPicker(){
    const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
    button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
    button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked&&!canEquipExclusiveTags())button.setAttribute('aria-label',tag+' · próximamente');
-   button.addEventListener('click',()=>locked&&!canEquipExclusiveTags()?toast('Este tag especial todavía no está desbloqueable.'):toggleProfileTag(tag));row.append(button);
+   button.addEventListener('click',()=>{if(locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}toggleProfileTag(tag);saveProfileTagsInstantly()});row.append(button);
   });section.append(row);host.append(section);
  });
  const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
@@ -405,11 +405,18 @@ function toggleProfileTag(tag){
  else selectedProfileTags=[...selectedProfileTags,tag];
  renderProfileTagPicker();renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);
 }
+async function saveProfileTagsInstantly(){
+ if(!S||!P||!P.id||!P.d){toast('Iniciá sesión para guardar tus tags.');return}
+ const saved=unpackProfileBio(P.d.bio||'');const packed=packProfileBio(saved.bio,selectedProfileTags);
+ const{error}=await sb.from('profile_details').update({bio:packed}).eq('id',S.user.id);
+ if(error){toast('No se pudo guardar el tag: '+msg(error));return}
+ P.d.bio=packed;renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);toast('Tag actualizado.');
+}
 function render(){
  if(!P)return;
  const displayName=P.display_name||'Jugador JOGA',username=P.username||'jugador',details=P.d||{},planName=PLAN[P.plan]||'Free';
  const profileBio=unpackProfileBio(details.bio);
- $('loc').textContent='@'+username;$('profile-home-name').textContent=displayName;$('profile-home-user').textContent='@'+username;
+ $('profile-home-name').textContent=displayName;$('profile-home-user').textContent='@'+username;
  $('profile-home-code').textContent=formatPlayerId(P.player_number);
  $('profile-home-position').textContent=details.favorite_position||'Sin definir';$('profile-home-club').textContent=details.favorite_club||'Sin definir';
  $('profile-home-bio').textContent=profileBio.bio||'Todavía no agregaste una presentación. Editá tu perfil para contar cómo jugás.';
