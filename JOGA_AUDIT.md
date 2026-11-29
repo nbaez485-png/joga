@@ -159,3 +159,11 @@ Confirmar query patterns y definición antes de retirar.
 - `cancel_match` limita cancelación al organizador; `leave_match` impide que el organizador se retire sin cancelar/transferir.
 - `equip_cosmetic` permite catálogo activo y ownership/inventario, con excepción de banners públicos y entitlements de creador. Hay 1 entitlement creator en TEST.
 - No se aplicaron cambios SQL en esta pasada; revisión de lectura. Próxima tarea: revisar edge cases de waitlist y consistencia de estados en tests controlados, sin crear datos de prueba permanentes.
+
+
+### P2 — Revisión de invariantes de matchmaking en TEST (29/11)
+- Consultas de lectura sobre datos existentes: solo hay 1 partido registrado, en estado `cancelled`; no se observaron partidos `open/full/completed` en el dataset actual.
+- El partido cancelado conserva un participante con estado activo en la tabla (la cancelación no cambia los estados de participantes). Esto puede ser intencional para preservar historial, pero la UI/contadores de partidos cancelados deben evitar interpretarlo como convocatoria vigente.
+- No se encontraron participantes en waitlist en partidos con `allow_waitlist=false`.
+- No hay partidos ni datos suficientes en TEST para probar cupos, promoción FIFO de waitlist, concurrencia o transición open/full de forma real sin crear registros de prueba. No se insertaron ni modificaron datos.
+- Resultado: no se aplicó fix SQL; falta QA controlado de estos casos y revisión visual de los contadores/estados en partido cancelado.
