@@ -382,6 +382,14 @@ function renderProfileTagPicker(){
    button.addEventListener('click',()=>locked?toast('Este tag especial todavía no está desbloqueable.'):toggleProfileTag(tag));row.append(button);
   });section.append(row);host.append(section);
  });
+ const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
+ if(legacyCustom.length){
+  const section=document.createElement('div');section.className='profile-tag-group';
+  const heading=document.createElement('span');heading.className='profile-tag-group-title';heading.textContent='TAGS YA EQUIPADOS';section.append(heading);
+  const row=document.createElement('div');row.className='profile-tag-options';
+  legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',()=>toggleProfileTag(tag));row.append(button)});
+  section.append(row);host.append(section);
+ }
  if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;
 }
 function setCosmeticSection(section){
