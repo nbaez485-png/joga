@@ -322,6 +322,7 @@ $('content-report-form').addEventListener('submit',async e=>{
 
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 
+let cosmeticActionBusy=false;
 function renderCosmetics(){
  const banners=COS.catalog.filter(x=>x.slot==='banner');
  const grid=$('banner-grid');if(!grid)return;
@@ -335,7 +336,8 @@ function renderCosmetics(){
   card.querySelector('h3').textContent=item.display_name;
   card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
   card.querySelector('.cosmetic-status').textContent=equipped?'Equipado · Tocá para quitar':owned?'Tocá para equipar':'Desbloqueo pendiente';
-  card.addEventListener('click',async()=>{if(equipped){await unequipCosmetic('banner');return}if(!owned){toast('Este banner todavía no está desbloqueado.');return}await equipCosmetic(item.item_key)});
+  card.disabled=cosmeticActionBusy;
+  card.addEventListener('click',async()=>{if(cosmeticActionBusy)return;if(equipped){await unequipCosmetic('banner');return}if(!owned){toast('Este banner todavía no está desbloqueado.');return}await equipCosmetic(item.item_key)});
   grid.append(card);
  }
  const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
@@ -344,16 +346,20 @@ function renderCosmetics(){
  if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-16")','important');}
  
 }
-async function equipCosmetic(key){
- const b=await sb.rpc('equip_cosmetic',{p_item_key:key});
- if(b.error){toast('No se pudo equipar: '+msg(b.error));return false}
- await loadCosmetics();renderCosmetics();render();toast('Banner equipado.');return true;
+async function cosmeticAction(action,key){
+ if(cosmeticActionBusy||!S?.user?.id)return false; const userId=S.user.id;cosmeticActionBusy=true;renderCosmetics();
+ try{
+  const result=await sb.rpc(action,action==='equip_cosmetic'?{p_item_key:key}:{p_slot:key});
+  if(result.error)throw result.error;
+  if(!S||S.user.id!==userId)return false;
+  await loadCosmetics(userId);
+  if(!S||S.user.id!==userId)return false;
+  renderCosmetics();render();toast(action==='equip_cosmetic'?'Banner equipado.':'Banner quitado.');return true;
+ }catch(error){if(S&&S.user&&S.user.id===userId)toast((action==='equip_cosmetic'?'No se pudo equipar: ':'No se pudo quitar: ')+msg(error));return false}
+ finally{cosmeticActionBusy=false;if(S&&S.user&&S.user.id===userId)renderCosmetics()}
 }
-async function unequipCosmetic(slot){
- const b=await sb.rpc('unequip_cosmetic',{p_slot:slot});
- if(b.error){toast('No se pudo quitar: '+msg(b.error));return false}
- await loadCosmetics();renderCosmetics();render();toast('Banner quitado.');return true;
-}
+async function equipCosmetic(key){return cosmeticAction('equip_cosmetic',key)}
+async function unequipCosmetic(slot){return cosmeticAction('unequip_cosmetic',slot)}
 
 
 const PLAN={free:'Free',elite:'Elite',premium:'Elite'};
