@@ -381,3 +381,8 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .profile-tag-option.profile-tag-frutinovelero:after,.profile-tag-chip.profile-tag-frutinovelero:before{content:'♥'}
 .profile-tag-option.profile-tag-thegod:after,.profile-tag-chip.profile-tag-thegod:before{content:'✪'}
 .profile-tag-chip[class*='profile-tag-']:before{margin-right:5px}
+
+/* Profile identity: shadow-only readability, no dark nameplate block */
+.profile-identity-nameplate{padding:0!important;margin:0 0 1px!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important}
+.profile-identity-nameplate h2{margin:0!important;text-shadow:0 2px 5px #000,0 0 12px #000a,1px 1px 2px #000!important}
+.profile-identity>#profile-home-user,.profile-identity>.profile-player-tag{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:0!important;margin-top:4px;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 4px #000,0 0 9px #000b,1px 1px 2px #000!important}
