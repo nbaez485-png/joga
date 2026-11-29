@@ -150,3 +150,12 @@ Confirmar query patterns y definición antes de retirar.
 - Security Advisor TEST: 7 RPCs SECURITY DEFINER ejecutables por `authenticated` (cancel/create/equip/join/leave/public_profile_age/unequip). Se consideran endpoints intencionales del flujo, pero deben continuar con auditoría de validación interna y grants; no se revocaron indiscriminadamente.
 - Pendiente de configuración de Auth en el dashboard TEST: activar protección de contraseñas filtradas (Leaked Password Protection). El advisor la sigue marcando deshabilitada.
 - Esta revisión fue estática; no equivale a pruebas E2E con varias cuentas, navegación real o concurrencia.
+
+
+### Revisión ACL y funciones RPC (29/11)
+- Verificadas ACL de las 7 RPC de la alerta: `EXECUTE` está explícito para `authenticated` y `service_role`; no aparece `PUBLIC` ni `anon`. Por lo tanto, la alerta de Security Advisor se refiere al riesgo inherente de SECURITY DEFINER ejecutable por usuarios autenticados, no a ejecución anónima.
+- Las RPC establecen `search_path` vacío y califican referencias de tablas con `public`, reduciendo riesgo de resolución de objetos.
+- `join_match` y `leave_match` bloquean la fila del partido (`FOR UPDATE`) para serializar cambios de cupos; `join_match` valida fecha, edad, límites y duplicados.
+- `cancel_match` limita cancelación al organizador; `leave_match` impide que el organizador se retire sin cancelar/transferir.
+- `equip_cosmetic` permite catálogo activo y ownership/inventario, con excepción de banners públicos y entitlements de creador. Hay 1 entitlement creator en TEST.
+- No se aplicaron cambios SQL en esta pasada; revisión de lectura. Próxima tarea: revisar edge cases de waitlist y consistencia de estados en tests controlados, sin crear datos de prueba permanentes.
