@@ -50,3 +50,9 @@ Estos checks no equivalen a E2E ni validan la compatibilidad del backend.
 
 ### Resultado
 El frontend pasa los checks estáticos básicos enumerados. La app integrada queda **bloqueada para pruebas de cuenta/backend** hasta confirmar la URL Supabase original. No se aplicó SQL ni se modificó base de datos.
+
+### Hallazgos adicionales del código frontend (sin backend)
+- **Tags especiales:** la autorización de tags exclusivos se hace en cliente con UUID y el payload de tags se guarda junto a bio. No es protección server-side: un usuario que escriba directo a la API podría manipular ese marcador. No hay privilegio de juego asociado visible, pero si son exclusividades/premium debe validarse en backend.
+- **Bio + tags:** el payload de tags añade texto reservado a la columna bio, cuyo límite DB real no se conoce en el backend correcto. Guardar tags puede ser rechazado si la constraint actual sigue siendo 300 chars. No ampliar constraint ni tocar DB hasta confirmar proyecto/esquema.
+- **Chat:** el límite de 500 caracteres y espera de 1.2 segundos son client-side; no evitan spam vía Data API. Requiere revisar policies/RPC/anti-spam server-side en backend correcto.
+- **Reportes:** UI permite reportar perfil/avatar; migraciones del repositorio muestran un límite único por reporter/target/type, pero no se confirma que estén aplicadas en backend correcto. Anti-spam y moderación necesitan validación server-side.
