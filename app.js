@@ -109,7 +109,7 @@ const homeDate=d=>new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/B
 const homeTips=[['Levantá la cabeza','Antes de recibir, mirá dónde están tus compañeros. Un segundo de anticipación te cambia la jugada.'],['Jugá simple','Un pase rápido puede romper más líneas que diez gambetas.'],['Hablá en la cancha','Avisá, pedí la pelota y alentá. La comunicación también juega.'],['Perdés y volvés','La primera reacción después de perder la pelota importa: recuperá posición y ayudá.'],['Perfil abierto','Orientá el cuerpo antes de recibir para tener más opciones de pase.'],['Compartí la cancha','Un buen partido se disfruta más cuando todos participan.']];
 const tipParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});const tipKey=tipParts.year+tipParts.month+tipParts.day;const todayTip=homeTips[Number(tipKey)%homeTips.length];if($('home-tip-text')){$('home-tip-title').textContent=todayTip[0];$('home-tip-text').textContent=todayTip[1]}
 const initial=p=>(p.display_name||'?').trim().charAt(0).toUpperCase();
-const avUrl=p=>p.avatar_path?sb.storage.from('avatars').getPublicUrl(p.avatar_path).data.publicUrl+'?v='+encodeURIComponent(p.updated_at):'';
+const avUrl=p=>p.avatar_path?sb.storage.from('avatars').getPublicUrl(p.avatar_path).data.publicUrl+'?v='+encodeURIComponent(p.updated_at||p.avatar_path):'';
 const one=x=>Array.isArray(x)?x[0]:x;
 function setAv(el,p){const u=avUrl(p);el.style.backgroundImage=u?'url("'+u+'")':'';el.textContent=u?'':initial(p)}
 function withTimeout(task,ms,label){
@@ -170,43 +170,20 @@ async function loadProfileExtras(userId){
   if(nextEl)nextEl.innerHTML='<h3>Actividad no disponible.</h3><p>Tu ficha está lista, pero no pudimos actualizar las estadísticas.</p><button class="home-next-match-btn" type="button" onclick="tab(&quot;play&quot;)">Ir a jugar <span>→</span></button>';
  }
 }
-const CREATOR_RING_DATA='data:image/webp;base64,'+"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";
-let RANK_SPRITE_DATA='';const RING_FRAME_DATA={};function ringSrc(key){if(key==='creator_ring')return CREATOR_RING_DATA;return RING_FRAME_DATA[key]||RANK_SPRITE_DATA;}
-async function buildRingFrames(){
- const atlas=new Image();
- atlas.src=RANK_SPRITE_DATA;
- await atlas.decode();
- if(atlas.naturalWidth!==384||atlas.naturalHeight!==384)throw new Error('Unexpected ring atlas size '+atlas.naturalWidth+'x'+atlas.naturalHeight);
- const keys=['bronze_ring','silver_ring','gold_ring','platinum_ring','diamond_ring','elite_ring','creator_ring','epic_ring','legendary_ring'];
- const cell=128,pad=16,size=cell+pad*2;
- for(let i=0;i<keys.length;i++){
-  if(keys[i]==='creator_ring')continue;
-  const x=(i%3)*cell,y=Math.floor(i/3)*cell,canvas=document.createElement('canvas');
-  canvas.width=size;canvas.height=size;
-  const ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,size,size);
-  ctx.imageSmoothingEnabled=true;
-  ctx.imageSmoothingQuality='high';
-  ctx.drawImage(atlas,x,y,cell,cell,pad,pad,cell,cell);
-  RING_FRAME_DATA[keys[i]]=canvas.toDataURL('image/png');
- }
-}
- let COS={catalog:[],inventory:[],equipped:{},creator:false};
+function ringSrc(key){const item=COS&&COS.catalog&&COS.catalog.find(x=>x.item_key===key);return item&&item.asset_path?sb.storage.from('joga-public-media').getPublicUrl(item.asset_path).data.publicUrl:'';}
+let COS={catalog:[],inventory:[],equipped:{},creator:false};
 async function loadCosmetics(userId=S&&S.user&&S.user.id){
- const [cat,inv,equ,cre,sprite1,sprite2,sprite3,sprite4]=await Promise.all([
- sb.from('cosmetic_catalog').select('item_key,slot,display_name,rarity,animated,css_class,active').eq('active',true),
- sb.from('cosmetic_inventory').select('item_key').eq('user_id',userId),
- sb.from('cosmetic_equipped').select('slot,item_key').eq('user_id',userId),
- sb.from('creator_entitlements').select('entitlement').eq('user_id',userId).eq('entitlement','creator'),
- fetch('assets/rings/rank_atlas_part1.b64?v=20261128-8').then(r=>{if(!r.ok)throw new Error('Rank atlas 1 missing '+r.status);return r.text()}),
- fetch('assets/rings/rank_atlas_part2.b64?v=20261128-8').then(r=>{if(!r.ok)throw new Error('Rank atlas 2 missing '+r.status);return r.text()}),
- fetch('assets/rings/rank_atlas_part3.b64?v=20261128-8').then(r=>{if(!r.ok)throw new Error('Rank atlas 3 missing '+r.status);return r.text()}),
- fetch('assets/rings/rank_atlas_part4.b64?v=20261128-8').then(r=>{if(!r.ok)throw new Error('Rank atlas 4 missing '+r.status);return r.text()})
+ const [cat,inv,equ,cre]=await Promise.all([
+  sb.from('cosmetic_catalog').select('item_key,slot,display_name,rarity,animated,css_class,active,asset_path,asset_mime').eq('active',true),
+  sb.from('cosmetic_inventory').select('item_key').eq('user_id',userId),
+  sb.from('cosmetic_equipped').select('slot,item_key').eq('user_id',userId),
+  sb.from('creator_entitlements').select('entitlement').eq('user_id',userId).eq('entitlement','creator')
  ]);
  for(const r of [cat,inv,equ,cre])if(r.error)throw r.error;
- RANK_SPRITE_DATA='data:image/png;base64,'+[sprite1,sprite2,sprite3,sprite4].join('').trim();
- await buildRingFrames();
- if(!S||S.user.id!==userId)return;COS.catalog=cat.data||[];COS.inventory=(inv.data||[]).map(x=>x.item_key);COS.equipped=Object.fromEntries((equ.data||[]).map(x=>[x.slot,x.item_key]));COS.creator=(cre.data||[]).length>0;
+ if(!S||S.user.id!==userId)return;
+ COS.catalog=cat.data||[];COS.inventory=(inv.data||[]).map(x=>x.item_key);
+ COS.equipped=Object.fromEntries((equ.data||[]).map(x=>[x.slot,x.item_key]));
+ COS.creator=(cre.data||[]).length>0;
 }
 async function loadPlayerStats(userId=S&&S.user&&S.user.id){
  const parts=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
@@ -257,7 +234,7 @@ async function loadPlayers(term=''){
  }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
 
-let publicProfileRequestSeq=0;
+let publicProfileRequestSeq=0,publicProfileReportTarget=null,publicProfileReportContentType='profile';
 async function openPublicProfile(userId){
  const modal=$('public-profile-modal');if(!modal||!userId||!S)return;
  const requestSeq=++publicProfileRequestSeq;
@@ -271,7 +248,7 @@ async function openPublicProfile(userId){
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
-  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
@@ -286,14 +263,43 @@ async function openPublicProfile(userId){
  }catch(error){if(requestSeq!==publicProfileRequestSeq)return;console.error('JOGA public profile',error);toast('No pudimos abrir este perfil. Probá de nuevo.');closePublicProfile();}
 }
 function closePublicProfile(){
+ publicProfileReportTarget=null;const rb=$('public-profile-report');if(rb)rb.hidden=true;
  publicProfileRequestSeq++;const modal=$('public-profile-modal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');
 }
 $('players-results')?.addEventListener('click',e=>{const viewButton=e.target.closest('.player-view-btn[data-player-id]'),card=e.target.closest('.player-card[data-profile-id]');const userId=viewButton?.dataset.playerId||card?.dataset.profileId;if(userId)openPublicProfile(userId)});
 $('players-results')?.addEventListener('keydown',e=>{const card=e.target.closest('.player-card[data-profile-id]');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(card.dataset.profileId)}});
 $('public-profile-modal')?.addEventListener('click',e=>{if(e.target.closest('[data-close-public-profile]'))closePublicProfile()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('content-report-modal')?.hidden)closeReportDialog();else if(e.key==='Escape'&&!$('public-profile-modal')?.hidden)closePublicProfile()});
 
 window.jogaPlayersRefresh=loadPlayers;
+
+// User-content report flow (profile/avatar)
+let reportTargetUserId=null,reportContentType='profile';
+function openReportDialog(userId,contentType='profile'){
+ if(!S||!userId||userId===S.user.id){toast('No podés reportar tu propio perfil.');return}
+ reportTargetUserId=userId;reportContentType=contentType;
+ const modal=$('content-report-modal');if(!modal)return;
+ $('content-report-details').value='';
+ $('content-report-error').textContent='';
+ $('content-report-reason').value='sexual_content';
+ modal.hidden=false;document.body.classList.add('modal-open');
+}
+function closeReportDialog(){const m=$('content-report-modal');if(m)m.hidden=true;document.body.classList.remove('modal-open');reportTargetUserId=null}
+$('public-profile-report').addEventListener('click',()=>openReportDialog(publicProfileReportTarget,publicProfileReportContentType));
+$('content-report-modal').addEventListener('click',e=>{if(e.target.closest('[data-close-report]'))closeReportDialog()});
+$('content-report-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('content-report-submit'),err=$('content-report-error');
+ if(!S||!reportTargetUserId){err.textContent='No pudimos identificar el perfil a reportar.';return}
+ btn.disabled=true;err.textContent='';
+ try{
+  const details=$('content-report-details').value.trim().slice(0,500)||null;
+  const{error}=await sb.from('content_reports').insert({reporter_id:S.user.id,reported_user_id:reportTargetUserId,content_type:reportContentType,reason:$('content-report-reason').value,details});
+  if(error){if(error.code==='23505')throw new Error('Ya enviaste un reporte sobre este perfil.');throw error}
+  closeReportDialog();toast('Reporte enviado. Gracias por ayudar a mantener JOGA segura.');
+ }catch(error){err.textContent=msg(error)||'No pudimos enviar el reporte.'}
+ finally{btn.disabled=false}
+});
+
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
 
 function renderCosmetics(){
@@ -310,7 +316,7 @@ function renderCosmetics(){
  const owned=COS.creator||COS.inventory.includes(item.item_key),equipped=COS.equipped.ring===item.item_key;
  const card=document.createElement('button');card.type='button';card.className='cosmetic-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
  card.disabled=false;
- card.innerHTML='<div class="cosmetic-demo '+item.css_class+'"><div class="cosmetic-ring-stage"><div class="ring-art '+item.css_class+'" aria-hidden="true"></div></div><div class="cosmetic-avatar">J</div></div><h3></h3><small></small><span class="cosmetic-status"></span>';const demo=card.querySelector('.cosmetic-demo'),stage=card.querySelector('.cosmetic-ring-stage'),art=card.querySelector('.ring-art'),avatar=card.querySelector('.cosmetic-avatar');[['position','relative'],['width','128px'],['height','128px'],['margin','8px auto 12px'],['overflow','visible'],['display','block']].forEach(([k,v])=>demo.style.setProperty(k,v,'important'));[['position','absolute'],['inset','-22px'],['overflow','visible'],['pointer-events','none']].forEach(([k,v])=>stage.style.setProperty(k,v,'important'));[['position','absolute'],['left','50%'],['top','50%'],['width','128px'],['height','128px'],['transform','translate(-50%,-50%)'],['background-size','contain'],['background-position','center'],['background-repeat','no-repeat'],['z-index','1']].forEach(([k,v])=>art.style.setProperty(k,v,'important'));[['position','absolute'],['inset','auto'],['left','50%'],['top','50%'],['transform','translate(-50%,-50%)'],['width','64px'],['height','64px'],['min-width','64px'],['margin','0'],['padding','0'],['box-sizing','border-box'],['display','grid'],['place-items','center'],['font-size','26px'],['line-height','1'],['text-align','center'],['z-index','2'],['border-radius','50%'],['overflow','hidden']].forEach(([k,v])=>avatar.style.setProperty(k,v,'important'));art.style.setProperty('background-image','url("'+ringSrc(item.item_key)+'")','important');
+ card.innerHTML='<div class="cosmetic-demo '+item.css_class+'"><div class="cosmetic-ring-stage"><div class="ring-art '+item.css_class+'" aria-hidden="true"></div></div><div class="cosmetic-avatar">J</div></div><h3></h3><small></small><span class="cosmetic-status"></span>';const demo=card.querySelector('.cosmetic-demo'),stage=card.querySelector('.cosmetic-ring-stage'),art=card.querySelector('.ring-art'),avatar=card.querySelector('.cosmetic-avatar');[['position','relative'],['width','128px'],['height','128px'],['margin','8px auto 12px'],['overflow','visible'],['display','block']].forEach(([k,v])=>demo.style.setProperty(k,v,'important'));[['position','absolute'],['inset','-22px'],['overflow','visible'],['pointer-events','none']].forEach(([k,v])=>stage.style.setProperty(k,v,'important'));[['position','absolute'],['left','50%'],['top','50%'],['width','128px'],['height','128px'],['transform','translate(-50%,-50%)'],['background-size','contain'],['background-position','center'],['background-repeat','no-repeat'],['z-index','1']].forEach(([k,v])=>art.style.setProperty(k,v,'important'));[['position','absolute'],['inset','auto'],['left','50%'],['top','50%'],['transform','translate(-50%,-50%)'],['width','64px'],['height','64px'],['min-width','64px'],['margin','0'],['padding','0'],['box-sizing','border-box'],['display','grid'],['place-items','center'],['font-size','26px'],['line-height','1'],['text-align','center'],['z-index','2'],['border-radius','50%'],['overflow','hidden']].forEach(([k,v])=>avatar.style.setProperty(k,v,'important'));const frameUrl=ringSrc(item.item_key);if(frameUrl)art.style.setProperty('background-image','url("'+frameUrl+'")','important');else art.style.removeProperty('background-image');
  card.querySelector('h3').textContent=item.display_name;
  card.querySelector('small').textContent=item.animated?'Animado':'Estático';
  card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Bloqueado';
@@ -326,7 +332,7 @@ function renderCosmetics(){
  $('cosmetic-note').textContent='Rangos estáticos de JOGA. Los efectos animados y exclusivos se agregarán más adelante.';
  const wrap=$('profile-home-av').parentElement;
  const ring=COS.catalog.find(x=>x.item_key===COS.equipped.ring);const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
- wrap.className='profile-avatar-wrap'+(ring?' '+ring.css_class:'');const ringArt=$('profile-ring-art');ringArt.style.setProperty('background-image',ring?'url("'+ringSrc(ring.item_key)+'")':'','important');ringArt.className='ring-art '+(ring?ring.css_class:'ring-none');ringArt.hidden=!ring;const bannerEl=$('profile-banner');bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-8")','important');
+ wrap.className='profile-avatar-wrap'+(ring?' '+ring.css_class:'');const ringArt=$('profile-ring-art');const frameUrl=ring?ringSrc(ring.item_key):'';if(frameUrl)ringArt.style.setProperty('background-image','url("'+frameUrl+'")','important');else ringArt.style.removeProperty('background-image');ringArt.className='ring-art '+(ring?ring.css_class:'ring-none');ringArt.hidden=!ring;const bannerEl=$('profile-banner');bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-8")','important');
  $('creator-badge').hidden=!COS.creator;
 }
 async function equipCosmetic(key){
@@ -527,6 +533,7 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
  $('psave').disabled=false});
 $('settings-signout').addEventListener('click',()=>sb.auth.signOut());
 $('phbtn').addEventListener('click',()=>$('pfile').click());
+const why=x=>' ('+((x&&(x.message||x.name))||String(x))+')';
 async function square(file){
  const buf=await file.arrayBuffer(),blob=new Blob([buf],{type:file.type});
  let src=null,w=0,h=0;
@@ -536,18 +543,20 @@ async function square(file){
  c.getContext('2d').drawImage(src,(w-side)/2,(h-side)/2,side,side,0,0,sz,sz);
  let o=await new Promise(r=>c.toBlob(r,'image/webp',.85));if(!o||o.type!=='image/webp')o=await new Promise(r=>c.toBlob(r,'image/png'));
  if(!o)throw new Error('no se pudo convertir la imagen');return o}
-const why=x=>' ('+((x&&(x.message||x.name))||String(x))+')';
 $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;const er=$('perr');er.textContent='';er.classList.remove('ok');
- if(!['image/jpeg','image/png','image/webp'].includes(f.type)){ev.target.value='';er.textContent='La foto debe ser JPG, PNG o WebP.';return}
- if(f.size>15*1024*1024){ev.target.value='';er.textContent='La foto es demasiado grande (máximo 15 MB).';return}
+ if(!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)){ev.target.value='';er.textContent='La foto debe ser JPG, PNG, WebP o GIF.';return}
+ if(f.size>5*1024*1024){ev.target.value='';er.textContent='La imagen es demasiado grande (máximo 5 MB).';return}
  $('phbtn').disabled=true;let step=0;
- try{const b=await square(f);if(b.size>2*1024*1024)throw new Error('la foto sigue pesando más de 2 MB');
-  step=1;const ext=b.type==='image/png'?'png':'webp',path=S.user.id+'/avatar.'+ext,old=P.avatar_path;
+ try{
+  // Keep GIF bytes intact so animation and transparency survive; static images are cropped/compressed as before.
+  const b=f.type==='image/gif'?f:await square(f);
+  if(b.size>5*1024*1024)throw new Error('la imagen supera el límite de 5 MB');
+  step=1;const ext=b.type==='image/gif'?'gif':b.type==='image/png'?'png':'webp',path=S.user.id+'/avatar-'+Date.now()+'.'+ext,old=P.avatar_path;
   const{error}=await sb.storage.from('avatars').upload(path,b,{upsert:true,contentType:b.type});if(error)throw error;
   step=2;const{error:e2}=await sb.from('profiles').update({avatar_path:path}).eq('id',S.user.id);if(e2)throw e2;
   if(old&&old!==path)await sb.storage.from('avatars').remove([old]);
-  await loadProfile();render();toast('Foto actualizada.')}
- catch(x){console.error('foto',step,x);er.textContent=['No se pudo leer o preparar la foto','No se pudo subir la foto','No se pudo guardar la foto en tu perfil'][step]+why(x)+'.'}
+  await loadProfile();render();toast(b.type==='image/gif'?'GIF animado actualizado.':'Foto actualizada.');
+ }catch(x){console.error('foto',step,x);er.textContent=['No se pudo leer o preparar la imagen','No se pudo subir la imagen','No se pudo guardar la imagen en tu perfil'][step]+why(x)+'.'}
  finally{$('phbtn').disabled=false;ev.target.value=''}});
 function tab(t){if(t==='edit'&&P)setAv($('pav'),P);document.querySelectorAll('.dock .t').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  ['home','play','explore','academy','community','players','me','edit','customize','settings'].forEach(v=>{const el=$('v-'+v);if(el)el.classList.toggle('on',t===v)});
