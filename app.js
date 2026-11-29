@@ -381,7 +381,7 @@ function renderProfileTagPicker(){
    const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
    button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
    button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked&&!canEquipExclusiveTags())button.setAttribute('aria-label',tag+' · próximamente');
-   button.addEventListener('click',()=>{if(locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}toggleProfileTag(tag);saveProfileTagsInstantly()});row.append(button);
+   button.addEventListener('click',async()=>{if(locked&&!canEquipExclusiveTags()){toast('Este tag especial todavía no está desbloqueable.');return}const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button);
   });section.append(row);host.append(section);
  });
  const legacyCustom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
@@ -400,17 +400,18 @@ function setCosmeticSection(section){
 }
 document.querySelectorAll('[data-cosmetic-section]').forEach(button=>button.addEventListener('click',()=>setCosmeticSection(button.dataset.cosmeticSection)));
 function toggleProfileTag(tag){
- if(selectedProfileTags.includes(tag))selectedProfileTags=selectedProfileTags.filter(x=>x!==tag);
- else if(selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Podés mostrar hasta 5 tags.');return}
+ const added=!selectedProfileTags.includes(tag);
+ if(!added)selectedProfileTags=selectedProfileTags.filter(x=>x!==tag);
+ else if(selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Ya tenés 5 tags equipados. Sacá uno para agregar otro.');return false}
  else selectedProfileTags=[...selectedProfileTags,tag];
- renderProfileTagPicker();renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);
+ renderProfileTagPicker();renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);return added;
 }
-async function saveProfileTagsInstantly(){
+async function saveProfileTagsInstantly(added,tag){
  if(!S||!P||!P.id||!P.d){toast('Iniciá sesión para guardar tus tags.');return}
  const saved=unpackProfileBio(P.d.bio||'');const packed=packProfileBio(saved.bio,selectedProfileTags);
  const{error}=await sb.from('profile_details').update({bio:packed}).eq('id',S.user.id);
  if(error){toast('No se pudo guardar el tag: '+msg(error));return}
- P.d.bio=packed;renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);toast('Tag actualizado.');
+ P.d.bio=packed;renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);toast(added?'Tag '+tag+' equipado y guardado.':'Tag '+tag+' quitado.');
 }
 function render(){
  if(!P)return;
