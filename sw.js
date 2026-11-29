@@ -1,4 +1,4 @@
-const V='joga-v87',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo.png','style.css?v=20261128-57','app.js?v=20261128-57','matches.js?v=20261128-49','assets/banners/starter_banner.svg','assets/banners/elite_banner.svg','assets/banners/creator_banner.svg'];
+const V='joga-v88',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo.png','style.css?v=20261128-58','app.js?v=20261128-58','matches.js?v=20261128-49','assets/banners/starter_banner.svg','assets/banners/elite_banner.svg','assets/banners/creator_banner.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
