@@ -227,8 +227,9 @@ const formatPlayerId=value=>value==null?'pendiente':'#'+String(value).padStart(4
 const playerClean=s=>String(s||'').toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s_-]/gu,' ').replace(/\s+/g,' ').trim();
 async function loadPlayers(term=''){
  const el=$('players-results');if(!el)return;
+ const seq=++playerSearchSeq;
  if(!S){el.innerHTML='<p class="empty">Iniciá sesión para explorar jugadores.</p>';return}
- const q=playerClean(term),seq=++playerSearchSeq;
+ const q=playerClean(term);
  el.innerHTML='<p class="empty">Buscando jugadores…</p>';
  try{
   let query=sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility,player_number').eq('visibility','public').neq('id',S.user.id).order('username').limit(30);
