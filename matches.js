@@ -131,7 +131,8 @@ $m('match-search')?.addEventListener('input',()=>{filterMatchCards();clearTimeou
 $m('match-modality-filter')?.addEventListener('change',filterMatchCards);$m('match-cost-filter')?.addEventListener('change',filterMatchCards);$m('match-date-filter')?.addEventListener('change',filterMatchCards);
 const clearBtn=$m('match-filter-clear');const syncClear=()=>{if(clearBtn)clearBtn.hidden=!($m('match-search').value.trim()||$m('match-modality-filter').value||$m('match-cost-filter').value||$m('match-date-filter').value)};['match-search','match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('input',syncClear));['match-modality-filter','match-cost-filter','match-date-filter'].forEach(id=>$m(id)?.addEventListener('change',syncClear));clearBtn?.addEventListener('click',()=>{$m('match-search').value='';$m('match-modality-filter').value='';$m('match-cost-filter').value='';$m('match-date-filter').value='';syncClear();loadMatches('')});
 
-// Expose the create-match sheet for the bottom-dock button's inline handler.
+// Stable public action for the dock button; avoids relying on stale inline globals.
+window.jogaCreateMatch=()=>{if(!window.S){window.openAuth?.('f-login');return}createForm()};
 window.createForm=createForm;
 
 // expose a refresh hook after successful sign-in
