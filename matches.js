@@ -1,7 +1,7 @@
 (()=> {
 const $m=id=>document.getElementById(id);
 const list=$m('match-list');
-let cached=[],sheet=null,loadSeq=0,activeSearch='',deepMatchId=new URLSearchParams(location.search).get('match');
+let cached=[],sheet=null,loadSeq=0,detailsSeq=0,actionBusy=new Set(),activeSearch='',deepMatchId=new URLSearchParams(location.search).get('match');
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const argentinaParts=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
 const today=()=>{const p=argentinaParts();return p.year+'-'+p.month+'-'+p.day};
@@ -12,7 +12,7 @@ const isUpcoming=m=>m.match_date>today()||(m.match_date===today()&&timeFmt(m.sta
 const modName=m=>m.modality==='otro'?m.custom_modality:m.modality; 
 const ageLabel=m=>m.min_age&&m.max_age?'Edad '+m.min_age+'–'+m.max_age:m.min_age?'Edad '+m.min_age+'+':m.max_age?'Hasta '+m.max_age+' años':'Todas las edades (13+)'; 
 const friendlyError=e=>{const msg=String(e?.message||e||'');const map=[[/age_below_match_limit/i,'No cumplís la edad mínima de este partido.'],[/cancel_not_allowed/i,'Solo quien organiza puede cancelar este partido.'],[/match_not_found/i,'No encontramos este partido.'],[/matches_title_check/i,'El título debe tener entre 3 y 80 caracteres.'],[/matches_area_check/i,'Ingresá una localidad y provincia válidas.'],[/matches_max_players_check/i,'La cantidad de jugadores debe estar entre 4 y 44.'],[/matches_cost_per_player_check/i,'El precio por jugador no puede ser negativo.'],[/age_above_match_limit/i,'Superás la edad máxima permitida.'],[/birth_date_required/i,'Completá tu fecha de nacimiento en tu perfil.'],[/match_full/i,'El partido está completo.'],[/already_participating/i,'Ya estás anotado en este partido.'],[/private_match_requires_invitation/i,'Este partido es privado y requiere invitación.'],[/match_not_joinable|match_expired/i,'Este partido ya no acepta jugadores.'],[/auth_required/i,'Iniciá sesión para continuar.'],[/invalid_age_range/i,'El rango de edades no es válido.'],[/private_match_unavailable/i,'Los partidos privados todavía no están habilitados.'],[/custom_modality_required/i,'Especificá la modalidad elegida.'],[/invalid_modality/i,'Elegí una modalidad válida.'],[/match_must_be_future/i,'Elegí una fecha y hora futuras.'],[/organizer_must_cancel_or_transfer/i,'Como organizador, tenés que cancelar o transferir el partido.'],[/not_participating/i,'No figurás como participante de este partido.']];for(const [rx,text] of map)if(rx.test(msg))return text;return msg||'Revisá los datos e intentá nuevamente.'};
-const closeSheet=()=>{if(sheet){sheet.classList.remove('on');sheet.remove();sheet=null}};
+const closeSheet=()=>{detailsSeq++;if(sheet){sheet.classList.remove('on');sheet.remove();sheet=null}};
 function ensureSheet(){if(sheet)return sheet;sheet=document.createElement('div');sheet.className='match-sheet';sheet.id='match-sheet';$m('app').append(sheet);return sheet}
 function notice(t){if(typeof toast==='function')toast(t);else alert(t)}
 function filterMatchCards(){
@@ -94,6 +94,7 @@ async function shareMatch(id){
 }
 async function showDetails(id){
  const m=cached.find(x=>x.id===id);if(!m)return;
+ const seq=++detailsSeq,userId=S&&S.user&&S.user.id;
  const s=ensureSheet();s.innerHTML='<button class="close" data-close>← Volver</button><h2>'+escapeHtml(m.title)+'</h2><p class="info">Cargando detalles…</p>';s.classList.add('on');s.querySelector('[data-close]').onclick=closeSheet;
  try{
   const [participantsResult,locationResult]=await Promise.all([
@@ -102,6 +103,7 @@ async function showDetails(id){
   ]);
   if(participantsResult.error)throw participantsResult.error;
   if(locationResult.error)throw locationResult.error;
+  if(seq!==detailsSeq||!S||S.user.id!==userId||sheet!==s)return;
   const participants=participantsResult.data,privateLoc=locationResult.data;
   const rows=participants||[],status=rows.find(x=>x.user_id===S.user.id)?.participant_status,organizer=m.organizer_id===S.user.id,count=rows.filter(x=>['organizer','joined'].includes(x.participant_status)).length,waitCount=rows.filter(x=>x.participant_status==='waitlisted').length;
   const names=[];if(rows.length){const ids=[...new Set(rows.map(x=>x.user_id))];const {data:ps,error:profileError}=await sb.from('profiles').select('id,display_name,username').in('id',ids);if(profileError)throw profileError;const pm=Object.fromEntries((ps||[]).map(p=>[p.id,p]));rows.forEach(r=>{const p=pm[r.user_id];if(p)names.push((p.display_name||p.username)+' · '+r.participant_status)})}
@@ -111,7 +113,7 @@ async function showDetails(id){
   s.querySelector('[data-close]').onclick=closeSheet;
  }catch(x){s.innerHTML='<button class="close" data-close>← Volver</button><p class="err">No pudimos mostrar los detalles: '+escapeHtml(x.message)+'</p>';s.querySelector('[data-close]').onclick=closeSheet}
 }
-async function act(name,id){try{const {data,error}=await sb.rpc(name,{p_match_id:id});if(error)throw error;notice(name==='join_match'?(data==='waitlisted'?'Entraste a la lista de espera.':'¡Ya estás anotado!'):name==='leave_match'?(data==='left_waitlist'?'Saliste de la lista de espera.':data==='left_and_promoted'?'Te bajaste y se liberó el lugar para alguien de la espera.':'Te bajaste del partido.'): 'Partido cancelado.');closeSheet();await loadMatches()}catch(e){notice('No se pudo completar: '+friendlyError(e))}}
+async function act(name,id){const key=name+':'+id;if(actionBusy.has(key))return;const userId=S&&S.user&&S.user.id;if(!userId)return notice('Iniciá sesión para continuar.');actionBusy.add(key);document.querySelectorAll('[data-join="'+id+'"],[data-leave="'+id+'"],[data-cancel="'+id+'"]').forEach(b=>b.disabled=true);try{const {data,error}=await sb.rpc(name,{p_match_id:id});if(error)throw error;if(!S||!S.user||S.user.id!==userId)return;notice(name==='join_match'?(data==='waitlisted'?'Entraste a la lista de espera.':'¡Ya estás anotado!'):name==='leave_match'?(data==='left_waitlist'?'Saliste de la lista de espera.':data==='left_and_promoted'?'Te bajaste y se liberó el lugar para alguien de la espera.':'Te bajaste del partido.'): 'Partido cancelado.');closeSheet();await loadMatches()}catch(e){if(S&&S.user&&S.user.id===userId)notice('No se pudo completar: '+friendlyError(e))}finally{actionBusy.delete(key);document.querySelectorAll('[data-join="'+id+'"],[data-leave="'+id+'"],[data-cancel="'+id+'"]').forEach(b=>b.disabled=false)}}
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-detail],[data-join],[data-leave],[data-cancel],[data-share]');
  if(!t)return;
