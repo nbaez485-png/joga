@@ -175,3 +175,10 @@ Confirmar query patterns y definición antes de retirar.
 - Avatares: bucket público, límite 5 MB, JPEG/PNG/WEBP/GIF; policies de escritura restringidas a la carpeta/archivo del usuario. Upload genera nombre nuevo, actualiza profile y luego intenta borrar avatar anterior. URLs son públicas; usar solo imágenes apropiadas para perfil público.
 - No se detectó un permiso de escritura directo a media pública; bucket `joga-public-media` sin policies de cliente para escritura según revisión anterior.
 - Verificación estática del cambio en main: flag de bloqueo, revert y re-render presentes. Sin E2E con sesión real ni prueba de fallo de red.
+
+
+### P0/P1 — Privacidad: fecha de nacimiento duplicada en tabla pública (29/11)
+- Hallazgo confirmado: `profile_details` contenía una columna legacy `birth_date` y su SELECT policy permite leer detalles de perfiles públicos. TEST tenía 3 registros con birth_date no nulo. El frontend no la pedía, pero el Data API permitía solicitarla directamente.
+- Corrección aplicada únicamente a Supabase TEST: `ALTER TABLE public.profile_details DROP COLUMN birth_date`. Verificado: columna ya no existe. Fecha de nacimiento queda en `profile_private`, cuya policy SELECT es own-only, y la edad pública se obtiene mediante RPC que retorna edad, no DOB.
+- Migración SQL versionada en main: `supabase/migrations/20261129010000_remove_public_profile_birth_date.sql` (commit `d54ea9e`). Repositorio no dispone de CLI de migraciones operativo en esta sesión; archivo creado manualmente en formato SQL convencional, y la ejecución se hizo directamente en TEST.
+- No se aplicó a producción. Requiere revisión y despliegue separado antes de producción.
