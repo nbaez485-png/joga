@@ -599,14 +599,23 @@ document.addEventListener('click',e=>{if(!e.target.closest('.top-actions')){cons
 $('phbtn').addEventListener('click',()=>$('pfile').click());
 const why=x=>' ('+((x&&(x.message||x.name))||String(x))+')';
 async function square(file){
- const buf=await file.arrayBuffer(),blob=new Blob([buf],{type:file.type});
- let src=null,w=0,h=0;
- if(window.createImageBitmap){try{src=await createImageBitmap(blob);w=src.width;h=src.height}catch(e){src=null}}
- if(!src){const url=URL.createObjectURL(blob);try{src=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('el navegador no pudo abrir la imagen'));i.src=url});w=src.naturalWidth;h=src.naturalHeight}finally{URL.revokeObjectURL(url)}}
- const side=Math.min(w,h),sz=Math.min(512,side),c=document.createElement('canvas');c.width=c.height=sz;
- c.getContext('2d').drawImage(src,(w-side)/2,(h-side)/2,side,side,0,0,sz,sz);
- let o=await new Promise(r=>c.toBlob(r,'image/webp',.85));if(!o||o.type!=='image/webp')o=await new Promise(r=>c.toBlob(r,'image/png'));
- if(!o)throw new Error('no se pudo convertir la imagen');return o}
+ // If browser image decoding/canvas conversion fails, upload the original supported file instead.
+ try{
+  let src=null,w=0,h=0;
+  if(window.createImageBitmap){try{src=await createImageBitmap(file);w=src.width;h=src.height}catch(e){src=null}}
+  if(!src){const url=URL.createObjectURL(file);try{src=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('el navegador no pudo abrir la imagen'));i.src=url});w=src.naturalWidth;h=src.naturalHeight}finally{URL.revokeObjectURL(url)}}
+  if(!w||!h)throw new Error('imagen sin dimensiones válidas');
+  const side=Math.min(w,h),sz=Math.min(512,side),canvas=document.createElement('canvas');canvas.width=canvas.height=sz;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('canvas no disponible');
+  ctx.drawImage(src,(w-side)/2,(h-side)/2,side,side,0,0,sz,sz);
+  let out=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.85));
+  if(!out||out.type!=='image/webp')out=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!out)throw new Error('no se pudo convertir la imagen');
+  return out;
+ }catch(error){
+  console.warn('JOGA: no se pudo preparar la foto; se sube original',error);
+  return file;
+ }}
 $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;const er=$('perr');er.textContent='';er.classList.remove('ok');
  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)){ev.target.value='';er.textContent='La foto debe ser JPG, PNG, WebP o GIF.';return}
  if(f.size>5*1024*1024){ev.target.value='';er.textContent='La imagen es demasiado grande (máximo 5 MB).';return}
