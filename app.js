@@ -624,18 +624,21 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
  if(dn.length<1||dn.length>40){er.textContent='El nombre visible debe tener entre 1 y 40 caracteres.';return}
  if(!/^[a-z0-9_]{3,20}$/.test(un)){er.textContent='El usuario debe tener de 3 a 20 caracteres: minúsculas, números o guion bajo.';return}
  const birth=$('p-birth').value;if(!birth){er.textContent='Ingresá tu fecha de nacimiento.';return}if(age(birth)<13){er.textContent='Tenés que tener al menos 13 años para usar JOGA.';return}
+ const userId=S&&S.user&&S.user.id,profileId=P&&P.id;if(!userId||profileId!==userId){er.textContent='La sesión cambió. Volvé a entrar antes de guardar.';return}
  $('psave').disabled=true;
  try{
   const up={};if(dn!==P.display_name)up.display_name=dn;if(un!==P.username)up.username=un;if(vis!==P.visibility)up.visibility=vis;
   if(Object.keys(up).length){
-   const{data,error}=await sb.from('profiles').update(up).eq('id',S.user.id).select('id').maybeSingle();
+   const{data,error}=await sb.from('profiles').update(up).eq('id',userId).select('id').maybeSingle();
    if(error)throw error;if(!data)throw new Error('profile_update_no_row');
   }
+  if(!S||!S.user||S.user.id!==userId||!P||P.id!==userId)return;
   const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,birth_date:$('p-birth').value||null,bio:packProfileBio($('p-bio').value,selectedProfileTags)};
-  const{data,error}=await sb.from('profile_details').update(det).eq('id',S.user.id).select('id').maybeSingle();
+  const{data,error}=await sb.from('profile_details').update(det).eq('id',userId).select('id').maybeSingle();
   if(error)throw error;if(!data)throw new Error('profile_details_update_no_row');
-  await loadProfile();await loadProfileExtras(S.user.id);toast('Perfil guardado.');
- }catch(x){console.error('JOGA profile save error',x);er.textContent=profileSaveError(x)}
+  if(!S||!S.user||S.user.id!==userId||!P||P.id!==userId)return;
+  await loadProfile();if(!S||S.user.id!==userId)return;await loadProfileExtras(userId);if(S&&S.user.id===userId)toast('Perfil guardado.');
+ }catch(x){if(S&&S.user&&S.user.id===userId) {console.error('JOGA profile save error',x);er.textContent=profileSaveError(x)}}
  finally{$('psave').disabled=false}
 });
 $('settings-signout').addEventListener('click',()=>sb.auth.signOut());
