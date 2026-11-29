@@ -340,10 +340,10 @@ const PLAN={free:'Free',elite:'Elite',premium:'Elite'};
 const PROFILE_TAG_MARKER='\n\u2063JOGA_TAGS:';
 const PROFILE_TAG_LIMIT=5;
 const PROFILE_TAG_OPTIONS=[
- {group:'ROL Y ESTILO · GRATIS',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Creador','Velocista','Capitán','Incansable','D1']},
- {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['CREADOR','ELITE','L1','AURA']}
+ {group:'ROL Y ESTILO · GRATIS',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Creador','Velocista','Capitán','Incansable']},
+ {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['The One','Creador','admid','El Rey','Aura','skibidi','FrutiNovelero','The God']}
 ];
-const PROFILE_TAG_LOCKED=new Set(['CREADOR','ELITE','L1','AURA']);
+const PROFILE_TAG_LOCKED=new Set(['The One','Creador','admid','El Rey','Aura','skibidi','FrutiNovelero','The God']);
 let selectedProfileTags=[];
 const cleanTag=value=>String(value||'').trim().replace(/\s+/g,' ').slice(0,18);
 const isD1Tag=value=>String(value||'').toUpperCase()==='D1';
@@ -361,7 +361,7 @@ function packProfileBio(value,tags){
  const clean=[...new Set((tags||[]).map(cleanTag).filter(Boolean))].slice(0,PROFILE_TAG_LIMIT);
  return clean.length?bio+PROFILE_TAG_MARKER+JSON.stringify(clean):bio;
 }
-function tagClass(tag){const upper=String(tag||'').toUpperCase();if(upper==='D1')return 'profile-tag-d1';if(upper==='CREADOR')return 'profile-tag-creator';if(upper==='ELITE')return 'profile-tag-elite';if(upper==='L1')return 'profile-tag-l1';if(upper==='AURA')return 'profile-tag-aura';return 'profile-tag-role'}
+function tagClass(tag){const upper=String(tag||'').toUpperCase();if(upper==='THE ONE')return 'profile-tag-theone';if(upper==='CREADOR')return 'profile-tag-creator-exclusive';if(upper==='ADMID')return 'profile-tag-admid';if(upper==='EL REY')return 'profile-tag-king';if(upper==='AURA')return 'profile-tag-aura';if(upper==='SKIBIDI')return 'profile-tag-skibidi';if(upper==='FRUTINOVELERO')return 'profile-tag-frutinovelero';if(upper==='THE GOD')return 'profile-tag-thegod';return 'profile-tag-role'}
 function renderProfileTagDisplay(element,tags){
  if(!element)return;element.replaceChildren();
  const clean=[...new Set((tags||[]).map(cleanTag).filter(Boolean))].slice(0,PROFILE_TAG_LIMIT);
