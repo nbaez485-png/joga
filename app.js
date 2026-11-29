@@ -248,7 +248,7 @@ async function openPublicProfile(userId){
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
-  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-14\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-15\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
@@ -316,7 +316,7 @@ function renderCosmetics(){
   const card=document.createElement('button');card.type='button';card.className='cosmetic-card banner-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
   card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';
   const demo=card.querySelector('.banner-demo');
-  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-14")','important');
+  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-15")','important');
   card.querySelector('h3').textContent=item.display_name;
   card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
   card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Desbloqueo pendiente';
@@ -326,7 +326,7 @@ function renderCosmetics(){
  const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
  const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
  const bannerEl=$('profile-banner');
- if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-14")','important');}
+ if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-15")','important');}
  $('creator-badge').hidden=!COS.creator;
 }
 async function equipCosmetic(key){
@@ -340,9 +340,10 @@ const PLAN={free:'Free',elite:'Elite',premium:'Elite'};
 const PROFILE_TAG_MARKER='\n\u2063JOGA_TAGS:';
 const PROFILE_TAG_LIMIT=5;
 const PROFILE_TAG_OPTIONS=[
- {group:'ROL Y ESTILO',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Creador','Velocista','Capitán','Incansable']},
- {group:'DISTINTIVOS',items:['D1']}
+ {group:'ROL Y ESTILO · GRATIS',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Creador','Velocista','Capitán','Incansable','D1']},
+ {group:'INSIGNIAS ESPECIALES · DESBLOQUEOS',items:['CREADOR','ELITE','L1','AURA']}
 ];
+const PROFILE_TAG_LOCKED=new Set(['CREADOR','ELITE','L1','AURA']);
 let selectedProfileTags=[];
 const cleanTag=value=>String(value||'').trim().replace(/\s+/g,' ').slice(0,18);
 const isD1Tag=value=>String(value||'').toUpperCase()==='D1';
@@ -360,16 +361,12 @@ function packProfileBio(value,tags){
  const clean=[...new Set((tags||[]).map(cleanTag).filter(Boolean))].slice(0,PROFILE_TAG_LIMIT);
  return clean.length?bio+PROFILE_TAG_MARKER+JSON.stringify(clean):bio;
 }
+function tagClass(tag){const upper=String(tag||'').toUpperCase();if(upper==='D1')return 'profile-tag-d1';if(upper==='CREADOR')return 'profile-tag-creator';if(upper==='ELITE')return 'profile-tag-elite';if(upper==='L1')return 'profile-tag-l1';if(upper==='AURA')return 'profile-tag-aura';return 'profile-tag-role'}
 function renderProfileTagDisplay(element,tags){
- if(!element)return;
- element.replaceChildren();
+ if(!element)return;element.replaceChildren();
  const clean=[...new Set((tags||[]).map(cleanTag).filter(Boolean))].slice(0,PROFILE_TAG_LIMIT);
  if(!clean.length){element.hidden=true;return}
- clean.forEach(tag=>{
-  const chip=document.createElement('span');
-  chip.className='profile-tag-chip'+(isD1Tag(tag)?' profile-tag-d1':'');
-  chip.textContent=tag;element.append(chip);
- });
+ clean.forEach(tag=>{const chip=document.createElement('span');chip.className='profile-tag-chip '+tagClass(tag);chip.textContent=tag;if(['CREADOR','ELITE','L1','AURA'].includes(String(tag).toUpperCase()))chip.dataset.special='true';element.append(chip)});
  element.hidden=false;
 }
 function renderProfileTagPicker(){
@@ -379,36 +376,25 @@ function renderProfileTagPicker(){
   const heading=document.createElement('span');heading.className='profile-tag-group-title';heading.textContent=group.group;section.append(heading);
   const row=document.createElement('div');row.className='profile-tag-options';
   group.items.forEach(tag=>{
-   const selected=selectedProfileTags.includes(tag),button=document.createElement('button');
-   button.type='button';button.className='profile-tag-option'+(selected?' selected':'')+(isD1Tag(tag)?' profile-tag-d1':'');
-   button.textContent=tag;button.setAttribute('aria-pressed',String(selected));button.addEventListener('click',()=>toggleProfileTag(tag));row.append(button);
-  });
-  section.append(row);host.append(section);
+   const selected=selectedProfileTags.includes(tag),locked=PROFILE_TAG_LOCKED.has(tag),button=document.createElement('button');
+   button.type='button';button.className='profile-tag-option badge-option '+tagClass(tag)+(selected?' selected':'')+(locked?' locked':'');
+   button.textContent=tag;button.setAttribute('aria-pressed',String(selected));if(locked)button.setAttribute('aria-label',tag+' · próximamente');
+   button.addEventListener('click',()=>locked?toast('Este tag especial todavía no está desbloqueable.'):toggleProfileTag(tag));row.append(button);
+  });section.append(row);host.append(section);
  });
- const custom=selectedProfileTags.filter(tag=>!PROFILE_TAG_OPTIONS.some(group=>group.items.includes(tag)));
- if(custom.length){
-  const section=document.createElement('div');section.className='profile-tag-group';
-  const heading=document.createElement('span');heading.className='profile-tag-group-title';heading.textContent='TUS TAGS';section.append(heading);
-  const row=document.createElement('div');row.className='profile-tag-options';
-  custom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option selected custom';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',()=>toggleProfileTag(tag));row.append(button)});
-  section.append(row);host.append(section);
- }
  if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;
 }
+function setCosmeticSection(section){
+ const banners=$('cosmetic-banners-panel'),tags=$('cosmetic-tags-panel');if(banners)banners.hidden=section!=='banners';if(tags)tags.hidden=section!=='tags';
+ document.querySelectorAll('[data-cosmetic-section]').forEach(button=>{const active=button.dataset.cosmeticSection===section;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active))});
+}
+document.querySelectorAll('[data-cosmetic-section]').forEach(button=>button.addEventListener('click',()=>setCosmeticSection(button.dataset.cosmeticSection)));
 function toggleProfileTag(tag){
  if(selectedProfileTags.includes(tag))selectedProfileTags=selectedProfileTags.filter(x=>x!==tag);
  else if(selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Podés mostrar hasta 5 tags.');return}
  else selectedProfileTags=[...selectedProfileTags,tag];
  renderProfileTagPicker();renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);
 }
-$('profile-tag-custom-add')?.addEventListener('click',()=>{
- const input=$('profile-tag-custom-input'),tag=cleanTag(input&&input.value);
- if(!tag){toast('Escribí un nombre para el tag.');return}
- if(selectedProfileTags.some(x=>x.toLowerCase()===tag.toLowerCase())){toast('Ese tag ya está agregado.');return}
- if(selectedProfileTags.length>=PROFILE_TAG_LIMIT){toast('Podés mostrar hasta 5 tags.');return}
- selectedProfileTags=[...selectedProfileTags,tag];input.value='';renderProfileTagPicker();renderProfileTagDisplay($('profile-home-tags'),selectedProfileTags);
-});
-$('profile-tag-custom-input')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('profile-tag-custom-add')?.click()}});
 function render(){
  if(!P)return;
  const displayName=P.display_name||'Jugador JOGA',username=P.username||'jugador',details=P.d||{},planName=PLAN[P.plan]||'Free';
