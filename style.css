@@ -319,3 +319,38 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 .public-profile-cover:has(.public-profile-banner.banner-creator) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(255,128,65,.56)) drop-shadow(0 0 15px rgba(255,91,48,.28))}
 .public-profile-cover:has(.public-profile-banner.banner-elite) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(53,255,176,.5)) drop-shadow(0 0 15px rgba(28,232,139,.24))}
 .public-profile-cover:has(.public-profile-banner.banner-legend) .public-profile-banner{filter:drop-shadow(0 0 7px rgba(238,201,116,.47)) drop-shadow(0 0 15px rgba(200,157,65,.22))}
+
+/* JOGA customization split + profile fixes */
+.profile-profile-cover{overflow:visible!important;filter:none!important}
+#v-me .profile-profile-cover .profile-banner{inset:0 0 2px!important;border-radius:18px!important;overflow:hidden!important;border:0!important;outline:0!important}
+#v-me .profile-profile-cover .profile-banner.banner-creator{filter:drop-shadow(0 0 9px #ff843eaa) drop-shadow(0 0 19px #ff5b4380)!important}
+#v-me .profile-profile-cover .profile-banner.banner-elite{filter:drop-shadow(0 0 9px #41ffb6aa) drop-shadow(0 0 19px #16e99080)!important}
+#v-me .profile-profile-cover .profile-banner.banner-legend{filter:drop-shadow(0 0 9px #ffd66caa) drop-shadow(0 0 19px #c99a4380)!important}
+.profile-identity-nameplate{display:inline-flex;max-width:100%;padding:4px 8px 5px;margin:0 0 1px;border-radius:8px;background:linear-gradient(90deg,#050706c9,#05070690 78%,#05070600);backdrop-filter:blur(3px)}
+.profile-identity-nameplate h2{margin:0!important}
+.page-headline{display:flex;align-items:center;gap:12px;margin-bottom:18px}.page-headline>div{min-width:0}.page-headline h2{margin:0!important}.page-headline p{margin:5px 0 0!important}
+.page-back{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #ffffff26;border-radius:13px;background:#121612;color:#d8e0d8;font-size:23px;line-height:1;transition:background .15s,border-color .15s,transform .15s}
+.page-back:hover{background:#1a211b;border-color:#6a9270}.page-back:active{transform:scale(.95)}.form-back{margin:0 0 12px}
+.cosmetic-section-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border:1px solid #2b322b;border-radius:14px;background:#101310;margin:14px 0 18px}
+.cosmetic-section-tab{padding:11px 10px;border:1px solid transparent;border-radius:10px;color:#9ba49b;font:800 12px var(--mono);letter-spacing:.6px}
+.cosmetic-section-tab.active{background:#202720;border-color:#435044;color:#eff7ee;box-shadow:inset 0 1px 0 #ffffff0b}
+.cosmetic-section-panel[hidden]{display:none!important}
+.profile-tag-manager{margin:0 0 8px}.profile-tag-options{gap:9px}
+.profile-tag-option.badge-option{border-radius:11px;min-width:90px;min-height:44px;padding:9px 13px;position:relative;overflow:hidden;font:900 11px var(--disp);letter-spacing:1px;clip-path:none;box-shadow:inset 0 1px 0 #ffffff16}
+.profile-tag-option.badge-option:before,.profile-tag-chip:before{content:"✦";font-size:8px;opacity:.75;margin-right:6px}
+.profile-tag-option.badge-option:after,.profile-tag-chip:after{content:"✦";font-size:8px;opacity:.75;margin-left:6px}
+.profile-tag-option.badge-option.profile-tag-role,.profile-tag-chip.profile-tag-role{border-color:#4b9a65;background:linear-gradient(135deg,#122b1c,#1d5634);color:#d8ffe3}
+.profile-tag-option.badge-option.profile-tag-d1,.profile-tag-chip.profile-tag-d1{border-color:#ff9c40;background:linear-gradient(135deg,#b94c11,#f18a25);color:#fff3e1}
+.profile-tag-option.badge-option.profile-tag-creator,.profile-tag-chip.profile-tag-creator{border-color:#ff686b;background:linear-gradient(135deg,#661d2b,#ba3547,#702331);color:#fff1f2;text-shadow:0 1px 5px #0008}
+.profile-tag-option.badge-option.profile-tag-elite,.profile-tag-chip.profile-tag-elite{border-color:#43efb1;background:linear-gradient(135deg,#064f38,#0da76e,#043d2b);color:#e4fff5}
+.profile-tag-option.badge-option.profile-tag-l1,.profile-tag-chip.profile-tag-l1{border-color:#9d8aff;background:linear-gradient(135deg,#28205e,#5940bd,#31226e);color:#f1edff}
+.profile-tag-option.badge-option.profile-tag-aura,.profile-tag-chip.profile-tag-aura{border-color:#45d9ff;background:linear-gradient(135deg,#083a5d,#167caa,#0c3452);color:#e8faff}
+.profile-tag-option.badge-option.selected{outline:2px solid #d8ffb5;outline-offset:2px}.profile-tag-option.badge-option.locked{opacity:.62;filter:saturate(.65)}
+.profile-tag-option.badge-option.locked:after{content:"⌑";opacity:1;position:absolute;right:7px;top:4px;font-size:10px}
+.profile-tag-chip{border-radius:9px;min-height:28px;padding:6px 10px;font:900 11px var(--disp);letter-spacing:.8px}
+.profile-tag-chip.profile-tag-role{border-color:#4b9a65;background:linear-gradient(135deg,#122b1c,#1d5634);color:#d8ffe3}
+.profile-tag-chip.profile-tag-creator{border-color:#ff686b;background:linear-gradient(135deg,#661d2b,#ba3547,#702331);color:#fff1f2}
+.profile-tag-chip.profile-tag-elite{border-color:#43efb1;background:linear-gradient(135deg,#064f38,#0da76e,#043d2b);color:#e4fff5}
+.profile-tag-chip.profile-tag-l1{border-color:#9d8aff;background:linear-gradient(135deg,#28205e,#5940bd,#31226e);color:#f1edff}
+.profile-tag-chip.profile-tag-aura{border-color:#45d9ff;background:linear-gradient(135deg,#083a5d,#167caa,#0c3452);color:#e8faff}
+.tag-unlock-note{display:block;color:#838e84;font-size:10px;line-height:1.45;margin-top:12px}
