@@ -32,6 +32,17 @@ Alcance: revisión de estructura de tablas, RLS, funciones, migraciones y fronte
 
 ## Hallazgos / pendientes
 
+### P1 — Fecha de nacimiento todavía seleccionable por API
+- Se detectó que el frontend había dejado de consultar birth_date en profile_details, pero el permiso SELECT a nivel tabla aún permitía que usuarios autenticados lo leyeran en perfiles públicos.
+- Migración TEST: `protect_profile_birth_date_column`.
+- Revocado SELECT a nivel tabla de profile_details; otorgado SELECT por columnas excluyendo birth_date.
+- profile_private: habilitado UPDATE únicamente de birth_date con policy propia; grant de columna, sin grant UPDATE a toda la tabla.
+- Frontend main: carga DOB desde profile_private y guarda DOB en profile_private; profile_details consulta/escribe solamente campos de perfil público.
+- Verificación SQL: authenticated no tiene SELECT de tabla profile_details; SELECT birth_date=false; SELECT bio=true; UPDATE birth_date de profile_private=true; UPDATE de tabla profile_private=false.
+- Commit main: `608362e` (Move profile birth date to private table and restrict details reads).
+- Pendiente: probar guardar/editar perfil con sesión real y confirmar DOB de registros antiguos; no se hizo E2E.
+
+
 ### P1 — Protección contra contraseñas filtradas
 - Auth leaked-password protection sigue desactivada en Supabase. No se pudo cambiar desde las herramientas disponibles; requiere configuración de Auth.
 
