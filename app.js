@@ -698,12 +698,13 @@ async function square(file){
 $('pfile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;const er=$('perr');er.textContent='';er.classList.remove('ok');
  if(!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)){ev.target.value='';er.textContent='La foto debe ser JPG, PNG, WebP o GIF.';return}
  if(f.size>5*1024*1024){ev.target.value='';er.textContent='La imagen es demasiado grande (máximo 5 MB).';return}
+ const userId=S&&S.user&&S.user.id,profileId=P&&P.id;if(!userId||profileId!==userId){ev.target.value='';er.textContent='La sesión cambió. Volvé a intentar.';return}
  $('phbtn').disabled=true;let step=0;
  try{
   // Keep GIF bytes intact so animation and transparency survive; static images are cropped/compressed as before.
   const b=f.type==='image/gif'?f:await square(f);
+  if(!S||!S.user||S.user.id!==userId||!P||P.id!==userId)throw new Error('La sesión cambió durante la preparación. No se subió la imagen.');
   if(b.size>5*1024*1024)throw new Error('la imagen supera el límite de 5 MB');
-  const userId=S&&S.user&&S.user.id,profileId=P&&P.id;if(!userId||profileId!==userId)throw new Error('La sesión cambió. Volvé a intentar.');
   step=1;const ext=b.type==='image/gif'?'gif':b.type==='image/png'?'png':b.type==='image/jpeg'?'jpg':'webp',path=userId+'/avatar-'+Date.now()+'.'+ext,old=P.avatar_path;
   const{error}=await sb.storage.from('avatars').upload(path,b,{upsert:true,contentType:b.type});if(error)throw error;
   if(!S||!S.user||S.user.id!==userId||!P||P.id!==userId)throw new Error('La sesión cambió durante la subida. La imagen se subió, pero no se aplicó a tu perfil.');
