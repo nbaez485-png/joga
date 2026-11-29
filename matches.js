@@ -134,7 +134,6 @@ const clearBtn=$m('match-filter-clear');const syncClear=()=>{if(clearBtn)clearBt
 // Stable public action for the dock button; avoids relying on stale inline globals.
 window.jogaCreateMatch=()=>{if(typeof S==='undefined'||!S){openAuth('f-login');return}createForm()};
 window.createForm=createForm;
-window.jogaCreateMatch=()=>{if(typeof S==='undefined'||!S){openAuth('f-login');return}createForm()};
 
 // expose a refresh hook after successful sign-in
 window.jogaMatchesRefresh=loadMatches;
