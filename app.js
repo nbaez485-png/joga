@@ -476,12 +476,16 @@ window.jogaRetryProfile=retryProfile;
 let vis='public';function setVis(v){vis=v;document.querySelectorAll('#vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 $('vis').addEventListener('click',e=>{if(e.target.dataset.v)setVis(e.target.dataset.v)});
 $('p-bio').addEventListener('input',()=>$('bioc').textContent=$('p-bio').value.length+' de 300');
+function resetProfileStatsUI(){
+ ['stat-created','stat-joined','stat-upcoming','home-stat-created','home-stat-joined','home-stat-upcoming'].forEach(id=>{const el=$(id);if(el)el.textContent='—'});
+ const next=$('home-next-match-content');if(next)next.innerHTML='<h3>Actividad cargando…</h3><p>Actualizando tus estadísticas y próximos partidos.</p>';
+}
 async function enter(session){
  if(!session||!session.user||!session.user.id)return;
  const userId=session.user.id;
  if(entering&&enteringUserId===userId)return;
  if(P&&S&&S.user&&S.user.id===userId&&!P._profileFallback){S=session;return}
- entering=true;enteringUserId=userId;S=session;P=createFallbackProfile(session);
+ entering=true;enteringUserId=userId;S=session;P=createFallbackProfile(session);resetProfileStatsUI();
  setProfileStatus('Cargando tu ficha de jugador…',false);
  $('auth').classList.remove('on');tab('home');
  try{render()}catch(initialError){console.error('JOGA initial profile render',initialError);setProfileStatus('Tu cuenta está activa, pero el perfil tuvo un error visual. Probá reintentar.',true)}
@@ -503,7 +507,7 @@ async function enter(session){
   }
  }finally{if(enteringUserId===userId){entering=false;enteringUserId=null}}
 }
-function leave(){stopCommunityChat();P=null;S=null;entering=false;enteringUserId=null;setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
+function leave(){stopCommunityChat();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
 
 /* Community chat — public room for signed-in JOGA players */
 let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0;
