@@ -495,12 +495,13 @@ function resetProfileStatsUI(){
  const next=$('home-next-match-content');if(next)next.innerHTML='<h3>Actividad cargando…</h3><p>Actualizando tus estadísticas y próximos partidos.</p>';
 }
 async function enter(session){
- publishJogaAuth();
  if(!session||!session.user||!session.user.id)return;
  const userId=session.user.id;
- if(entering&&enteringUserId===userId)return;
+ // The app owns auth state. Commit it before notifying feature modules.
+ if(entering&&enteringUserId===userId){S=session;return}
  if(P&&S&&S.user&&S.user.id===userId&&!P._profileFallback){S=session;return}
  entering=true;enteringUserId=userId;S=session;P=createFallbackProfile(session);resetProfileStatsUI();
+ publishJogaAuth();
  setProfileStatus('Cargando tu ficha de jugador…',false);
  $('auth').classList.remove('on');tab('home');
  try{render()}catch(initialError){console.error('JOGA initial profile render',initialError);setProfileStatus('Tu cuenta está activa, pero el perfil tuvo un error visual. Probá reintentar.',true)}
@@ -522,7 +523,15 @@ async function enter(session){
   }
  }finally{if(enteringUserId===userId){entering=false;enteringUserId=null}}
 }
-function leave(){publishJogaAuth();stopCommunityChat();closePublicProfile();if(!$('content-report-modal')?.hidden)closeReportDialog();P=null;S=null;entering=false;enteringUserId=null;resetProfileStatsUI();setProfileStatus('');document.querySelectorAll('.auth input').forEach(i=>i.value='');openAuth('f-login')}
+function leave(){
+ P=null;S=null;entering=false;enteringUserId=null;
+ publishJogaAuth();
+ stopCommunityChat();closePublicProfile();
+ if(!$('content-report-modal')?.hidden)closeReportDialog();
+ resetProfileStatsUI();setProfileStatus('');
+ document.querySelectorAll('.auth input').forEach(i=>i.value='');
+ openAuth('f-login');
+}
 
 /* Community chat — public room for signed-in JOGA players */
 let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0;
