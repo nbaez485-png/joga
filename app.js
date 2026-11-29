@@ -337,14 +337,14 @@ async function equipCosmetic(key){
 
 
 const PLAN={free:'Free',elite:'Elite',premium:'Elite'};
-const PROFILE_TAG_MARKER='\\n\\u2063JOGA_TAGS:';
+const PROFILE_TAG_MARKER='\n\u2063JOGA_TAGS:';
 const PROFILE_TAG_LIMIT=5;
 const PROFILE_TAG_OPTIONS=[
  {group:'ROL Y ESTILO',items:['Defensor','Muralla','Arquero','Lateral','Goleador','Regateador','Creador','Velocista','Capitán','Incansable']},
  {group:'DISTINTIVOS',items:['D1']}
 ];
 let selectedProfileTags=[];
-const cleanTag=value=>String(value||'').trim().replace(/\\s+/g,' ').slice(0,18);
+const cleanTag=value=>String(value||'').trim().replace(/\s+/g,' ').slice(0,18);
 const isD1Tag=value=>String(value||'').toUpperCase()==='D1';
 function unpackProfileBio(value){
  const raw=String(value||''),at=raw.lastIndexOf(PROFILE_TAG_MARKER);
