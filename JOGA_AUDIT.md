@@ -141,3 +141,12 @@ Confirmar query patterns y definición antes de retirar.
 - `equip_cosmetic(text)` exige autenticación, catálogo activo y entitlement/ownership o banner público autorizado. El conjunto de banners libres está limitado a países y Boca/River; los otros ítems activos requieren entitlement o inventario.
 - `unequip_cosmetic(text)` autentica y valida slot (`banner`) antes de borrar el equipo propio.
 - Se confirmó que RPCs sensibles se limitan a authenticated; no se deshabilitan funciones necesarias para el juego.
+
+
+### Revisión estática adicional de frontend y Security Advisor (29/11)
+- Revisión de `app.js` y `matches.js` en `main`: las tarjetas de jugadores y partidos insertan valores dinámicos mediante escape de texto/HTML; los datos del perfil se muestran con `textContent`. No se detectó en esta pasada un vector obvio de XSS en los flujos revisados.
+- Búsqueda de jugadores filtra perfiles `public`; los campos dinámicos de tarjeta se escapan antes de interpolarse en HTML.
+- Formularios de creación de partido incluyen validación de modalidad personalizada, edad mínima/máxima, fecha/hora futura y rango de jugadores (4–24), además de validación en servidor.
+- Security Advisor TEST: 7 RPCs SECURITY DEFINER ejecutables por `authenticated` (cancel/create/equip/join/leave/public_profile_age/unequip). Se consideran endpoints intencionales del flujo, pero deben continuar con auditoría de validación interna y grants; no se revocaron indiscriminadamente.
+- Pendiente de configuración de Auth en el dashboard TEST: activar protección de contraseñas filtradas (Leaked Password Protection). El advisor la sigue marcando deshabilitada.
+- Esta revisión fue estática; no equivale a pruebas E2E con varias cuentas, navegación real o concurrencia.
