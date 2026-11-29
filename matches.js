@@ -3,7 +3,12 @@ const $m=id=>document.getElementById(id);
 const authBridge=window.jogaAuthBridge;
 let sb=authBridge?.getClient()||null,S=authBridge?.getSession()||null;
 const openAuth=form=>authBridge?.openAuth(form||'f-login');
-window.addEventListener('joga:auth',e=>{sb=e.detail?.client||null;S=e.detail?.session||null;if(S)loadMatches('');else list.innerHTML='<p class="empty">Iniciá sesión para ver los partidos.</p>';});
+window.addEventListener('joga:auth',e=>{
+ sb=e.detail?.client||null;S=e.detail?.session||null;
+ loadSeq++;cached=[];closeSheet();
+ if(S)loadMatches('');
+ else if(list)list.innerHTML='<p class="empty">Iniciá sesión para ver los partidos.</p>';
+});
 const list=$m('match-list');
 let cached=[],sheet=null,loadSeq=0,detailsSeq=0,actionBusy=new Set(),activeSearch='',deepMatchId=new URLSearchParams(location.search).get('match');
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -144,6 +149,5 @@ window.createForm=createForm;
 // expose a refresh hook after successful sign-in
 window.jogaMatchesRefresh=loadMatches;
 if(S)loadMatches();
-if(sb)sb.auth.onAuthStateChange(()=>setTimeout(()=>loadMatches(),50));
 setInterval(()=>{if(S)loadMatches()},90000);
 })();
