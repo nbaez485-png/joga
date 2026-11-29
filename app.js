@@ -1,5 +1,6 @@
 const SB_URL='https://quiwqzxjltpyhcyccnsy.supabase.co',SB_KEY='sb_publishable_rtOGQipNhAERm5RPAw09uA_J8RMcpgB';
 const boot=location.hash+location.search;
+function ageFromDate(value){if(!value)return null;const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime())||d>new Date())return null;const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0&&age<=120?age+' años':null}
 const $=id=>document.getElementById(id);
 // JOGA hero: free-to-use Pexels photos, chosen for street football, silhouettes and backlight.
 const heroPhotos=[
@@ -238,7 +239,7 @@ async function openPublicProfile(userId){
  const modal=$('public-profile-modal');if(!modal||!userId||!S)return;
  const requestSeq=++publicProfileRequestSeq;
  modal.hidden=false;document.body.classList.add('modal-open');
- $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · pendiente';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';$('public-profile-fields').hidden=true;
+ $('public-profile-name').textContent='Cargando perfil…';$('public-profile-username').textContent='';$('public-profile-id').textContent='ID JOGA · pendiente';$('public-profile-age').textContent='—';$('public-profile-position').textContent='—';$('public-profile-club').textContent='—';$('public-profile-bio').textContent='';$('public-profile-fields').hidden=true;
  const avatar=$('public-profile-avatar');avatar.style.backgroundImage='';$('public-profile-initial').textContent='J';
  const banner=$('public-profile-banner');if(banner){banner.style.backgroundImage='';banner.className='public-profile-banner banner-default';}
  try{
@@ -247,14 +248,15 @@ async function openPublicProfile(userId){
   if(profileResult.error&&/player_number|column/i.test(profileResult.error.message||''))profileResult=await sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('id',userId).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   const {data:profile,error}=profileResult;if(error)throw error;
-  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-11\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
+  if(!profile||profile.visibility!=='public'){toast('Este perfil ya no está disponible.');closePublicProfile();return}publicProfileReportTarget=profile.id;if(banner){try{const equippedResult=await sb.from('cosmetic_equipped').select('item_key').eq('user_id',profile.id).eq('slot','banner').maybeSingle();if(!equippedResult.error&&equippedResult.data){const catalogResult=await sb.from('cosmetic_catalog').select('item_key,css_class,asset_path').eq('item_key',equippedResult.data.item_key).eq('active',true).maybeSingle();if(!catalogResult.error&&catalogResult.data){banner.className='public-profile-banner '+catalogResult.data.css_class;banner.style.backgroundImage='url(\"assets/banners/'+catalogResult.data.item_key+'.svg?v=20261128-12\")';}}}catch(bannerError){console.warn('JOGA public profile banner',bannerError)}}publicProfileReportContentType=profile.avatar_path?'avatar':'profile';$('public-profile-report').textContent=profile.avatar_path?'Reportar foto o perfil':'Reportar perfil';$('public-profile-report').hidden=profile.id===S.user.id;
   $('public-profile-name').textContent=profile.display_name||profile.username||'Jugador';
   $('public-profile-username').textContent='@'+(profile.username||'jugador');$('public-profile-id').textContent=formatPlayerId(profile.player_number);
   const avatarUrl=avUrl(profile);avatar.style.backgroundImage=avatarUrl?'url("'+avatarUrl+'")':'';$('public-profile-initial').textContent=avatarUrl?'':initial(profile);
-  const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio').eq('id',profile.id).maybeSingle();
+  const {data:details,error:detailsError}=await sb.from('profile_details').select('favorite_position,favorite_club,bio,birth_date').eq('id',profile.id).maybeSingle();
   if(requestSeq!==publicProfileRequestSeq)return;
   if(detailsError)console.warn('JOGA public profile details',detailsError);
   const d=details||{};
+  $('public-profile-age').textContent=ageFromDate(d.birth_date)||'Sin definir';
   $('public-profile-position').textContent=d.favorite_position||'Sin definir';
   $('public-profile-club').textContent=d.favorite_club||'Sin definir';
   $('public-profile-bio').textContent=d.bio||'Este jugador todavía no agregó una presentación.';
@@ -314,7 +316,7 @@ function renderCosmetics(){
   const card=document.createElement('button');card.type='button';card.className='cosmetic-card banner-card'+(equipped?' equipped':'')+(owned?' owned':' locked');
   card.innerHTML='<div class="banner-demo '+item.css_class+'"></div><h3></h3><small></small><span class="cosmetic-status"></span>';
   const demo=card.querySelector('.banner-demo');
-  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-11")','important');
+  demo.style.setProperty('background-image','url("assets/banners/'+item.item_key+'.svg?v=20261128-12")','important');
   card.querySelector('h3').textContent=item.display_name;
   card.querySelector('small').textContent=item.animated?'Efecto especial':'Estático';
   card.querySelector('.cosmetic-status').textContent=equipped?'Equipado':owned?'Tocá para equipar':'Desbloqueo pendiente';
@@ -324,7 +326,7 @@ function renderCosmetics(){
  const note=$('cosmetic-note');if(note)note.textContent='Los banners de países y clubes están disponibles. Los de logros y exclusivos se desbloquean por progresión o acceso especial.';
  const banner=COS.catalog.find(x=>x.item_key===COS.equipped.banner);
  const bannerEl=$('profile-banner');
- if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-11")','important');}
+ if(bannerEl){bannerEl.className='profile-banner '+(banner?banner.css_class:'banner-default');bannerEl.style.setProperty('background-image','url("assets/banners/'+(banner?banner.item_key:'starter_banner')+'.svg?v=20261128-12")','important');}
  $('creator-badge').hidden=!COS.creator;
 }
 async function equipCosmetic(key){
@@ -355,6 +357,7 @@ function render(){
  $('p-un').value=username;
  $('p-pos').value=details.favorite_position||'';
  $('p-club').value=details.favorite_club||'';
+ $('p-birth').value=details.birth_date||'';
  $('p-bio').value=details.bio||'';
  $('bioc').textContent=$('p-bio').value.length+' de 300';
  setVis(P.visibility||'public');
@@ -518,12 +521,14 @@ $('pf').addEventListener('submit',async e=>{e.preventDefault();const er=$('perr'
  $('psave').disabled=true;
  try{const up={};if(dn!==P.display_name)up.display_name=dn;if(un!==P.username)up.username=un;if(vis!==P.visibility)up.visibility=vis;
   if(Object.keys(up).length){const{error}=await sb.from('profiles').update(up).eq('id',S.user.id);if(error)throw error}
-  const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,bio:$('p-bio').value.trim()||null};
+  const det={favorite_position:$('p-pos').value||null,favorite_club:$('p-club').value.trim()||null,birth_date:$('p-birth').value||null,bio:$('p-bio').value.trim()||null};
   const{error:e2}=await sb.from('profile_details').update(det).eq('id',S.user.id);if(e2)throw e2;
   await loadProfile();render();toast('Perfil guardado.')}
  catch(x){er.textContent=msg(x)}
  $('psave').disabled=false});
 $('settings-signout').addEventListener('click',()=>sb.auth.signOut());
+$('top-menu-button')?.addEventListener('click',()=>{const menu=$('top-menu'),button=$('top-menu-button');if(!menu||!button)return;const opening=menu.hidden;menu.hidden=!opening;button.setAttribute('aria-expanded',String(opening));});
+document.addEventListener('click',e=>{if(!e.target.closest('.top-actions')){const menu=$('top-menu'),button=$('top-menu-button');if(menu)menu.hidden=true;if(button)button.setAttribute('aria-expanded','false')}});
 $('phbtn').addEventListener('click',()=>$('pfile').click());
 const why=x=>' ('+((x&&(x.message||x.name))||String(x))+')';
 async function square(file){
