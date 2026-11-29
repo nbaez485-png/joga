@@ -449,3 +449,35 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 
 /* Hide the legacy create-match trigger button even when button styling overrides the browser's hidden default. */
 #match-create[hidden]{display:none!important}
+
+/* JOGA match WhatsApp contact card + expanded community chat visual */
+.match-contact-hint{display:block;color:#9da59a;font-size:12px;line-height:1.5;margin:-5px 0 12px}
+.optional-label{color:#9da59a;font-weight:500;font-size:12px}
+.match-contact-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:16px;border:1px solid #2c4931;border-radius:16px;background:linear-gradient(130deg,#17251b,#121714);color:#f2f4ef}
+.match-contact-card>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.match-contact-kicker{font-size:10px;letter-spacing:.13em;color:#9cb79d;font-weight:800}
+.match-contact-card b{font-size:16px}
+.match-contact-card small{font-size:12px;color:#a6b0a5}
+.match-contact-whatsapp{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:11px 15px;border-radius:11px;background:#20c66a;color:#07180d!important;font-weight:900;text-decoration:none}
+.match-contact-whatsapp span{font-size:15px}
+#v-community .community-page{max-width:900px;margin:0 auto}
+#v-community .community-chat{position:relative;overflow:hidden;margin:20px 0 28px;padding:0;border:1px solid #303831;border-radius:22px;background:#111612;box-shadow:0 14px 40px #0003}
+#v-community .community-chat-heading{padding:22px 22px 17px;background:linear-gradient(120deg,#1b271d,#151a16);border-bottom:1px solid #2d352e}
+#v-community .community-chat-heading h2{font-size:clamp(25px,6vw,34px);letter-spacing:-.02em;margin:5px 0}
+#v-community .community-chat-heading p{font-size:14px;color:#a7afa6;max-width:540px}
+#v-community .chat-room-pill{padding:7px 11px;border:1px solid #38453a;border-radius:999px;background:#111813;color:#a9c5a9;font-size:10px;font-weight:800;letter-spacing:.1em}
+#v-community .chat-room-bar{padding:15px 22px;background:#151b16;border-bottom:1px solid #2b322c}
+#v-community .chat-room-icon{width:44px;height:44px;border-radius:13px;background:#c8f04d;color:#11170d;font-size:22px;font-weight:900;display:grid;place-items:center}
+#v-community .chat-room-copy b{font-size:15px}
+#v-community .chat-room-copy span{font-size:12px;color:#9da79b}
+#v-community .community-chat-messages{min-height:340px;max-height:55vh;padding:22px;background:radial-gradient(ellipse at 50% 0%,#202a20 0,#111612 70%);display:flex;align-items:center;justify-content:center}
+#v-community .chat-empty{max-width:340px;text-align:center;padding:32px 20px;border:1px dashed #394339;border-radius:18px;background:#151b16}
+#v-community .chat-empty-ball{display:block;font-size:32px;color:#c8f04d;margin-bottom:12px}
+#v-community .chat-empty b{font-size:18px}
+#v-community .chat-empty p{font-size:13px;color:#9fa89e;margin-top:8px;line-height:1.5}
+#v-community .community-chat-form{margin:0;padding:16px 18px;background:#171d18;border-top:1px solid #303831}
+#v-community .community-chat-form textarea{min-height:82px;border-radius:14px;border:1px solid #343e35;background:#101511;padding:13px;font-size:15px}
+#v-community .chat-compose-bottom{padding-top:10px}
+#v-community .chat-compose-bottom button{padding:11px 18px;border-radius:12px;font-weight:900}
+#v-community .chat-guidelines{padding:0 20px 17px;margin:0;background:#171d18;color:#899489;font-size:11px}
+@media(max-width:520px){.match-contact-card{align-items:flex-start;flex-direction:column}.match-contact-whatsapp{width:100%;justify-content:center}#v-community .community-chat-heading{padding:18px 16px}#v-community .community-chat-messages{min-height:300px;padding:16px}#v-community .community-chat-form{padding:12px}#v-community .chat-room-bar{padding:13px 16px}}
