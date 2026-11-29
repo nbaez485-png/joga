@@ -233,24 +233,25 @@ const formatPlayerId=value=>value==null?'pendiente':'#'+String(value).padStart(4
 const playerClean=s=>String(s||'').toLocaleLowerCase('es-AR').replace(/[^\p{L}\p{N}\s_-]/gu,' ').replace(/\s+/g,' ').trim();
 async function loadPlayers(term=''){
  const el=$('players-results');if(!el)return;
- const seq=++playerSearchSeq;
- if(!S){el.innerHTML='<p class="empty">Iniciá sesión para explorar jugadores.</p>';return}
+ const seq=++playerSearchSeq,userId=S&&S.user&&S.user.id;
+ if(!userId){el.innerHTML='<p class="empty">Iniciá sesión para explorar jugadores.</p>';return}
+ const isCurrent=()=>seq===playerSearchSeq&&!!(S&&S.user&&S.user.id===userId);
  const q=playerClean(term);
  el.innerHTML='<p class="empty">Buscando jugadores…</p>';
  try{
   let query=sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility,player_number').eq('visibility','public').neq('id',S.user.id).order('username').limit(30);
   if(q)query=query.or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%');
-  let result=await query;if(result.error&&/player_number|column/i.test(result.error.message||'')){query=sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('visibility','public').neq('id',S.user.id).order('username').limit(30);if(q)query=query.or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%');result=await query;}const{data,error}=result;if(error)throw error;if(seq!==playerSearchSeq)return;
+  let result=await query;if(!isCurrent())return;if(result.error&&/player_number|column/i.test(result.error.message||'')){query=sb.from('profiles').select('id,username,display_name,avatar_path,updated_at,visibility').eq('visibility','public').neq('id',userId).order('username').limit(30);if(q)query=query.or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%');result=await query;}const{data,error}=result;if(error)throw error;if(!isCurrent())return;
   const people=data||[];
   if(!people.length){el.innerHTML='<p class="empty">'+(q?'No encontramos jugadores con esa búsqueda.':'Todavía no hay otros perfiles públicos.')+'</p>';return}
   const detailsResult=await sb.from('profile_details').select('id,favorite_position,favorite_club').in('id',people.map(x=>x.id));
-  if(detailsResult.error)throw detailsResult.error;if(seq!==playerSearchSeq)return;
+  if(detailsResult.error)throw detailsResult.error;if(!isCurrent())return;
   const details=Object.fromEntries((detailsResult.data||[]).map(x=>[x.id,x]));
   el.innerHTML=people.map(p=>{
    const d=details[p.id]||{},avatar=avUrl(p),firstLetter=initial(p);
    return '<article class="player-card player-card-clickable" data-profile-id="'+safeText(p.id)+'" tabindex="0"><div class="player-avatar"><span>'+safeText(firstLetter)+'</span>'+(avatar?'<img src="'+safeText(avatar)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="player-card-info"><b>'+safeText(p.display_name||p.username)+'</b><span>@'+safeText(p.username)+'</span><small>'+safeText(formatPlayerId(p.player_number)+( [d.favorite_position,d.favorite_club].filter(Boolean).length?' · '+[d.favorite_position,d.favorite_club].filter(Boolean).join(' · '):''))+'</small></div><button type="button" class="player-view-btn" data-player-id="'+safeText(p.id)+'" aria-label="Ver perfil de '+safeText(p.display_name||p.username)+'">Ver perfil <span>↗</span></button></article>'
   }).join('');
- }catch(e){if(seq!==playerSearchSeq)return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
+ }catch(e){if(!isCurrent())return;console.error('JOGA players',e);el.innerHTML='<p class="empty">No pudimos cargar jugadores. Revisá tu conexión.</p>'}
 }
 
 let publicProfileRequestSeq=0,publicProfileReportTarget=null,publicProfileReportContentType='profile';
