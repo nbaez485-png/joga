@@ -414,7 +414,8 @@ function renderProfileTagPicker(){
   legacyCustom.forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='profile-tag-option badge-option profile-tag-role selected';button.textContent=tag;button.setAttribute('aria-pressed','true');button.addEventListener('click',async()=>{const added=toggleProfileTag(tag);await saveProfileTagsInstantly(added,tag)});row.append(button)});
   section.append(row);host.append(section);
  }
- if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;\n host.querySelectorAll('button').forEach(button=>button.disabled=profileTagsSaving);
+ if(count)count.textContent=selectedProfileTags.length+' / '+PROFILE_TAG_LIMIT;
+ host.querySelectorAll('button').forEach(button=>button.disabled=profileTagsSaving);
 }
 function setCosmeticSection(section){
  const banners=$('cosmetic-banners-panel'),tags=$('cosmetic-tags-panel');if(banners)banners.hidden=section!=='banners';if(tags)tags.hidden=section!=='tags';
