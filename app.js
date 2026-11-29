@@ -543,6 +543,7 @@ function mergeCommunityChatMessages(rows){
 function stopCommunityChat(){
  if(communityChatChannel&&sb)sb.removeChannel(communityChatChannel);
  communityChatChannel=null;communityChatMessages=[];
+ renderCommunityChat();communityChatStatus('INICIÁ SESIÓN');
 }
 function showCommunityChatError(error){
  const list=$('community-chat-messages');if(!list)return;
