@@ -404,3 +404,20 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
 @keyframes exclusiveTagPulse{0%,100%{filter:brightness(1);box-shadow:0 0 9px currentColor,inset 0 0 8px #ffffff16!important}50%{filter:brightness(1.13);box-shadow:0 0 17px currentColor,inset 0 0 12px #ffffff2a!important}}
 @media(prefers-reduced-motion:reduce){.profile-tag-option.locked{animation:none}}
 .profile-home-mark{display:none!important}
+
+/* Equipped player tags: discreet overlay over banner artwork */
+.profile-profile-cover,.public-profile-cover{position:relative}
+.profile-banner-tags{position:absolute!important;z-index:3;top:9px;left:10px;right:10px;margin:0!important;display:flex;justify-content:center;align-content:flex-start;flex-wrap:wrap;gap:5px;max-height:70px;overflow:hidden;pointer-events:none}
+.profile-banner-tags .profile-tag-chip{min-height:24px;padding:4px 9px;font-family:'Barlow Condensed',var(--disp),sans-serif!important;font-size:11px!important;letter-spacing:.6px!important;font-weight:900!important;border-radius:8px;box-shadow:0 2px 8px #0006!important;backdrop-filter:blur(3px);}
+.public-profile-banner-tags{top:8px;left:8px;right:8px;max-height:68px}
+.profile-tag-chip.profile-tag-theone{box-shadow:0 0 7px #b887ff55!important}
+.profile-tag-chip.profile-tag-creator-exclusive{box-shadow:0 0 7px #ff547955!important}
+.profile-tag-chip.profile-tag-admid{box-shadow:0 0 7px #4c91ff55!important}
+.profile-tag-chip.profile-tag-king{box-shadow:0 0 7px #ffd54f55!important}
+.profile-tag-chip.profile-tag-aura{box-shadow:0 0 7px #39e8ff55!important}
+.profile-tag-chip.profile-tag-skibidi{box-shadow:0 0 7px #9df45b55!important}
+.profile-tag-chip.profile-tag-frutinovelero{box-shadow:0 0 7px #ff80e455!important}
+.profile-tag-chip.profile-tag-thegod{box-shadow:0 0 7px #e8e8e855!important}
+.profile-tag-option.selected:after{content:'✓ EQUIPADO';display:inline-block;margin-left:6px;font-size:8px;letter-spacing:.5px;color:inherit;opacity:.8}
+.profile-tag-option.selected{filter:brightness(1.13)}
+@media(max-width:400px){.profile-banner-tags{top:7px;left:6px;right:6px;gap:4px}.profile-banner-tags .profile-tag-chip{font-size:10px!important;min-height:22px;padding:3px 7px!important}}
