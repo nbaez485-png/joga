@@ -34,17 +34,14 @@ El sitio se publica desde GitHub Pages. Los cambios en `main` se reflejan tras l
 
 El cliente usa la URL del proyecto y una **publishable key** en el frontend. Nunca incluir una `service_role` key ni secretos en archivos públicos.
 
-Las migraciones guardadas en `supabase/migrations/` deben revisarse y aplicarse en el proyecto de prueba correspondiente antes de llevar cambios de base de datos a producción. No ejecutar migraciones automáticamente desde el frontend.
-
-**Historial incompleto:** el proyecto JOGA de prueba tiene migraciones registradas en Supabase; no todas sus SQL están versionadas en este repositorio. Se agregó el archivo de la migración `allow_profile_bio_tags_payload`, pero el historial anterior todavía debe recuperarse y reconciliarse antes de recrear la base desde cero o sincronizar otro entorno. No inventar una base sustituta.
+No aplicar SQL ni migraciones a ninguna base de datos hasta confirmar el Supabase original del JOGA vigente y comprobar el esquema real. El historial de migraciones no está reconciliado y no sirve para reconstruir una base desde cero.
 
 ## Seguridad y mantenimiento
 
-- La política RLS de perfiles se endureció en el proyecto JOGA de prueba: perfiles privados solo son visibles al propio usuario y en contexto de partido autorizado. Migración `20261128091908_restrict_private_profile_visibility.sql`.
-- En Supabase Auth, activar la protección de contraseñas filtradas (Advisor la reporta desactivada en el proyecto de prueba; pendiente antes del lanzamiento).
-- Las RPC `SECURITY DEFINER` para crear, anotarse, salir, cancelar y equipar cosméticos están intencionalmente expuestas a `authenticated`; mantener sus comprobaciones de `auth.uid()` y autorización.
+- Las comprobaciones previas que se hicieron sobre un Supabase TEST antiguo quedan invalidadas y no deben usarse como evidencia del estado de producción.
+- Revisar todas las migraciones y cambios de frontend que dependan de tablas, políticas o RPC antes de desplegarlos.
 - No exponer claves secretas ni conceder acceso a datos privados por conveniencia.
-- Los índices de las claves foráneas cosméticas se añadieron en la migración `index_cosmetic_item_fk_columns`.
+- La configuración de Supabase del frontend debe verificarse con el propietario antes de usar autenticación o datos.
 
 ## QA rápido antes de publicar
 
