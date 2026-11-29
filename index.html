@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="style.css?v=20261128-62">
+<link rel="stylesheet" href="style.css?v=20261128-63">
 </head>
 <body>
 <div class="stage"><div class="app" id="app">
-<header class="top"><div class="logo" aria-label="JOGA"><img alt="JOGA" src="logo.png"></div><div class="loc" id="loc">JOGA</div></header>
+<header class="top"><div class="logo" aria-label="JOGA"><img alt="JOGA" src="logo.png"></div><div class="top-actions"><div class="loc" id="loc">JOGA</div><button type="button" class="top-menu-button" id="top-menu-button" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="top-menu" id="top-menu" hidden><button type="button" onclick="tab('settings')">Configuración <span>›</span></button></div></div></header>
 <main id="main">
 <section class="view on" id="v-home">
 <div class="hero" id="hero" aria-roledescription="carrusel" aria-label="Frases para seguir tus sueños">
@@ -92,7 +92,7 @@
  <label for="p-dn">Nombre visible</label><input id="p-dn" maxlength="40" autocomplete="name">
  <label for="p-un">Usuario</label><input id="p-un" maxlength="20" autocapitalize="none" autocomplete="username"><small>De 3 a 20 caracteres: minúsculas, números o guion bajo. Se puede cambiar una vez cada 30 días.</small>
  <label for="p-pos">Posición favorita</label><select id="p-pos"><option value="">Sin definir</option><option>Arquero</option><option>Defensor</option><option>Lateral</option><option>Mediocampista</option><option>Extremo</option><option>Delantero</option></select>
- <label for="p-club">Club favorito</label><input id="p-club" maxlength="60">
+ <label for="p-club">Club favorito</label><input id="p-club" maxlength="60"><label for="p-birth">Fecha de nacimiento</label><input id="p-birth" type="date" autocomplete="bday"><small>Tu fecha no se muestra en el perfil. Solo se muestra tu edad.</small>
  <label for="p-bio">Sobre mí</label><textarea id="p-bio" maxlength="300"></textarea><small id="bioc"></small>
  <label>Quién ve tu perfil</label><div class="seg" id="vis"><button type="button" data-v="public">Público</button><button type="button" data-v="private">Privado</button></div>
  <small>Con perfil privado, los demás ven solo tu usuario, nombre y foto. Posición, club y sobre mí los ves solo vos. Tu fecha de nacimiento nunca se muestra.</small>
@@ -107,7 +107,7 @@
 
 <button class="btn ghost" type="button" onclick="tab('me')">Volver al perfil</button></div></section>
 <section class="view" id="v-settings"><div class="settings-page"><h2>Configuración</h2><p>Cuenta y preferencias, separado de tu perfil de jugador.</p><div class="settings-card"><h3>Cuenta</h3><p id="settings-email"></p><button class="btn ghost" type="button" id="settings-signout">Cerrar sesión</button></div><button class="btn ghost" type="button" onclick="tab('me')">Volver al perfil</button></div></section></main>
-<div class="public-profile-modal" id="public-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="public-profile-name"><div class="public-profile-backdrop" data-close-public-profile></div><section class="public-profile-panel"><button type="button" class="public-profile-close" aria-label="Cerrar perfil" data-close-public-profile>×</button><div class="public-profile-cover"><div class="public-profile-banner" id="public-profile-banner"></div><div class="public-profile-avatar" id="public-profile-avatar"><span id="public-profile-initial">J</span></div></div><div class="public-profile-info"><span class="public-profile-eyebrow">JOGA · JUGADOR</span><h2 id="public-profile-name">Jugador</h2><span id="public-profile-username">@jugador</span><div class="public-profile-id" id="public-profile-id">ID JOGA · pendiente</div><div class="public-profile-fields" id="public-profile-fields"><div><small>POSICIÓN</small><b id="public-profile-position">—</b></div><div><small>CLUB</small><b id="public-profile-club">—</b></div></div><p id="public-profile-bio"></p><button class="btn ghost public-profile-report" type="button" id="public-profile-report" hidden>Reportar perfil o foto</button></div><button class="btn ghost public-profile-close-action" type="button" data-close-public-profile>Cerrar perfil</button></section></div>
+<div class="public-profile-modal" id="public-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="public-profile-name"><div class="public-profile-backdrop" data-close-public-profile></div><section class="public-profile-panel"><button type="button" class="public-profile-close" aria-label="Cerrar perfil" data-close-public-profile>×</button><div class="public-profile-cover"><div class="public-profile-banner" id="public-profile-banner"></div><div class="public-profile-avatar" id="public-profile-avatar"><span id="public-profile-initial">J</span></div></div><div class="public-profile-info"><span class="public-profile-eyebrow">JOGA · JUGADOR</span><h2 id="public-profile-name">Jugador</h2><span id="public-profile-username">@jugador</span><div class="public-profile-id" id="public-profile-id">ID JOGA · pendiente</div><div class="public-profile-fields" id="public-profile-fields"><div><small>EDAD</small><b id="public-profile-age">—</b></div><div><small>POSICIÓN</small><b id="public-profile-position">—</b></div><div><small>CLUB</small><b id="public-profile-club">—</b></div></div><p id="public-profile-bio"></p><button class="btn ghost public-profile-report" type="button" id="public-profile-report" hidden>Reportar perfil o foto</button></div><button class="btn ghost public-profile-close-action" type="button" data-close-public-profile>Cerrar perfil</button></section></div>
 
 <div class="content-report-modal" id="content-report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="content-report-title"><div class="content-report-backdrop" data-close-report></div><section class="content-report-panel"><button class="content-report-close" type="button" aria-label="Cerrar" data-close-report>×</button><h2 id="content-report-title">Reportar contenido</h2><p>Ayudanos a mantener JOGA segura. El reporte es privado.</p><div class="content-report-target" id="content-report-target"><small>JUGADOR REPORTADO</small><b id="content-report-target-name">Jugador</b><span id="content-report-target-id">ID JOGA · —</span></div><form id="content-report-form"><label for="content-report-reason">Motivo</label><select id="content-report-reason" required><option value="sexual_content">Contenido sexual</option><option value="nudity">Desnudez</option><option value="harassment">Acoso o insultos</option><option value="violence">Violencia</option><option value="hate">Discriminación o odio</option><option value="spam">Spam o contenido engañoso</option><option value="other">Otro motivo</option></select><label for="content-report-details">Detalles (opcional)</label><textarea id="content-report-details" maxlength="500" rows="4" placeholder="Contanos brevemente qué pasó…"></textarea><p class="content-report-error" id="content-report-error" role="alert"></p><div class="content-report-actions"><button class="btn ghost" type="button" data-close-report>Cancelar</button><button class="btn" id="content-report-submit" type="submit">Enviar reporte</button></div></form></section></div>
 <nav class="dock" aria-label="Principal">
@@ -145,7 +145,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 </div></div>
-<script src="app.js?v=20261128-62"></script>
+<script src="app.js?v=20261128-63"></script>
 <script src="matches.js?v=20261128-49"></script>
 </body>
 </html>
