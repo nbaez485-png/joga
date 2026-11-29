@@ -290,7 +290,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('content-report-
 window.jogaPlayersRefresh=loadPlayers;
 
 // User-content report flow (profile/avatar)
-let reportTargetUserId=null,reportContentType='profile';
+let reportTargetUserId=null,reportContentType='profile',reportSending=false;
 function openReportDialog(userId,contentType='profile'){
  if(!S||!userId||userId===S.user.id){toast('No podés reportar tu propio perfil.');return}
  reportTargetUserId=userId;reportContentType=contentType;
@@ -309,15 +309,17 @@ $('public-profile-report').addEventListener('click',()=>openReportDialog(publicP
 $('content-report-modal').addEventListener('click',e=>{if(e.target.closest('[data-close-report]'))closeReportDialog()});
 $('content-report-form').addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('content-report-submit'),err=$('content-report-error');
- if(!S||!reportTargetUserId){err.textContent='No pudimos identificar el perfil a reportar.';return}
- btn.disabled=true;err.textContent='';
+ const reporterId=S&&S.user&&S.user.id,targetId=reportTargetUserId,contentType=reportContentType;
+ if(!reporterId||!targetId||reporterId===targetId){err.textContent='No pudimos identificar el perfil a reportar.';return}
+ if(reportSending)return;reportSending=true;btn.disabled=true;err.textContent='';
  try{
   const details=$('content-report-details').value.trim().slice(0,500)||null;
-  const{error}=await sb.from('content_reports').insert({reporter_id:S.user.id,reported_user_id:reportTargetUserId,content_type:reportContentType,reason:$('content-report-reason').value,details});
+  const{error}=await sb.from('content_reports').insert({reporter_id:reporterId,reported_user_id:targetId,content_type:contentType,reason:$('content-report-reason').value,details});
   if(error){if(error.code==='23505')throw new Error('Ya enviaste un reporte sobre este perfil.');throw error}
+  if(!S||!S.user||S.user.id!==reporterId)return;
   closeReportDialog();toast('Reporte enviado. Gracias por ayudar a mantener JOGA segura.');
- }catch(error){err.textContent=msg(error)||'No pudimos enviar el reporte.'}
- finally{btn.disabled=false}
+ }catch(error){if(S&&S.user&&S.user.id===reporterId)err.textContent=msg(error)||'No pudimos enviar el reporte.'}
+ finally{reportSending=false;btn.disabled=false}
 });
 
 $('players-search')?.addEventListener('input',()=>{clearTimeout(playerSearchTimer);playerSearchTimer=setTimeout(()=>loadPlayers($('players-search').value),250)});
