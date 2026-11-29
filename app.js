@@ -540,7 +540,7 @@ function leave(){
 }
 
 /* Community chat — public room for signed-in JOGA players */
-let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0;
+let communityChatChannel=null,communityChatMessages=[],communityChatSending=false,lastCommunityMessageAt=0,communityChatRequestSeq=0,communityChatUserId=null;
 function communityChatStatus(label,online=false){
  const el=$('community-chat-status');if(!el)return;
  el.textContent=label;el.classList.toggle('online',!!online);
@@ -575,6 +575,7 @@ function mergeCommunityChatMessages(rows){
  renderCommunityChat();
 }
 function stopCommunityChat(){
+ communityChatRequestSeq++;communityChatUserId=null;
  if(communityChatChannel&&sb)sb.removeChannel(communityChatChannel);
  communityChatChannel=null;communityChatMessages=[];
  renderCommunityChat();communityChatStatus('INICIÁ SESIÓN');
@@ -600,11 +601,14 @@ async function loadCommunityChat(){
  const list=$('community-chat-messages');if(!list)return;
  if(!sb){communityChatStatus('SIN CONEXIÓN');return}
  if(!S||!P){communityChatStatus('INICIÁ SESIÓN');return}
- communityChatStatus('CARGANDO');
+ const userId=S.user.id,seq=++communityChatRequestSeq;
+ const isCurrent=()=>seq===communityChatRequestSeq&&!!(S&&S.user&&S.user.id===userId&&P&&P.id===userId);
+ communityChatUserId=userId;communityChatStatus('CARGANDO');
  if(!communityChatChannel){
   communityChatChannel=sb.channel('joga-community-chat')
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_messages'},payload=>mergeCommunityChatMessages([payload.new]))
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_messages'},payload=>{if(isCurrent())mergeCommunityChatMessages([payload.new])})
    .subscribe(status=>{
+    if(!isCurrent())return;
     if(status==='SUBSCRIBED')communityChatStatus('EN VIVO',true);
     else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')communityChatStatus('REINTENTANDO');
     else if(status==='CLOSED')communityChatStatus('DESCONECTADO');
@@ -612,27 +616,29 @@ async function loadCommunityChat(){
  }
  try{
   const{data,error}=await sb.from('community_messages').select('id,sender_id,sender_username,body,created_at').order('created_at',{ascending:false}).limit(60);
+  if(!isCurrent())return;
   if(error)throw error;
   mergeCommunityChatMessages((data||[]).reverse());
- }catch(error){console.error('JOGA community chat',error);showCommunityChatError(error)}
+ }catch(error){if(!isCurrent())return;console.error('JOGA community chat',error);showCommunityChatError(error)}
 }
 const communityChatForm=$('community-chat-form');
 if(communityChatForm)communityChatForm.addEventListener('submit',async e=>{
  e.preventDefault();
  const input=$('community-chat-input'),button=$('community-chat-send');
  if(!S||!P){toast('Iniciá sesión para escribir en la comunidad.');return}
- const body=input.value.trim();
+ const userId=S.user.id,username=P.username,body=input.value.trim();
  if(!body)return;
  if(body.length>500){toast('El mensaje no puede superar los 500 caracteres.');return}
  if(communityChatSending)return;
  if(Date.now()-lastCommunityMessageAt<1200){toast('Esperá un segundo antes de enviar otro mensaje.');return}
  communityChatSending=true;button.disabled=true;
  try{
-  const{error}=await sb.from('community_messages').insert({sender_id:S.user.id,sender_username:P.username,body});
+  const{error}=await sb.from('community_messages').insert({sender_id:userId,sender_username:username,body});
   if(error)throw error;
+  if(!S||!S.user||S.user.id!==userId||!P||P.id!==userId)return;
   lastCommunityMessageAt=Date.now();input.value='';$('community-chat-count').textContent='0 / 500';
   await loadCommunityChat();
- }catch(error){console.error('JOGA send community message',error);toast(/community_messages|PGRST205|42P01|does not exist/i.test(String(error.message||error))?'El chat todavía no está habilitado en JOGA.':'No se pudo enviar el mensaje. Revisá la conexión e intentá otra vez.')}
+ }catch(error){if(!S||!S.user||S.user.id!==userId)return;console.error('JOGA send community message',error);toast(/community_messages|PGRST205|42P01|does not exist/i.test(String(error.message||error))?'El chat todavía no está habilitado en JOGA.':'No se pudo enviar el mensaje. Revisá la conexión e intentá otra vez.')}
  finally{communityChatSending=false;button.disabled=false}
 });
 const communityChatInput=$('community-chat-input');
