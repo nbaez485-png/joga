@@ -124,3 +124,7 @@ Confirmar query patterns y definición antes de retirar.
 - Supabase Performance Advisor detectó que `private_update_own_birth_date` evaluaba auth.uid() por fila.
 - Reescrita con `(select auth.uid())`; verificada la policy final. El warning desapareció en advisor performance; quedan cinco índices con uso aún no observado (INFO), no se eliminan sin revisar query patterns.
 - SQL añadida a main: `supabase/migrations/20261129061710_optimize_private_birth_date_policy.sql`.
+
+
+### P1 — Escrituras directas en tablas críticas
+- Verificados grants: authenticated no tiene INSERT/UPDATE/DELETE directos en `matches`, `match_participants`, `match_private_location`, `cosmetic_equipped`, `cosmetic_inventory` ni `creator_entitlements`. Las operaciones se realizan por RPC con validación. `content_reports` solo permite SELECT/INSERT, con RLS.
