@@ -80,3 +80,7 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 ### Claridad de estadísticas
 - El contador que anteriormente decía `Participaciones` se cambió a `Finalizados`. La lógica existente cuenta partidos con estado `completed` donde el usuario figura como inscrito/organizador; no representa asistencia individual. Evitamos afirmar que el jugador asistió hasta confirmar el sistema de asistencia del backend original.
 - Cache Service Worker actualizado a `joga-v180`.
+
+- También se cambió el nombre del contador en Inicio y perfil de `Participaciones` a `Finalizados`: el dato actual mide partidos completados en los que figuraba anotado, no asistencia individual. QA agregó un check para que no vuelva a mostrarse el término `Participaciones` sin confirmación de asistencia.
+- QA agregó un check de flujo de registro/reenvío: ambos usan el mismo redirect y la pantalla muestra un mensaje amable cuando el enlace venció o ya fue utilizado. Esto es cobertura estática; no reemplaza probar un correo real.
+- En el commit `31b18bf6`, `JOGA QA` pasó. Pages estaba en proceso al momento de esta actualización.
