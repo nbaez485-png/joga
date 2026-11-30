@@ -120,3 +120,11 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - La entrada a sesión tiene guardas contra solicitudes repetidas por usuario y contra aplicar cargas de perfil de una sesión anterior.
 - Las vistas principales existen y refrescan partidos, comunidad y jugadores al entrar.
 - Checks estáticos agregados en `scripts/qa-check.js`; QA pasó en commit `30625ac9`. No se hizo E2E con correo real ni backend.
+
+### Auditoría de estadísticas del jugador
+- Partidos creados: cuenta partidos organizados excluyendo estado `cancelled`.
+- Finalizados: cuenta únicamente partidos con estado explícito `completed` y participación confirmada (`joined` / `organizer`), no lista de espera.
+- Próximos: solo `open`/`full` futuros; en el día actual compara hora local de Argentina para excluir los que ya pasaron.
+- Datos de estadísticas se descartan si cambió la sesión durante la carga.
+- Identificador de jugador muestra número con cuatro dígitos (ej. 0001) o `pendiente` cuando aún no existe.
+- Checks estáticos agregados y QA aprobado en `f0644ab5`. Esto no verifica la base de datos ni significa asistencia presencial confirmada.
