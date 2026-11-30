@@ -7,6 +7,7 @@ const css=fs.readFileSync('style.css','utf8');
 
 const chatSql=fs.readFileSync('supabase/community_chat_setup.sql','utf8');
 const playerNumberSql=fs.readFileSync('supabase/migrations/20261128202500_add_player_number.sql','utf8');
+const ringCleanupSql=fs.readFileSync('supabase/migrations/20261129213000_remove_ring_cosmetics_from_catalog.sql','utf8');
 const createMatchAclSql=fs.readFileSync('supabase/migrations/20261129212000_revoke_anon_create_match.sql','utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push({name,ok:true})}catch(e){checks.push({name,ok:false,error:e.message})}}
@@ -71,7 +72,7 @@ check('Cosmetic preview is fully removed',()=>{assert(!html.includes('cosmetic-p
 check('Explore tiles have subtle green/color tint',()=>{assert(css.includes('color-mix(in srgb,var(--tile-glow) 10%')&&css.includes('opacity:.14!important'),'Explore tile tint missing')});
 check('Home carousel uses six Pexels football photos and credits',()=>{assert((app.match(new RegExp('images.pexels.com/photos/','g'))||[]).length>=6,'Less than six Pexels photo sources');['Jean Gc','Daniil Kondrashin','Collab Media','Karl Groendal','Amine Mayoufi','Zak Mogel'].forEach(name=>assert(app.includes(name),'Missing photo credit '+name));assert(!app.includes('images.unsplash.com/photo-'),'Old Unsplash hero photos still referenced');assert(!app.includes('fotos/0'),'Old local photos still referenced')});
 
-check('New-player cosmetic seeding grants banners without rings',()=>{const migration=fs.readFileSync('supabase/migrations/20261129011232_stop_ring_seeding_grant_banners.sql','utf8');assert(migration.includes("VALUES (NEW.id,'starter_banner','starter')"),'Starter banner seeding missing');assert(!migration.includes('starter_ring')&&!migration.includes("slot,'ring'"),'Ring seeding still exists in new-user trigger');assert(migration.includes('argentina_banner')&&migration.includes('river_colors_banner'),'Starter banner grants missing')});
+check('Retired ring cosmetics are removed and banner catalog remains wired',()=>{assert(ringCleanupSql.includes("DELETE FROM public.cosmetic_catalog WHERE slot = 'ring'"),'Ring catalog cleanup missing');assert(ringCleanupSql.includes("CHECK (slot IN ('banner', 'title'))"),'Ring slot must be removed from catalog constraint');assert(ringCleanupSql.includes("CHECK (slot IN ('banner', 'title'))"),'Ring slot must be removed from equipped constraint');assert(app.includes("COS.catalog.filter(x=>x.slot==='banner')"),'Banner catalog rendering missing');assert(!app.includes('starter_ring'),'Ring starter grant remains in app code')});
 check('Service worker asset versions match HTML',()=>{const htmlRefs=[...html.matchAll(/(?:style\.css|app\.js|matches\.js)\?v=([^"']+)/g)].map(m=>m[0]);const swRefs=[...sw.matchAll(/(?:style\.css|app\.js|matches\.js)\?v=([^"']+)/g)].map(m=>m[0]);assert(htmlRefs.length===3&&swRefs.length===3,'Core asset cache list incomplete');assert(htmlRefs.every(x=>swRefs.includes(x)),'HTML and service worker core asset versions are out of sync')});
 
 
