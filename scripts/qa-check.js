@@ -7,8 +7,8 @@ const css=fs.readFileSync('style.css','utf8');
 
 const chatSql=fs.readFileSync('supabase/community_chat_setup.sql','utf8');
 const playerNumberSql=fs.readFileSync('supabase/migrations/20261128202500_add_player_number.sql','utf8');
-const ringCleanupSql=fs.readFileSync('supabase/migrations/20261129213000_remove_ring_cosmetics_from_catalog.sql','utf8');
-const createMatchAclSql=fs.readFileSync('supabase/migrations/20261129212000_revoke_anon_create_match.sql','utf8');
+const ringCleanupSql=fs.readFileSync('supabase/migrations/20261130022805_remove_ring_cosmetics_from_catalog.sql','utf8');
+const createMatchAclSql=fs.readFileSync('supabase/migrations/20261130022633_revoke_anon_create_match.sql','utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push({name,ok:true})}catch(e){checks.push({name,ok:false,error:e.message})}}
 function assert(v,msg){if(!v)throw new Error(msg)}
