@@ -101,3 +101,13 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - El HTML del formulario mantiene límites para título, jugadores (4–44), precio no negativo, localidad y provincia requeridas.
 - Revisé interpolaciones en tarjetas/detalles: título, localidad, organizador, descripción y nombres de participantes pasan por escape HTML antes de insertarse.
 - Se agregaron checks estáticos para estos puntos. QA no sustituye pruebas manuales en móvil ni pruebas de RPC/backend.
+
+### Auditoría de perfiles públicos y privacidad
+- El modal de perfil público solicita únicamente campos de perfil explícitos y datos de ficha pública (posición, club y bio); no consulta la tabla de datos protegidos.
+- Revalida que el perfil siga siendo público antes de mostrarlo. Si la privacidad cambió o no hay perfil visible, cierra el modal.
+- Edad utiliza RPC dedicado `public_profile_age`, no la fecha de nacimiento directa.
+- Nombre, usuario, posición, club y bio se insertan mediante `textContent`, evitando interpretar contenido de usuarios como HTML.
+- El modal limpia campos y tags antes de cada carga y mantiene los datos ocultos mientras carga. Los resultados se invalidan al cambiar sesión/cerrar.
+- Reporte de perfil/foto no aparece para el propio usuario.
+- Se agregaron checks estáticos para estos controles. No se verificó el comportamiento real de RLS/RPC porque el proyecto Supabase activo no fue confirmado.
+- Commit `40df03c4`: QA aprobó los checks agregados; Pages estaba desplegando al momento de esta nota.
