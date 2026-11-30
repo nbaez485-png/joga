@@ -54,7 +54,7 @@ img.ring-art.ring-elite,img.ring-art.ring-creator{
  background-position:center!important;z-index:0!important;
 }.profile-profile-cover .profile-banner:after{
  content:""!important;position:absolute!important;inset:0!important;
- background:linear-gradient(90deg,rgba(3,6,5,.60),rgba(3,6,5,.34) 62%,rgba(3,6,5,.46))!important;
+ background:linear-gradient(90deg,rgba(3,6,5,.42),rgba(3,6,5,.24) 62%,rgba(3,6,5,.30))!important;
  animation:none!important;
 }.profile-profile-cover .profile-hero{
  position:relative!important;z-index:1!important;min-height:172px!important;
