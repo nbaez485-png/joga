@@ -85,6 +85,11 @@ function createForm(){
  form.onsubmit=async e=>{
   e.preventDefault();const f=e.currentTarget,fd=new FormData(f),err=s.querySelector('#merr'),submit=f.querySelector('button[type=submit]'),userId=S&&S.user&&S.user.id;const isCurrent=()=>!!(S&&S.user&&S.user.id===userId&&sheet===s&&s.contains(f));submit.disabled=true;err.textContent='';
   const v=k=>String(fd.get(k)||'').trim(),phone=waDigits(v('organizer_whatsapp')),min=v('min_age')?Number(v('min_age')):null,max=v('max_age')?Number(v('max_age')):null;
+  if(!v('title')){err.textContent='Escribí un nombre para el partido.';submit.disabled=false;return}
+  if(!v('city')||!v('province')){err.textContent='Completá la localidad y la provincia.';submit.disabled=false;return}
+  const players=Number(v('max')),cost=v('cost')?Number(v('cost')):0;
+  if(!Number.isFinite(players)||players<4||players>44){err.textContent='La cantidad de jugadores debe estar entre 4 y 44.';submit.disabled=false;return}
+  if(!Number.isFinite(cost)||cost<0){err.textContent='El precio por jugador no puede ser negativo.';submit.disabled=false;return}
   if(phone&&(phone.length<10||phone.length>15)){err.textContent='El WhatsApp debe incluir código de país y tener entre 10 y 15 dígitos.';submit.disabled=false;return}
   if(v('modality')==='otro'&&!v('custom')){err.textContent='Especificá la modalidad del partido.';submit.disabled=false;return}
   if(min!==null&&min<13||max!==null&&max<13){err.textContent='Los límites de edad deben ser de 13 años o más.';submit.disabled=false;return}
