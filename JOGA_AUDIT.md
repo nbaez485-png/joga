@@ -84,3 +84,7 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - También se cambió el nombre del contador en Inicio y perfil de `Participaciones` a `Finalizados`: el dato actual mide partidos completados en los que figuraba anotado, no asistencia individual. QA agregó un check para que no vuelva a mostrarse el término `Participaciones` sin confirmación de asistencia.
 - QA agregó un check de flujo de registro/reenvío: ambos usan el mismo redirect y la pantalla muestra un mensaje amable cuando el enlace venció o ya fue utilizado. Esto es cobertura estática; no reemplaza probar un correo real.
 - En el commit `31b18bf6`, `JOGA QA` pasó. Pages estaba en proceso al momento de esta actualización.
+
+### Validación adicional del formulario de partidos
+- Antes de llamar a `create_match`, el frontend ahora valida nombre no vacío (trim), localidad/provincia, cantidad de jugadores (4–44) y costo no negativo. Esto evita enviar campos que el `required` HTML permitía completar solo con espacios.
+- Se versionó `matches.js` a `20261129-76` y el Service Worker a `joga-v182`.
