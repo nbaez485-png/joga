@@ -88,3 +88,10 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 ### Validación adicional del formulario de partidos
 - Antes de llamar a `create_match`, el frontend ahora valida nombre no vacío (trim), localidad/provincia, cantidad de jugadores (4–44) y costo no negativo. Esto evita enviar campos que el `required` HTML permitía completar solo con espacios.
 - Se versionó `matches.js` a `20261129-76` y el Service Worker a `joga-v182`.
+
+### Auditoría de acciones de partido (continuación)
+- Confirmado en frontend: el listado activo solo consulta partidos con estado `open`/`full` y filtra los que ya quedaron en el pasado.
+- La lista de espera se muestra por separado; no se suma a la cantidad de lugares confirmados.
+- Inscripción, salida y cancelación usan RPC separados; el frontend bloquea doble envío por acción/partido y deshabilita los botones durante la solicitud.
+- El contador de partidos organizados excluye `cancelled`.
+- Se añadieron checks estáticos para estos comportamientos. No se simularon llamadas reales ni se inspeccionó la base de datos.
