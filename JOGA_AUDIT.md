@@ -111,3 +111,12 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - Reporte de perfil/foto no aparece para el propio usuario.
 - Se agregaron checks estáticos para estos controles. No se verificó el comportamiento real de RLS/RPC porque el proyecto Supabase activo no fue confirmado.
 - Commit `40df03c4`: QA aprobó los checks agregados; Pages estaba desplegando al momento de esta nota.
+
+### Auditoría de autenticación y navegación
+- Registro valida email, contraseña mínima de 8 caracteres, username (3–20), nombre visible y edad mínima 13; la fecha de nacimiento valida formato/calendario.
+- Registro, reenvío y recuperación usan redirect a la ruta actual de JOGA.
+- Recuperación: evento `PASSWORD_RECOVERY` abre el formulario dedicado; valida mínimo y confirmación de contraseña antes de actualizar.
+- Errores de links expirados/usados se muestran con mensaje de recuperación, evitando dejar al usuario en pantalla vacía.
+- La entrada a sesión tiene guardas contra solicitudes repetidas por usuario y contra aplicar cargas de perfil de una sesión anterior.
+- Las vistas principales existen y refrescan partidos, comunidad y jugadores al entrar.
+- Checks estáticos agregados en `scripts/qa-check.js`; QA pasó en commit `30625ac9`. No se hizo E2E con correo real ni backend.
