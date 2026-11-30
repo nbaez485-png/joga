@@ -75,3 +75,8 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - Verificar RLS de `match_private_location`, perfiles privados, chat, reportes, cosméticos y permisos de Creator en el backend correcto.
 - Probar en navegador/teléfono el registro, enlace de confirmación, recuperación de contraseña, crear/inscribirse/salirse/lista de espera/cancelar y deep links. Los checks estáticos no son E2E.
 - La URL Supabase actualmente configurada continúa marcada como backend de TEST viejo en esta auditoría. Se mantiene bloqueada toda prueba integrada hasta confirmar el proyecto original.
+
+
+### Claridad de estadísticas
+- El contador que anteriormente decía `Participaciones` se cambió a `Finalizados`. La lógica existente cuenta partidos con estado `completed` donde el usuario figura como inscrito/organizador; no representa asistencia individual. Evitamos afirmar que el jugador asistió hasta confirmar el sistema de asistencia del backend original.
+- Cache Service Worker actualizado a `joga-v180`.
