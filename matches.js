@@ -83,7 +83,7 @@ function createForm(){
  const syncCustomModality=()=>{const needs=modality.value==='otro';custom.required=needs;custom.hidden=!needs;customLabel.hidden=!needs;};
  modality.addEventListener('change',syncCustomModality);syncCustomModality();
  form.onsubmit=async e=>{
-  e.preventDefault();const f=e.currentTarget,fd=new FormData(f),err=s.querySelector('#merr'),submit=f.querySelector('button[type=submit]');submit.disabled=true;err.textContent='';
+  e.preventDefault();const f=e.currentTarget,fd=new FormData(f),err=s.querySelector('#merr'),submit=f.querySelector('button[type=submit]'),userId=S&&S.user&&S.user.id;const isCurrent=()=>!!(S&&S.user&&S.user.id===userId&&sheet===s&&s.contains(f));submit.disabled=true;err.textContent='';
   const v=k=>String(fd.get(k)||'').trim(),phone=waDigits(v('organizer_whatsapp')),min=v('min_age')?Number(v('min_age')):null,max=v('max_age')?Number(v('max_age')):null;
   if(phone&&(phone.length<10||phone.length>15)){err.textContent='El WhatsApp debe incluir código de país y tener entre 10 y 15 dígitos.';submit.disabled=false;return}
   if(v('modality')==='otro'&&!v('custom')){err.textContent='Especificá la modalidad del partido.';submit.disabled=false;return}
@@ -91,9 +91,10 @@ function createForm(){
   if(min!==null&&max!==null&&min>max){err.textContent='La edad mínima no puede ser mayor a la máxima.';submit.disabled=false;return}
   if(v('date')<today()||(v('date')===today()&&v('time')<=nowArgentina())){err.textContent='Elegí una fecha y hora futuras. El partido no puede empezar en el pasado.';submit.disabled=false;return}
   try{
+   if(!isCurrent()){return}
    const {data,error}=await sb.rpc('create_match',{p_title:v('title'),p_modality:v('modality'),p_custom_modality:v('custom')||null,p_match_date:v('date'),p_start_time:v('time'),p_area:v('city')+', '+v('province'),p_venue_name:v('venue')||null,p_venue_type:v('venue_type')||null,p_max_players:Number(v('max')),p_cost_per_player:Number(v('cost')||0),p_level_hint:null,p_description:v('desc'),p_is_private:false,p_allow_waitlist:fd.has('waitlist'),p_exact_address:v('address')||null,p_location_notes:v('notes')||null,p_min_age:min,p_max_age:max,p_organizer_whatsapp:phone||null});
-   if(error)throw error;closeSheet();notice('¡Partido publicado!');await loadMatches();await showDetails(data)
-  }catch(x){err.textContent='No se pudo publicar: '+friendlyError(x);console.error(x)}finally{submit.disabled=false}
+   if(error)throw error;if(!isCurrent())return;closeSheet();notice('¡Partido publicado!');await loadMatches();if(S&&S.user&&S.user.id===userId)await showDetails(data)
+  }catch(x){if(isCurrent()){err.textContent='No se pudo publicar: '+friendlyError(x);console.error(x)}}finally{if(isCurrent())submit.disabled=false}
  };
 }
 async function shareMatch(id){
