@@ -56,3 +56,22 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - **Bio + tags:** el payload de tags añade texto reservado a la columna bio, cuyo límite DB real no se conoce en el backend correcto. Guardar tags puede ser rechazado si la constraint actual sigue siendo 300 chars. No ampliar constraint ni tocar DB hasta confirmar proyecto/esquema.
 - **Chat:** el límite de 500 caracteres y espera de 1.2 segundos son client-side; no evitan spam vía Data API. Requiere revisar policies/RPC/anti-spam server-side en backend correcto.
 - **Reportes:** UI permite reportar perfil/avatar; migraciones del repositorio muestran un límite único por reporter/target/type, pero no se confirma que estén aplicadas en backend correcto. Anti-spam y moderación necesitan validación server-side.
+
+
+## Continuación de auditoría — 30/11/2026 (main)
+
+### Correcciones frontend seguras aplicadas
+- Se redujo el oscurecimiento del banner del perfil (overlay de `0.60/0.34/0.46` a `0.42/0.24/0.30`) para que el asset equipado se vea mejor.
+- Se actualizó la versión del CSS en `index.html` y el cache del Service Worker (`joga-v179`) para evitar que los móviles sigan mostrando el CSS anterior.
+- Se corrigieron los checks estáticos de QA que estaban desfasados respecto del guard de creación de partido y la lógica actual de banners Creator/banner gratis. No se alteró la lógica funcional de inscripción/creación por estos tests.
+
+### Verificación
+- GitHub Actions `JOGA QA` pasó en el commit `3b1996559aad7f4547c57de9048142d662919238`.
+- Publicación de Pages aún pendiente de confirmación al redactar esta nota.
+- No se consultó, modificó ni migró Supabase.
+
+### Pendientes de backend / pruebas reales
+- Las participaciones todavía cuentan inscritos en partidos `completed`; no son prueba de asistencia individual. Necesitamos confirmar esquema/RPC de asistencia del Supabase original antes de implementar la estadística real.
+- Verificar RLS de `match_private_location`, perfiles privados, chat, reportes, cosméticos y permisos de Creator en el backend correcto.
+- Probar en navegador/teléfono el registro, enlace de confirmación, recuperación de contraseña, crear/inscribirse/salirse/lista de espera/cancelar y deep links. Los checks estáticos no son E2E.
+- La URL Supabase actualmente configurada continúa marcada como backend de TEST viejo en esta auditoría. Se mantiene bloqueada toda prueba integrada hasta confirmar el proyecto original.
