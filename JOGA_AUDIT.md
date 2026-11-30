@@ -95,3 +95,9 @@ El frontend pasa los checks estáticos básicos enumerados. La app integrada que
 - Inscripción, salida y cancelación usan RPC separados; el frontend bloquea doble envío por acción/partido y deshabilita los botones durante la solicitud.
 - El contador de partidos organizados excluye `cancelled`.
 - Se añadieron checks estáticos para estos comportamientos. No se simularon llamadas reales ni se inspeccionó la base de datos.
+
+### Validaciones de formulario y seguridad de salida (continuación)
+- El formulario valida WhatsApp (10–15 dígitos), modalidad personalizada, edad mínima de 13, rango mínimo/máximo y fecha/hora futura antes de la RPC.
+- El HTML del formulario mantiene límites para título, jugadores (4–44), precio no negativo, localidad y provincia requeridas.
+- Revisé interpolaciones en tarjetas/detalles: título, localidad, organizador, descripción y nombres de participantes pasan por escape HTML antes de insertarse.
+- Se agregaron checks estáticos para estos puntos. QA no sustituye pruebas manuales en móvil ni pruebas de RPC/backend.
